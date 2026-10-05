@@ -8,9 +8,13 @@ microbenchmark/
 ├── lat.py                  latency, one program instance per copy count
 ├── throughput.py           max no-loss rate, exponential ramp + binary search
 ├── no-drop-throughput.py   same search, plus a confirmation phase (NDR)
+├── cycles.py               where the cycles go, per kernel function, 8..32 copies
+├── plot_cycles.py          six figures out of what cycles.py wrote
 ├── bench_common.py         paths, NIC preflight, app list, process handling
 ├── profiles/               TRex stream profiles
 ├── results/                every CSV the scripts write (untracked)
+│   ├── flamegraphs/        folded stacks and flame graphs from cycles.py
+│   ├── annotate/           perf annotate of the hottest symbols
 │   └── archive/            the CSVs from the runs before the move
 └── apps/
     ├── xdp-clone/                  XDP_CLONE_TX(n), copies go out as-is
@@ -32,6 +36,8 @@ cd apps/inline-xdp-clone && make && cd -      # once per application
 python3 lat.py
 python3 throughput.py
 python3 no-drop-throughput.py
+python3 cycles.py
+python3 plot_cycles.py        # figures, from the CSVs cycles.py leaves behind
 ```
 
 The scripts check those two private flags before they start and refuse to run
@@ -78,6 +84,7 @@ machine and rises monotonically under load, which is what it should do.
 | `lat.py` | `profiles/clonlat.py` | `get_pgid_stats`: latency histogram of the uncloned probe (pg_id 1), flow_stats rx/tx of the cloned load (pg_id 2) | yes, under fan-out load |
 | `throughput.py` | `profiles/zipf-profile.py` | port counters `opackets`/`ipackets` | no |
 | `no-drop-throughput.py` | `profiles/zipf-profile.py` + one probe stream | port counters, and `get_pgid_stats` for latency | yes, at the NDR |
+| `cycles.py` | `profiles/cloneload.py` | nothing — the numbers come from `perf` on the machine under test, TRex only supplies the load and the fan-out check | no |
 
 `throughput.py` measures **rate only**: the profile it loads builds plain
 `STLTXCont` streams with no `flow_stats`, and the script reads nothing but the
@@ -143,6 +150,228 @@ Worth keeping in mind when reading `copies=0` against the rest of a column: at
 one frame in and one frame out there is nothing to amortise the per-RX-packet
 cost over, which is why `xdp-clone` emits only ~6.7 Mpps there and ~10.6 Mpps at
 `copies=2`.
+
+## Where the cycles go
+
+`cycles.py` is the only script here that measures the machine rather than the
+wire. It puts the same fan-out load on the device, samples the CPUs that serve
+the NIC's queues with `perf`, and reports cycles per kernel function — the
+information a flame graph carries, as a table that can be read across copy
+counts.
+
+```bash
+python3 cycles.py
+```
+
+The sweep is **8, 16 and 32 copies** for the three plain applications
+(`bench_common.CYCLES_APPS`, one `clones` list per application, edit it like the
+other matrices). That is the range where the mechanisms have separated and where
+the per-copy work is what the machine is doing; `copies=0` is mostly the fixed
+cost of an RX cycle and 64 is past tc-clone.
+
+What it writes, all under `results/`:
+
+| file | what is in it |
+|---|---|
+| `cycles_summary.csv` | one row per point: the load, the fan-out actually observed, how busy the datapath CPUs were, cycles per packet in and per frame out |
+| `cycles_phases.csv` | the same cycles grouped into the stages of the path — the table to read first |
+| `cycles_symbols.csv` | every symbol, with its self cycles, its share, and its cycles per packet and per frame |
+| `flamegraphs/*.folded`, `*.svg` | collapsed stacks weighted by cycles, rendered when FlameGraph is on the machine (`/opt/FlameGraph` here) |
+| `flamegraphs/*-8to32copies-diff.svg` | the differential graph per application: red is what 32 copies spends and 8 does not |
+| `annotate/*.txt` | `perf annotate` of the three hottest symbols of each point |
+
+### How it is measured
+
+- **Every point is profiled at its own no-drop rate.** The rate is searched for
+  first, the way `no-drop-throughput.py` searches for the device's: double the
+  publish rate until the fan-out stops coming back whole, binary-search the
+  interval that broke, and read the counters after the traffic stops and a
+  `DRAIN_SECONDS` pause so what is measured is the device's loss and not the
+  depth of the queues in front of it. The profile then runs at
+  `PROFILE_AT_FRACTION` of that rate, confirmed over a window as long as the
+  profile's — a two-second probe accepts rates a ten-second window does not, and
+  the first saturated run had four points losing 1-7% of their fan-out because
+  of it. `no_drop_pps`, `publish_pps`, `confirm_backoffs` and `delivered_pct` in
+  the summary are the whole of it.
+
+  This is not a detail of the operating point, it *is* the measurement. At a
+  fixed 1 Mframe/s — a tenth of what xdp-clone can do and a twelfth of
+  inline-xdp-clone — the two XDP applications cost the same 353 cycles a frame
+  and the profile says nothing: what the shared page saves is a page and a copy
+  the machine has plenty of room for. At their own no-drop rates they are 397
+  and 175. **A cycle profile of a datapath under a tenth of its load is a
+  profile of an idle machine.**
+
+- **The rate found here is one core's, not the device's.** `cloneload.py` sends
+  a single flow — one 5-tuple, so RSS puts it on one queue and one core, which
+  is what makes every cycle attributable to the path instead of averaged over
+  cores. `ndr_summary.csv`'s rates come from `zipf-profile.py`'s ten thousand
+  flows across every queue. For tc-clone and xdp-clone the two agree (0.244
+  against 0.240 Mpps, 1.075 against 1.076), so those were already core-bound
+  with every queue in play; inline-xdp-clone's 1.55 against 2.61 says it is the
+  one that scales with queues.
+- **The CPUs are the ones that took the NIC's interrupts** during a one-second
+  probe with the load already running, not a list written down somewhere. The
+  summary carries `nic_irqs`, `datapath_cpus` and `busiest_cpus` — the four CPUs
+  with the most cycles in the window, counted rather than sampled — so the
+  choice can be checked: when a CPU outside the set is busier than one inside
+  it, the run says so.
+- **The sampling runs only on those CPUs.** `perf record -a` at 5 kHz puts a
+  sampling interrupt on all 32 cores, and on a machine whose other 31 are idle
+  that is not a small bias: it was 20 to 40 times the datapath's own cycles and
+  it pushed the kernel into throttling the sampling interrupt. What happens
+  outside the datapath CPUs is counted instead, by a `perf stat -a -A` that
+  costs no interrupt at all (`off_datapath_cycles`).
+- **A fixed period, and the kernel's sampling ceiling raised to allow it.** In
+  frequency mode the sum of the sample periods came out 5 to 7 times under the
+  counter, because the kernel throttles the sampling interrupt — 191
+  `PERF_RECORD_THROTTLE` records in ten seconds at `-F 4999` — and the cycles
+  that pass while the PMU is stopped are in no sample's period. It is not
+  multiplexing: a counter running beside it reported 100% of the time
+  throughout. The run raises `perf_event_max_sample_rate` to 1M and turns the
+  dynamic throttle off for its duration (restored in the `finally`, like the
+  governor), and samples one in every 100 000 cycles: 32k samples per point,
+  zero throttle records, and a period sum within 0.3% of the counter. Both
+  numbers are in the summary as `throttled` and `sample_scale`, and a point
+  where either moves is a point whose *shares* are biased, not just its totals.
+- **Kernel symbols come from `/proc/kallsyms`** (`--kallsyms=`), because perf
+  resolves a module's symbols out of its ELF file and the one DKMS installed is
+  a `.ko.zst` it will not read. Without it every frame in the driver came back
+  as `[unknown]` in `[mlx5_core]` — 10418 of them in a ten-second window, which
+  is most of the datapath.
+- **The application is pinned off the datapath CPUs.** They end in `while (1);`
+  after attaching, so each one holds a core busy for the whole measurement;
+  which core is the scheduler's choice, and nothing stopped it choosing the one
+  under the profile. `app_cpus` in the summary says where it went.
+- **The shares come from the samples, the scale from a counter.** Summing the
+  sample periods estimates the cycles and lands within ~2% of `perf stat` on an
+  unthrottled run, but when the kernel throttles the sampling interrupt (it does
+  this on its own, lowers `perf_event_max_sample_rate`, and says so in `dmesg`)
+  the PMU is stopped for the rest of the tick and those cycles are in nobody's
+  period. So a `perf stat -e cycles,instructions` runs on the same CPUs over the
+  same window, every number is scaled to it, and `sample_scale` in the summary
+  says how far apart the two were.
+- **How busy the CPUs were comes from the reference cycles**, which tick at the
+  TSC rate whenever the core is not halted: `datapath_util` is `ref-cycles` over
+  what the window could have held, and `busy_mhz` is `cycles / ref-cycles` times
+  the TSC frequency, the clock the core really held. Neither of the two obvious
+  sources works here — the cycle counter does not tick while halted at all, and
+  `scaling_cur_freq` reported 791 MHz on this machine while the core ran at
+  3.56 GHz — and `/proc/stat` is no better: it samples at the tick, and against a
+  softirq that runs in short bursts it reported 1.3% where the counters saw 13%.
+- **Traffic is stopped between points.** Unlike `lat.py` — see the flagged list
+  — there is nothing on the wire while no XDP program is attached.
+
+### What the run says
+
+Each point at its own no-drop rate, ten seconds, one core, every point at
+100.00% of its fan-out delivered and `sample_scale` within 0.2% of the counter.
+Cycles per frame that left the machine, by stage:
+
+```
+application       cp  Mfr/s  cpu  ipc  drvRX  xdp-TX  memcpy  pagepool  dma  bpf  locks  other  BUSY
+xdp-clone          8   8.71  94%  2.35  121.5   161.0    20.5      26.9 19.9 23.2   21.1    2.5   397
+xdp-clone         16   5.26  58%  2.45  126.8    92.4    49.2      31.7 13.0 11.3   21.5   18.0   364
+xdp-clone         32   4.18  60%  2.20   68.2    99.2   135.5      58.5 19.4  8.4   27.3   61.1   478
+inline-xdp-clone   8  12.55  68%  3.88   29.9   106.0     0.0       1.7  7.6 19.7    0.7    6.3   175
+inline-xdp-clone  16  12.62  58%  4.17   23.4   107.7     0.0       1.8  7.0 12.9    0.5    2.7   159
+inline-xdp-clone  32  12.62  56%  4.29   17.0   107.7     0.0       1.0  6.8  9.9    0.5    4.3   151
+tc-clone           8   1.97  88%  2.30   72.8     0.4    68.8       4.7 26.4  1.9  544.2  918.4  1638
+tc-clone          16   1.96  84%  2.36   46.5     0.5    63.2       4.0 26.0  1.7  499.2  911.4  1553
+tc-clone          32   1.95  78%  2.45   34.6     0.5    58.1       3.1 25.8  1.3  430.5  915.2  1469
+```
+
+(tc-clone's "other" is its skb path: 293 cycles a frame allocating and freeing
+the skb, 156 in the stack, 152 posting it to the NIC, 133 in
+`bpf_clone_redirect()` itself. The stage table in `cycles_phases.csv` has them
+apart.)
+
+* **The page and the copy are the whole difference, and they get worse.**
+  `page + memcpy` costs xdp-clone 47, 81 and **194** cycles a frame at 8, 16 and
+  32 copies; inline-xdp-clone pays 1.7, 1.8 and 1.0. At 32 copies that single
+  pair is 41% of everything xdp-clone spends. It grows with the fan-out because
+  the page pool stops keeping up — `page_pool` itself goes 27 → 59 — so the
+  copies increasingly land in memory the cache has not seen.
+* **Which is why one sustains 3x the other.** inline-xdp-clone holds
+  12.6 Mframes/s at every copy count; xdp-clone falls 8.7 → 5.3 → 4.2 as the
+  fan-out grows. Per packet in, that is 1.55 against 1.08 Mpps at 8 copies and
+  0.43 against 0.14 at 32 — a factor of three.
+* **The instruction-level cost says the same thing.** IPC is 3.9-4.3 for
+  inline-xdp-clone and 2.2-2.5 for xdp-clone: the shared page keeps the core
+  fed, the per-copy page and memcpy stall it.
+* **What they spend equally is the WQE.** `driver TX` is ~100-110 cycles a frame
+  for both — one descriptor per frame is one descriptor per frame, and that is
+  the floor this mechanism has.
+* **tc-clone is 4x xdp-clone and 10x inline**, flat at ~1.95 Mframes/s whatever
+  the fan-out, and its largest single item is neither the clone nor the skb but
+  `locks` — 430-544 cycles a frame in the qdisc and the RCU read side.
+* **Only three points are actually CPU-bound** (xdp-clone at 8 copies, 94%, and
+  the tc-clone points, 78-88%). The rest stop at 56-68% with the whole fan-out
+  still arriving, which puts their limit downstream of the core — the XDP send
+  queue's drain rate, at a flat ~12.6 Mframes/s for inline-xdp-clone whatever
+  the copy count. `datapath_util` in the summary is what says which is which.
+
+### The figures
+
+`plot_cycles.py` reads the CSVs and writes `results/figures/`, as `.png` to look
+at and `.pdf` to put in a paper. It measures nothing, so it can be re-run after
+any run, and the numbers on it are the numbers in `cycles_phases.csv`.
+
+`--tex` additionally writes each figure as PGFPlots/TikZ, through
+[tikzplotlib](https://github.com/nschloe/tikzplotlib) (`pip install
+tikzplotlib`, not a default dependency). `functions.tex` carries kernel symbol
+names with literal underscores that pgfplots' text nodes do not escape, so a
+document that includes it needs `\usepackage{underscore}` **after**
+`\usepackage{pgfplots}` — before it, `underscore` renames a file pgfplots
+loads internally and pgfplots fails to start. The other five figures have no
+underscores in their text and need nothing extra.
+
+| figure | what it is for |
+|---|---|
+| `stages-absolute` | the nine points side by side. tc-clone's column is the story and it flattens the other two |
+| `stages-xdp-zoom` | the same without tc-clone, which is where the page-and-memcpy against the shared page can actually be read |
+| `stages-share` | each point as a share of itself — the composition, with the total written above the bar |
+| `stages-horizontal` | the same absolute numbers as rows; the most readable of the four |
+| `functions` | one level down: the eight hottest **functions** of each application, one panel each |
+| `delta-8-to-32` | 32 copies minus 8, per stage, diverging — the question the sweep asks, drawn |
+
+Three things about them are decisions rather than defaults:
+
+* **Fourteen phases are folded into eight stages and a grey "other".** Past eight
+  categorical hues adjacent pairs stop being separable under colour-vision
+  deficiency, so the ninth slot holds everything too small to name. The grouping
+  is by what a stage costs — the page and the memcpy together, the skb and its
+  clone together — not by which file the symbol came from. `cycles_symbols.csv`
+  is still the record, and `cycles_phases.csv` can be re-derived from it if the
+  grouping needs to change.
+* **The per-function figure gives each panel its own y scale.** Shared,
+  tc-clone's 1734 leaves the two XDP panels a centimetre tall and the figure
+  answers nothing; the total on each column carries the comparison instead.
+* **The palette is checked, not chosen.** The stack order is the order the
+  validator passed (worst adjacent ΔE 9.1 under protanopia, 19.6 with normal
+  vision); three of its hues sit below 3:1 against the surface, which is why
+  every segment big enough to hold one carries its value as a label.
+
+### What the profile cannot resolve
+
+**The clone loop is one symbol.** It is inlined into
+`mlx5e_skb_from_cqe_linear()`, ~10 KB of text in the loaded module, so every
+copy the driver builds is charged there and no per-copy function appears. What
+the loop *calls* still comes out separately — the page pool, the memcpy, the WQE
+posting — which is enough to separate `xdp-clone`'s page-and-memcpy from
+`inline-xdp-clone`'s shared page. To get inside that one symbol there is
+`results/annotate/`, which is instruction-level; the module carries no debug
+info, so it is assembly against offsets rather than source lines. Building the
+driver with `CONFIG_DEBUG_INFO` and pointing `perf` at it is what would give
+source lines, and nothing here does that yet.
+
+**The BPF program is one symbol too**, `bpf_prog_<tag>_<name>`, and only when
+`net.core.bpf_jit_kallsyms` is 1. The preflight says so when it is not.
+
+**The stage names are a guess.** `PHASES` in `cycles.py` is a table of patterns
+over symbol names; the raw symbol is kept in `cycles_symbols.csv` either way, and
+every run prints the largest symbols that fell through into `other`. A big one
+there means the table needs a line, not that the numbers need explaining.
 
 ## What the flags are for
 
@@ -260,6 +489,23 @@ something else, which is why the preflight is a hard failure:
     every frame of the fanout came back. That pair is the whole claim an NDR
     makes, and it is now in the table.
 
+13. **The cycle profile measured its own instrument.** The first run of
+    `cycles.py` sampled machine-wide (`perf record -a -F 4999`) and read how
+    busy the CPUs were out of `/proc/stat`. Both were wrong in the same
+    direction and neither was quiet about it once there was a column for it:
+    the sampling interrupt on 31 otherwise-idle cores came to 1855-3901% of the
+    datapath's own cycles and made the kernel throttle the sampling, so the
+    samples caught only a third to a half of the cycles the counter saw
+    (`sample_scale` 2.3 and 3.0); and `/proc/stat` put the datapath CPU at 1.1%
+    busy while its unhalted cycles said ~13%, which came out as a reported clock
+    of 36 GHz. The sampling is now restricted to the datapath CPUs, what happens
+    elsewhere is counted by `perf stat -a -A` instead of sampled, and the duty
+    cycle comes from `ref-cycles`. `sample_scale` came back at 1.0002.
+
+    The fan-out and delivery columns of that run were right — 9.00 of 9, 17.00
+    of 17, 33.001 of 33, all at 100% delivered — which is the argument for
+    having written them down beside the numbers they qualify.
+
 ### Flagged — these need a decision, so nothing was changed
 
 1. ~~**`lat.py` cannot tell whether the cloning happened at all.**~~ Fixed: the
@@ -321,3 +567,46 @@ something else, which is why the preflight is a hard failure:
 7. **The five latency repetitions share one program instance**, so they repeat
    the measurement and not the setup: they say nothing about run-to-run variance
    in attaching the program or in the page-pool state.
+
+8. **`cycles.py` takes one window per point and no repetitions.** Ten seconds at
+   ~5 kHz is tens of thousands of samples, so a symbol worth reading is not
+   noisy, but there is no spread next to any of it and nothing says whether a
+   second attach of the same program would land in the same place. The other
+   scripts at least repeat.
+
+9. **`irq+softirq` grows per frame with the copy count in the cycle profile**,
+   55.6 → 78.7 cycles for xdp-clone and 71.5 → 127.1 for inline-xdp-clone from 8
+   to 32 copies, while the frame rate is held constant so there are four times
+   *fewer* NAPI entries to pay for per frame. Either the bucket is catching work
+   that belongs to the TX path (it holds `napi_complete_done`, the doorbell and
+   the tasklet) or the driver does something per clone batch that this profile
+   charges to the softirq. Nothing was changed on the strength of a guess.
+
+10. **Ambient user-space processes land on the datapath CPU.** The `user` bucket
+    is 40.3 and 30.2 cycles per frame in the two inline points taken while this
+    machine was being used interactively, against 2.3-9.6 elsewhere. The
+    application's own spin loop is pinned away, ordinary desktop processes are
+    not. Leave the machine alone during a run, and read the `user` column before
+    reading the rest.
+
+11. **The high-fan-out points move between runs.** xdp-clone at 32 copies came
+    out at 416 and then 478 cycles a frame in two runs, because the rate the
+    search lands on differs and those points are not CPU-bound, so the cost per
+    frame still carries some of the idle it leaves. One ten-second window per
+    point, no repetitions: the 2.3-3.2x between the XDP applications is far
+    outside that spread, the 15% is not.
+
+12. **Three of the nine points are not saturated.** At 56-68% busy with no loss,
+    the no-drop rate is set by something after the core, and a per-frame cost
+    measured there still includes the cost of the core waking up. Reading the
+    stage table of those points as "the cost at capacity" overstates the fixed
+    part.
+
+13. **The load `cycles.py` runs at is a choice.** Every point is measured at a
+   rate that keeps it lossless, which is the only way the per-packet arithmetic
+   is exact — but it is also a fifth to a tenth of what the XDP applications can
+   do, so the fixed per-NAPI-cycle costs (`irq+softirq`) are amortised over fewer
+   packets than they would be at capacity, and they will read high. The
+   alternative, running each application at its own NDR, measures the cost
+   structure at the limit and makes the per-frame columns an upper bound instead.
+   Both are worth having; only the first is implemented.

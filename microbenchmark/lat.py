@@ -61,23 +61,9 @@ def _pgid_entry(stats_section, pg_id):
     raise RuntimeError(f"No latency stats available for pg_id={pg_id}.")
 
 
-def _counter_total(counter_values, counter_name):
-    if not isinstance(counter_values, dict) or not counter_values:
-        raise RuntimeError(f"Missing {counter_name} stats.")
-
-    if "total" in counter_values:
-        return float(counter_values["total"])
-
-    total = 0.0
-    found = False
-    for key, value in counter_values.items():
-        if isinstance(key, int) or (isinstance(key, str) and key.isdigit()):
-            total += float(value)
-            found = True
-
-    if not found:
-        raise RuntimeError(f"Cannot compute total for {counter_name}.")
-    return total
+# One implementation of this, in bench_common, now that cycles.py reads the same
+# counters. The behaviour is unchanged.
+_counter_total = bench.counter_total
 
 
 def latency_stats(client, pg_id=PG_PROBE, load_pg_id=PG_LOAD):

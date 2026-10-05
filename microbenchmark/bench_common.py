@@ -135,6 +135,61 @@ THROUGHPUT_APPS = {
 
 
 # ---------------------------------------------------------------------------
+# Applications under the cycle profile (cycles.py)
+# ---------------------------------------------------------------------------
+# The plain builds, not the -tstamp ones: the question here is where the time
+# goes on the datapath the throughput numbers describe, and inline-xdp-clone is
+# only on its shared-page path in the plain build.
+#
+# The sweep is 8 to 32 copies. That is the range where the three mechanisms
+# have already separated in the throughput tests and where the per-copy work
+# dominates what the machine does; copies=0 and 1 are mostly the fixed cost of
+# an RX cycle, and 64 is past the point where tc-clone keeps up. Add the ends
+# back to the "clones" lists below if a whole curve is wanted -- nothing in the
+# script assumes the range.
+#
+# The load is held at a constant *frame* rate, as in the latency test: the
+# publish rate is load_fps // (copies + 1), so every point puts the same number
+# of frames on the wire and the difference between the per-frame columns is the
+# fan-out rather than the offered load.
+#
+# The rate is per application because their capacities are an order of
+# magnitude apart and a single one cannot keep all three both busy and
+# lossless. tc-clone's measured no-drop rate is 1.03 Mframes/s at 64 copies
+# (results/ndr_summary.csv), so it gets 600 kframes/s here; the two XDP
+# applications are several Mframes/s and take the 1 Mframe/s default. Neither
+# number is a capacity measurement -- it is a load chosen to keep the point
+# lossless, and cycles.py writes out delivered_pct and lossy so that a point
+# that was not can be thrown away rather than read.
+CYCLES_LOAD_FPS = 1_000_000
+
+
+def cycles_load_pps(copies, load_fps=None):
+    """Publish rate that puts @load_fps frames/s on the wire at @copies."""
+    fps = CYCLES_LOAD_FPS if load_fps is None else load_fps
+    if fps <= 0:
+        return 0
+    return max(1, int(fps) // (copies + 1))
+
+
+CYCLES_APPS = {
+    "xdp-clone": {
+        "base_command": app("xdp-clone", "xdp_clone"),
+        "clones": [8, 16, 32],
+    },
+    "inline-xdp-clone": {
+        "base_command": app("inline-xdp-clone", "inline_xdp_clone"),
+        "clones": [8, 16, 32],
+        "inline": True,
+    },
+    "tc-clone": {
+        "base_command": app("tc-clone", "tc_clone"),
+        "clones": [8, 16, 32],
+        "load_fps": 600_000,
+    },
+}
+
+# ---------------------------------------------------------------------------
 # NIC preflight
 # ---------------------------------------------------------------------------
 # Two mlx5 private flags decide whether the driver features under test are
@@ -445,6 +500,51 @@ def latency_sample(client, pg_id=1):
         err.get("seq_too_low", 0)
     )
     return sample
+
+
+# ---------------------------------------------------------------------------
+# Per-pg_id packet counters
+# ---------------------------------------------------------------------------
+def counter_total(counter_values, counter_name="counter"):
+    """Total of one of TRex's flow_stats counters.
+
+    The dict is per-port ({0: 12, 1: 0, 'total': 12}) except when it is not, so
+    'total' is used when it is there and the numeric keys are summed when it is
+    missing.
+    """
+    if not isinstance(counter_values, dict) or not counter_values:
+        raise RuntimeError(f"Missing {counter_name} stats.")
+
+    if "total" in counter_values:
+        return float(counter_values["total"])
+
+    total = 0.0
+    found = False
+    for key, value in counter_values.items():
+        if isinstance(key, int) or (isinstance(key, str) and key.isdigit()):
+            total += float(value)
+            found = True
+
+    if not found:
+        raise RuntimeError(f"Cannot compute total for {counter_name}.")
+    return total
+
+
+def flow_counters(client, pg_id):
+    """(tx_pkts, rx_pkts) of @pg_id, both totals over the ports."""
+    stats = client.get_pgid_stats([pg_id])
+    flow_section = stats.get("flow_stats")
+    if not flow_section:
+        raise RuntimeError("No flow_stats section returned by TRex.")
+
+    entry = flow_section.get(pg_id, flow_section.get(str(pg_id)))
+    if not entry:
+        raise RuntimeError(f"No flow_stats for pg_id={pg_id}.")
+
+    return (
+        counter_total(entry.get("tx_pkts", {}), "tx_pkts"),
+        counter_total(entry.get("rx_pkts", {}), "rx_pkts"),
+    )
 
 
 LATENCY_FIELDS = (
