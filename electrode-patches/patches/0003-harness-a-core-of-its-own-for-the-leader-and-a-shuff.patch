@@ -1,0 +1,222 @@
+From 07742317847ea40e23c839bf96f90e45070dcb27 Mon Sep 17 00:00:00 2001
+From: cizzoo <ffrancy01@gmail.com>
+Date: Fri, 20 Nov 2026 17:08:09 +0000
+Subject: [PATCH 3/4] harness: a core of its own for the leader, and a shuffled
+ run order
+
+The leader's core is the resource the comparison is about, and it was
+not the leader's alone. With the clients on the DUT, run.sh handed
+grecale REPLICA_CPUS=0-31 and node.sh put replica i on cpu i: the leader
+on cpu 0, beside whatever the system runs there, and from seventeen
+replicas on with a follower on its SMT sibling -- so leader_steady_pct
+and the per-request cost fit at 15 and 31 replicas were the leader plus
+a follower. The leader now gets the first cpu of REPLICA_CPUS, and its
+SMT siblings are taken out of the followers' list; the followers wrap
+over the rest. REPLICA_CPUS defaults to 2-31, or to 2-15 with the
+clients on grecale, which also stops the replicas from landing on the
+clients' cpus in that topology.
+
+sweep.sh ran every repetition in the same order, baseline first after
+the cluster came up, so drift over a sweep -- or another user's job on a
+shared machine -- fell on one variant more than the others. The
+(variant, clients) points of each repetition are now shuffled from a
+seed (SEED, or --seed), and the seed and the order are written beside
+the CSV. run.sh reads /dev/null so that its ssh calls cannot eat the
+shuffled list off the loop's stdin.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ scripts/node.sh  | 42 ++++++++++++++++++++++++++++++----------
+ scripts/run.sh   | 11 ++++++++---
+ scripts/sweep.sh | 50 +++++++++++++++++++++++++++++++++++-------------
+ 3 files changed, 77 insertions(+), 26 deletions(-)
+
+diff --git a/scripts/node.sh b/scripts/node.sh
+index d7a1d27..a0963e7 100755
+--- a/scripts/node.sh
++++ b/scripts/node.sh
+@@ -20,14 +20,15 @@ run=/tmp/electrode-run
+ NS=elec
+ DEV=mv
+ # Cores 0-15 are one hardware thread each of the sixteen physical cores on
+-# grecale; 16-31 are their SMT siblings. The replicas get the physical ones and
+-# the clients the siblings of the two the system keeps, so that a client never
+-# shares a core with a replica.
++# grecale; 16-31 are their SMT siblings.
+ #
+-# Past fourteen replicas they have to share, and the assignment wraps: at
+-# thirty-one replicas most cores carry two. That is a property of running a
+-# thirty-one node cluster on one sixteen-core machine, not of any variant, and
+-# it is the same for all four.
++# The leader -- replica 0, the only one the runs ever elect -- gets the first
++# cpu of REPLICA_CPUS to itself: nothing else is placed there or on that
++# core's SMT siblings, at any cluster size. It is the core the whole
++# comparison is about, and every leader_* number and the per-request cost fit
++# assume it measures the leader alone. The followers wrap over the rest; past
++# that many they share among themselves, which is a property of a large
++# cluster on one machine and the same for every variant.
+ REPLICA_CPUS=${REPLICA_CPUS:-2-15}
+ CLIENT_CPUS=${CLIENT_CPUS:-16-19}
+ 
+@@ -47,6 +48,27 @@ expand_cpus() {
+ }
+ 
+ read -ra REPLICA_CPU_LIST <<< "$(expand_cpus "$REPLICA_CPUS")"
++LEADER_CPU=${REPLICA_CPU_LIST[0]}
++# The leader's core: its own thread and every SMT sibling of it.
++leader_core=" $(expand_cpus "$(cat "/sys/devices/system/cpu/cpu$LEADER_CPU/topology/thread_siblings_list" 2>/dev/null || echo "$LEADER_CPU")") "
++FOLLOWER_CPU_LIST=()
++for c in "${REPLICA_CPU_LIST[@]}"; do
++    [[ $leader_core == *" $c "* ]] || FOLLOWER_CPU_LIST+=("$c")
++done
++if [ ${#FOLLOWER_CPU_LIST[@]} -eq 0 ]; then
++    echo "REPLICA_CPUS=$REPLICA_CPUS leaves no cpu for the followers once the leader's core is taken" >&2
++    exit 1
++fi
++
++# The cpu replica <idx> runs on.
++core_of() {
++    local idx=$1
++    if [ "$idx" -eq 0 ]; then
++        echo "$LEADER_CPU"
++    else
++        echo "${FOLLOWER_CPU_LIST[$(( (idx - 1) % ${#FOLLOWER_CPU_LIST[@]} ))]}"
++    fi
++}
+ # Only the online ones: a client process pinned to an offline cpu never starts,
+ # and the run would go on with fewer clients than it is labelled with.
+ online=" $(expand_cpus "$(cat /sys/devices/system/cpu/online)") "
+@@ -64,7 +86,7 @@ mkdir -p "$run"
+ cmd_start_replicas() {
+     local variant=$1 n=$2 i core
+     for (( i = 0; i < n; i++ )); do
+-        core=${REPLICA_CPU_LIST[$(( i % ${#REPLICA_CPU_LIST[@]} ))]}
++        core=$(core_of "$i")
+         ip netns exec "$NS-r$i" env ELECTRODE_BPF_DIR="/run/bpf/r$i" \
+             ELECTRODE_PREPARE_PAD="${PREPARE_PAD:-0}" \
+             setsid taskset -c "$core" "$root/build/$variant/replica" \
+@@ -116,7 +138,7 @@ cmd_start_tc() {
+ # core's total ticks *are* its wall time, neither needs a clock.
+ cmd_leader_cpu() {
+     local idx=${1:-0} pid core t b tot
+-    core=${REPLICA_CPU_LIST[$(( idx % ${#REPLICA_CPU_LIST[@]} ))]}
++    core=$(core_of "$idx")
+     pid=$(cat "$run/replica$idx.pid" 2>/dev/null || echo "")
+     t=0
+     if [ -n "$pid" ] && [ -r "/proc/$pid/stat" ]; then
+@@ -138,7 +160,7 @@ cmd_leader_cpu() {
+ # leader-bound at all.
+ cmd_sample_cpu() {
+     local idx=${1:-0} out=${2:?outfile} pid core
+-    core=${REPLICA_CPU_LIST[$(( idx % ${#REPLICA_CPU_LIST[@]} ))]}
++    core=$(core_of "$idx")
+     pid=$(cat "$run/replica$idx.pid" 2>/dev/null || echo "")
+     : > "$out"
+     while :; do
+diff --git a/scripts/run.sh b/scripts/run.sh
+index 3bb7887..bf31964 100755
+--- a/scripts/run.sh
++++ b/scripts/run.sh
+@@ -61,9 +61,14 @@ CLONE_SRCVERSION=${CLONE_SRCVERSION:-}
+ # run then still happens, but its fanout_* columns are left empty: without the
+ # steering they describe whichever core queue 0 happens to be on.
+ STEERING_CHECK=${STEERING_CHECK:-1}
+-# All of grecale for the replicas when the clients are not there; otherwise the
+-# split the old topology used.
+-REPLICA_CPUS=${REPLICA_CPUS:-0-31}
++# Never cpus 0 and 1, which grecale keeps for itself, and the first cpu of the
++# list is the leader's alone (node.sh). With the clients on grecale, the
++# physical cores only, as node.sh has always defaulted to.
++if [ "$CLIENTS_ON_DUT" = 1 ]; then
++    REPLICA_CPUS=${REPLICA_CPUS:-2-31}
++else
++    REPLICA_CPUS=${REPLICA_CPUS:-2-15}
++fi
+ CLIENT_CPUS=${CLIENT_CPUS:-28-31}
+ 
+ here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+diff --git a/scripts/sweep.sh b/scripts/sweep.sh
+index 8131d94..8a758ff 100755
+--- a/scripts/sweep.sh
++++ b/scripts/sweep.sh
+@@ -67,6 +67,13 @@ reps=3
+ # difference is given something to be. The replicas refuse a padding that no
+ # longer fits in one frame, which is the only ceiling there is.
+ payload=0
++# The run order within a repetition is shuffled, from this seed. A fixed order
++# puts every variant at the same point of every repetition -- baseline always
++# first after the cluster comes up -- so anything that drifts over a sweep,
++# or another user's job on a shared machine, lands on one variant more than
++# the rest. The seed and the order are written next to the CSV, so a sweep
++# can be repeated exactly.
++seed=${SEED:-$(date +%s)}
+ out="$root/results/sweep-$(date +%Y%m%d_%H%M%S).csv"
+ 
+ while [ $# -gt 0 ]; do
+@@ -81,6 +88,7 @@ while [ $# -gt 0 ]; do
+         --reps)     reps=$2; shift 2 ;;
+         --payload)  payload=$2; shift 2 ;;
+         --out)      out=$2; shift 2 ;;
++        --seed)     seed=$2; shift 2 ;;
+         *) echo "unknown argument $1" >&2; exit 1 ;;
+     esac
+ done
+@@ -111,6 +119,21 @@ ssh "$GRECALE" "sudo $REMOTE/scripts/tune.sh on $GRECALE_ETH"
+ 
+ total=$(( ${#replicas[@]} * ${#variants[@]} * ${#threads[@]} * reps ))
+ i=0
++order_log="${out%.csv}.order"
++echo "seed $seed" > "$order_log"
++echo "seed $seed (order in $order_log)"
++
++# The (variant, clients) points of one repetition, shuffled: one "v t" a line.
++shuffled() {  # $1 = replicas, $2 = rep
++    python3 - "$seed" "$1" "$2" "${variants[*]}" "${threads[*]}" <<'PY'
++import random, sys
++seed, n, rep, vs, ts = sys.argv[1:6]
++pts = [(v, t) for v in vs.split() for t in ts.split()]
++random.Random(f"{seed}/{n}/{rep}").shuffle(pts)
++for v, t in pts:
++    print(v, t)
++PY
++}
+ 
+ for n in "${replicas[@]}"; do
+     # The eBPF object has its cluster size compiled in, so it is the one thing
+@@ -123,19 +146,20 @@ for n in "${replicas[@]}"; do
+                         $REMOTE/scripts/cluster.sh up $n" >/dev/null
+ 
+     for rep in $(seq 1 "$reps"); do
+-        for v in "${variants[@]}"; do
+-            for t in "${threads[@]}"; do
+-                i=$(( i + 1 ))
+-                printf '[%d/%d] n=%s %-10s t=%-3s pad=%-4s rep=%s  ' \
+-                    "$i" "$total" "$n" "$v" "$t" "$payload" "$rep"
+-                procs=$(procs_for "$t")
+-                "$here/run.sh" --variant "$v" --replicas "$n" --requests "$requests" \
+-                    --threads "$t" --client-procs "$procs" \
+-                    --warmup "$warmup" --duration "$duration" --rep "$rep" \
+-                    --payload "$payload" --out "$out" \
+-                    --keep-topology || echo "  (run failed)"
+-            done
+-        done
++        while read -r v t; do
++            i=$(( i + 1 ))
++            echo "$n $rep $v $t" >> "$order_log"
++            printf '[%d/%d] n=%s %-10s t=%-3s pad=%-4s rep=%s  ' \
++                "$i" "$total" "$n" "$v" "$t" "$payload" "$rep"
++            procs=$(procs_for "$t")
++            # < /dev/null: run.sh's ssh calls would otherwise read the rest of
++            # the shuffled list off this loop's stdin.
++            "$here/run.sh" --variant "$v" --replicas "$n" --requests "$requests" \
++                --threads "$t" --client-procs "$procs" \
++                --warmup "$warmup" --duration "$duration" --rep "$rep" \
++                --payload "$payload" --out "$out" \
++                --keep-topology < /dev/null || echo "  (run failed)"
++        done < <(shuffled "$n" "$rep")
+     done
+ done
+ 
+-- 
+2.43.0
+

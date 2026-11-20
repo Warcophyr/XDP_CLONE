@@ -1,0 +1,423 @@
+From b5c8abe2f9d85783a7f55b16a99b571020248da0 Mon Sep 17 00:00:00 2001
+From: cizzoo <ffrancy01@gmail.com>
+Date: Fri, 20 Nov 2026 17:04:56 +0000
+Subject: [PATCH 1/4] fan-out: a stock-kernel control, the broadcast cloned at
+ TC ingress
+
+The XDP points beat Electrode's TC offload, but the comparison could not
+say why: they move the duplication to another machine *and* change the
+mechanism, and the fan-out core sits 82-99% idle while they do. Any
+duplicator on that node might buy the same lead.
+
+tc-fanout is that duplicator on a stock kernel and driver. A third build
+of fanout.bpf.c (-DFANOUT_TC) carries no clone action: XDP passes the
+broadcast up and fanout_tc, a tcx ingress program on the same node, makes
+one bpf_clone_redirect() per recipient, readdressed in place, and drops
+the original. Same machine, same place in the path, same recipients
+(every replica but the sender), so tc-fanout against xdp is the mechanism
+and tc against tc-fanout is the move off the leader.
+
+A devmap with BPF_F_BROADCAST cannot be this control: every slot would
+point at the same interface, the copies are identical, and an egress
+program cannot tell which slot a frame came from.
+
+The loader attaches the TC half as a tcx link, so it goes away with the
+process however it dies, and attaches XDP in native mode only instead of
+falling back to generic in silence.
+
+Tested on the stock 6.8 kernel over a veth pair: two readdressed copies
+per broadcast, the sender left out, the source kept; nothing left
+attached after a kill -9.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ scripts/report.py       |   3 +-
+ scripts/run.sh          |  16 +++++-
+ scripts/sweep.sh        |   2 +-
+ scripts/verify.sh       |   7 +--
+ xdp-fanout/Makefile     |  11 +++--
+ xdp-fanout/fanout.bpf.c | 105 +++++++++++++++++++++++++++++++++++++++-
+ xdp-fanout/fanout.c     |  48 +++++++++++++++---
+ 7 files changed, 176 insertions(+), 16 deletions(-)
+
+diff --git a/scripts/report.py b/scripts/report.py
+index 18c51c9..4e97fee 100755
+--- a/scripts/report.py
++++ b/scripts/report.py
+@@ -12,9 +12,10 @@ import os
+ import statistics as st
+ from collections import defaultdict
+ 
+-ORDER = ["baseline", "tc", "xdp", "xdp-inline"]
++ORDER = ["baseline", "tc", "tc-fanout", "xdp", "xdp-inline"]
+ LABEL = {"baseline": "baseline",
+          "tc": "Electrode (TC)",
++         "tc-fanout": "fan-out TC (stock)",
+          "xdp": "XDP\\_CLONE", "xdp-inline": "XDP\\_CLONE inline"}
+ 
+ 
+diff --git a/scripts/run.sh b/scripts/run.sh
+index f704e8b..a5abd47 100755
+--- a/scripts/run.sh
++++ b/scripts/run.sh
+@@ -14,6 +14,13 @@
+ #                     the original, so every frame leaves from the one RX page
+ #                     and each copy's header reaches the NIC as the WQE inline
+ #                     header
++#   tc-fanout         on this node too, but on a stock kernel and driver: XDP
++#                     passes the broadcast up and a TC ingress program clones it
++#                     with bpf_clone_redirect(). The control for the two XDP
++#                     points -- same machine, same place in the path, another
++#                     mechanism -- so that their lead over `tc` can be split
++#                     into what moving the duplication off the leader buys and
++#                     what XDP_CLONE adds on top of that
+ #
+ # In all of them the packet crosses this node on its way to a follower, so the
+ # hop count is the same and what the numbers compare is the duplication.
+@@ -96,9 +103,16 @@ case "$variant" in
+     baseline|tc) cxx=$variant; object=fanout.bpf.o ;;
+     xdp)         cxx=xdp;      object=fanout.bpf.o ;;
+     xdp-inline)  cxx=xdp;      object=fanout_inline.bpf.o ;;
+-    *) echo "variant must be baseline, tc, xdp or xdp-inline" >&2; exit 1 ;;
++    tc-fanout)   cxx=xdp;      object=fanout_tc.bpf.o ;;
++    *) echo "variant must be baseline, tc, xdp, xdp-inline or tc-fanout" >&2; exit 1 ;;
+ esac
+ 
++if [ "$variant" = tc-fanout ] && [ "$DUT_REPLICA" = 1 ]; then
++    echo "tc-fanout does not serve a local replica (DUT_REPLICA=1): it has no" >&2
++    echo "XDP_CLONE_PASS to keep the original for it" >&2
++    exit 1
++fi
++
+ rsh() { ssh "$GRECALE" "$@"; }
+ 
+ preflight() {
+diff --git a/scripts/sweep.sh b/scripts/sweep.sh
+index 5f93a4e..687bbec 100755
+--- a/scripts/sweep.sh
++++ b/scripts/sweep.sh
+@@ -37,7 +37,7 @@ GRECALE=${GRECALE:-grecale}
+ GRECALE_ETH=${GRECALE_ETH:-enp172s0f0np0}
+ REMOTE=${REMOTE:-XDP_CLONE/electrode}
+ 
+-variants=(baseline tc xdp xdp-inline)
++variants=(baseline tc xdp xdp-inline tc-fanout)
+ replicas=(3)
+ threads=(2 4 8 16 32 64 128)
+ client_procs=24
+diff --git a/scripts/verify.sh b/scripts/verify.sh
+index 7d81991..37f64f2 100755
+--- a/scripts/verify.sh
++++ b/scripts/verify.sh
+@@ -20,8 +20,8 @@
+ #   baseline    equal, every frame addressed to a follower
+ #   tc          more frames than datagrams: bpf_clone_redirect() made the
+ #               difference inside the egress path, below the IP counter
+-#   xdp*        equal, and the broadcast frames are addressed to the fan-out
+-#               node -- one packet for the whole batch. The copies show up at
++#   xdp*,       equal, and the broadcast frames are addressed to the fan-out
++#   tc-fanout   node -- one packet for the whole batch. The copies show up at
+ #               the followers, which is where they are counted.
+ 
+ set -uo pipefail
+@@ -41,7 +41,7 @@ REPLICAS=${REPLICAS:-3}
+ REMOTE_ROOT=$(ssh "$GRECALE" "echo \$HOME/$REMOTE")
+ 
+ variants=("$@")
+-[ ${#variants[@]} -eq 0 ] && variants=(baseline tc xdp xdp-inline)
++[ ${#variants[@]} -eq 0 ] && variants=(baseline tc xdp xdp-inline tc-fanout)
+ 
+ fanout_pid=/tmp/electrode-verify.pid
+ 
+@@ -66,6 +66,7 @@ for v in "${variants[@]}"; do
+         baseline|tc) cxx=$v;  object=fanout.bpf.o ;;
+         xdp)         cxx=xdp; object=fanout.bpf.o ;;
+         xdp-inline)  cxx=xdp; object=fanout_inline.bpf.o ;;
++        tc-fanout)   cxx=xdp; object=fanout_tc.bpf.o ;;
+         *) echo "unknown variant $v" >&2; exit 1 ;;
+     esac
+ 
+diff --git a/xdp-fanout/Makefile b/xdp-fanout/Makefile
+index c52a6bc..8e38971 100644
+--- a/xdp-fanout/Makefile
++++ b/xdp-fanout/Makefile
+@@ -1,9 +1,11 @@
+-# The fan-out node. Two builds of the same source:
++# The fan-out node. Three builds of the same source:
+ #
+ #   fanout.bpf.o         a page and a header rewrite per copy
+ #   fanout_inline.bpf.o  the descriptor stamped on the original, so the driver
+ #                        emits every frame from the one RX page and each copy's
+ #                        header reaches the NIC as the WQE inline header
++#   fanout_tc.bpf.o      the stock-kernel control: no clone action, the copies
++#                        made at TC ingress on this same node
+ #
+ # axdp_tx.h is the BPF side of that descriptor's ABI; the copy here is the one
+ # from mellanox-clone-xdp/examples/inline-clone, which documents it.
+@@ -19,7 +21,7 @@ BPF_CFLAGS := -g -O2 -target bpf -I. $(LIBBPF_CFLAGS) -Wall \
+ 
+ .PHONY: all clean
+ 
+-all: fanout fanout.bpf.o fanout_inline.bpf.o
++all: fanout fanout.bpf.o fanout_inline.bpf.o fanout_tc.bpf.o
+ 
+ fanout.bpf.o: fanout.bpf.c fanout_common.h axdp_tx.h
+ 	$(CLANG) $(BPF_CFLAGS) -c $< -o $@
+@@ -27,8 +29,11 @@ fanout.bpf.o: fanout.bpf.c fanout_common.h axdp_tx.h
+ fanout_inline.bpf.o: fanout.bpf.c fanout_common.h axdp_tx.h
+ 	$(CLANG) $(BPF_CFLAGS) -DAXDP_INLINE -c $< -o $@
+ 
++fanout_tc.bpf.o: fanout.bpf.c fanout_common.h axdp_tx.h
++	$(CLANG) $(BPF_CFLAGS) -DFANOUT_TC -c $< -o $@
++
+ fanout: fanout.c fanout_common.h
+ 	$(CC) -g -O2 -Wall -I. $(LIBBPF_CFLAGS) -o $@ $< $(LIBBPF_LDFLAGS)
+ 
+ clean:
+-	rm -f fanout fanout.bpf.o fanout_inline.bpf.o
++	rm -f fanout fanout.bpf.o fanout_inline.bpf.o fanout_tc.bpf.o
+diff --git a/xdp-fanout/fanout.bpf.c b/xdp-fanout/fanout.bpf.c
+index 4d35d22..1beefd3 100644
+--- a/xdp-fanout/fanout.bpf.c
++++ b/xdp-fanout/fanout.bpf.c
+@@ -13,7 +13,7 @@
+  * cluster, so that the baseline and the TC variant traverse exactly the same
+  * hops as the two XDP ones and only the number of packets on the wire differs.
+  *
+- * Two builds out of this file:
++ * Three builds out of this file:
+  *
+  *   (default)      each copy gets its own page and its headers are rewritten
+  *                  in place, the way XDP has always done it;
+@@ -23,6 +23,23 @@
+  *                  handed to the NIC as the WQE inline header instead of being
+  *                  written into the packet. Nothing in the packet is touched,
+  *                  which is exactly what that path requires.
++ *   -DFANOUT_TC    the control: no clone action at all, so it runs on a stock
++ *                  kernel and driver. XDP passes the broadcast up, and
++ *                  fanout_tc, a TC ingress program on this same node, makes the
++ *                  copies with bpf_clone_redirect(). The duplication happens on
++ *                  the same machine and in the same place in the path as in the
++ *                  two XDP_CLONE builds, so the difference between this point
++ *                  and theirs is the mechanism, and nothing else. Without it,
++ *                  the XDP points' lead over Electrode's TC offload is the
++ *                  lead of *any* duplication done off the leader.
++ *
++ * Why not a devmap with BPF_F_BROADCAST, the other stock way to fan out from
++ * XDP. Every copy has to be readdressed to its own follower, and every slot
++ * of the devmap would point at the same interface: the broadcast hands out
++ * identical frames, and a devmap egress program cannot tell which slot a
++ * frame came from -- the bulk queue is per device, so all of them run under
++ * the first slot's program. The re-run per copy that XDP_CLONE does is
++ * exactly what that path lacks.
+  */
+ #define BPF_NO_GLOBAL_DATA
+ #include <linux/bpf.h>
+@@ -32,6 +49,7 @@
+ #include <linux/if_ether.h>
+ #include <linux/in.h>
+ #include <linux/ip.h>
++#include <linux/pkt_cls.h>
+ #include <linux/udp.h>
+ 
+ #include "axdp_tx.h"
+@@ -311,6 +329,13 @@ int fanout(struct xdp_md *ctx) {
+ 
+   if (h.ip->daddr == c->fanout_ip && !parse_udp(ctx, &h) &&
+       h.udp->dest == c->fanout_port) {
++#ifdef FANOUT_TC
++    /* Untouched, up to TC ingress, where fanout_tc makes the copies. A
++     * replica of this node's own is not supported by this build: the loader
++     * refuses -L, so local_idx is always -1 here.
++     */
++    return XDP_PASS;
++#else
+     /* The broadcast. One packet in, one per recipient out. */
+     __s32 from = sender_idx(h.ip);
+     __u32 count = c->n_replicas - (from >= 0 ? 1 : 0);
+@@ -357,6 +382,7 @@ int fanout(struct xdp_md *ctx) {
+       return XDP_TX;
+ 
+     return XDP_CLONE_TX(count - 1);
++#endif /* FANOUT_TC */
+   }
+ 
+   /* Addressed to the replica this node runs: up its own stack, not routed. */
+@@ -376,4 +402,81 @@ int fanout(struct xdp_md *ctx) {
+   return XDP_TX;
+ }
+ 
++#ifdef FANOUT_TC
++/* The control's duplication: one clone per recipient, every replica but the
++ * sender, each readdressed in place before it is cloned and sent out of the
++ * interface the broadcast came in on. The original is then dropped -- it has
++ * been duplicated for everyone, as in Electrode's FastBroadCast.
++ *
++ * Rewriting the packet after a clone is safe: bpf_clone_redirect() makes the
++ * original's head writable again before it returns, so the frame already
++ * queued keeps its own header.
++ */
++SEC("tcx/ingress")
++int fanout_tc(struct __sk_buff *skb) {
++  struct fanout_peer *peer, *src;
++  struct fanout_cfg *c;
++  struct ethhdr *eth;
++  struct iphdr *ip;
++  struct udphdr *udp;
++  void *data, *data_end;
++  __u32 zero = 0;
++  __s32 from;
++
++  c = bpf_map_lookup_elem(&cfg, &zero);
++  if (!c)
++    return TC_ACT_OK;
++
++  data = (void *)(long)skb->data;
++  data_end = (void *)(long)skb->data_end;
++  eth = data;
++  ip = (void *)(eth + 1);
++  udp = (void *)(ip + 1);
++  if ((void *)(udp + 1) > data_end)
++    return TC_ACT_OK;
++  if (eth->h_proto != bpf_htons(ETH_P_IP) || ip->ihl != 5 ||
++      ip->protocol != IPPROTO_UDP)
++    return TC_ACT_OK;
++  if (ip->daddr != c->fanout_ip || udp->dest != c->fanout_port)
++    return TC_ACT_OK;
++
++  src = bpf_map_lookup_elem(&peer_by_ip, &ip->saddr);
++  from = src ? src->idx : -1;
++
++#pragma clang loop unroll(disable)
++  for (int i = 0; i < FANOUT_MAX_PEERS; i++) {
++    /* A key of its own, not &i: see FastBroadCast in fast_kern.c. */
++    __u32 key = i;
++
++    if ((__u32)i >= c->n_replicas)
++      break;
++    if (i == from)
++      continue;
++    peer = bpf_map_lookup_elem(&replicas, &key);
++    if (!peer)
++      continue;
++
++    /* The previous bpf_clone_redirect() may have moved the buffer. */
++    data = (void *)(long)skb->data;
++    data_end = (void *)(long)skb->data_end;
++    eth = data;
++    ip = (void *)(eth + 1);
++    udp = (void *)(ip + 1);
++    if ((void *)(udp + 1) > data_end)
++      break;
++
++    __builtin_memcpy(eth->h_source, c->self_mac, ETH_ALEN);
++    __builtin_memcpy(eth->h_dest, peer->eth, ETH_ALEN);
++    udp->dest = peer->port;
++    udp->check = 0;
++    ip->daddr = peer->addr;
++    ip->check = ip_checksum(ip);
++
++    bpf_clone_redirect(skb, skb->ifindex, 0);
++  }
++
++  return TC_ACT_SHOT;
++}
++#endif /* FANOUT_TC */
++
+ char LICENSE[] SEC("license") = "GPL";
+diff --git a/xdp-fanout/fanout.c b/xdp-fanout/fanout.c
+index 174dc55..13970df 100644
+--- a/xdp-fanout/fanout.c
++++ b/xdp-fanout/fanout.c
+@@ -1,9 +1,9 @@
+ /* SPDX-License-Identifier: GPL-2.0 */
+ /* Loader for the Electrode fan-out node.
+  *
+- * One binary drives both builds of the object -- the copy path and the
+- * shared-page inline one -- because everything it configures lives in maps
+- * rather than in the program's global data.
++ * One binary drives all three builds of the object -- the copy path, the
++ * shared-page inline one and the stock-kernel TC control -- because everything
++ * it configures lives in maps rather than in the program's global data.
+  */
+ #include <arpa/inet.h>
+ #include <errno.h>
+@@ -16,6 +16,7 @@
+ #include <sys/resource.h>
+ #include <sys/socket.h>
+ #include <net/if_arp.h>
++#include <linux/if_link.h>
+ #include <linux/if_packet.h>
+ #include <unistd.h>
+ 
+@@ -35,6 +36,8 @@ static int local_idx = -1;         /* -I <index>: which replica that is */
+ static int ifindex;
+ static struct bpf_object *obj;
+ static volatile int attached;
++static struct bpf_program *tc_prog;
++static struct bpf_link *tc_link;
+ 
+ /* Peers that are not replicas -- the client, above all. The fan-out node is
+  * the router for them too, so it needs their MAC.
+@@ -285,7 +288,9 @@ static void fill_maps(void) {
+ static void on_signal(int sig) {
+   (void)sig;
+   if (attached)
+-    bpf_xdp_detach(ifindex, 0, NULL);
++    bpf_xdp_detach(ifindex, XDP_FLAGS_DRV_MODE, NULL);
++  if (tc_link)
++    bpf_link__destroy(tc_link);
+   printf("\ndetached\n");
+   exit(0);
+ }
+@@ -313,14 +318,45 @@ int main(int argc, char *argv[]) {
+     fprintf(stderr, "Error: no program 'fanout' in %s\n", objpath);
+     return 1;
+   }
++  /* Only in the stock-kernel control build (fanout_tc.bpf.o): the copies are
++   * made at TC ingress, and the XDP program passes the broadcast up to it. */
++  tc_prog = bpf_object__find_program_by_name(obj, "fanout_tc");
++  if (tc_prog && local_spec[0]) {
++    fprintf(stderr, "Error: the TC control build does not serve a local "
++                    "replica (-L): it has no XDP_CLONE_PASS to keep the "
++                    "original for it\n");
++    return 1;
++  }
+ 
+   fill_maps();
+ 
+   signal(SIGINT, on_signal);
+   signal(SIGTERM, on_signal);
+ 
+-  if (bpf_xdp_attach(ifindex, bpf_program__fd(prog), 0, NULL)) {
+-    fprintf(stderr, "Error: XDP attach on %s: %s\n", ifname, strerror(errno));
++  /* A tcx link rather than a clsact filter: it goes away with this process,
++   * however it dies, so a killed run cannot leave the next one measuring
++   * through a stale clone program. Attached before the XDP program, so that
++   * no broadcast is passed up before something is there to duplicate it. */
++  if (tc_prog) {
++    tc_link = bpf_program__attach_tcx(tc_prog, ifindex, NULL);
++    if (!tc_link) {
++      fprintf(stderr, "Error: tcx ingress attach on %s: %s\n", ifname,
++              strerror(errno));
++      return 1;
++    }
++    printf("broadcast duplicated at TC ingress (bpf_clone_redirect), "
++           "stock kernel path\n");
++  }
++
++  /* Native mode, never the silent fallback to generic XDP: in generic mode the
++   * clone actions do not exist and the routing half runs on an skb, so the
++   * run would measure another datapath while looking like this one. */
++  if (bpf_xdp_attach(ifindex, bpf_program__fd(prog), XDP_FLAGS_DRV_MODE,
++                     NULL)) {
++    fprintf(stderr, "Error: native XDP attach on %s: %s\n", ifname,
++            strerror(errno));
++    if (tc_link)
++      bpf_link__destroy(tc_link);
+     return 1;
+   }
+   attached = 1;
+-- 
+2.43.0
+

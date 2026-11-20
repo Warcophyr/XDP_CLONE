@@ -1,0 +1,389 @@
+From 5b62bc73e9a602a9dfd2c6b227ce0c614ccdefa8 Mon Sep 17 00:00:00 2001
+From: cizzoo <ffrancy01@gmail.com>
+Date: Fri, 20 Nov 2026 17:07:01 +0000
+Subject: [PATCH 2/4] harness: refuse the runs that would measure something
+ else
+
+Each of these produced a full row of plausible numbers, or dropped rows
+without saying whose:
+
+- The driver. Preflight only checked that some mlx5_core was loaded; the
+  stock one loads too, and under it xdp and xdp-inline drop every
+  broadcast. Those two variants now compare the loaded srcversion with the
+  clone driver's (CLONE_KO, or CLONE_SRCVERSION), and every row records
+  the srcversion it ran on, so report.py can say when a sweep mixed them.
+
+- The steering. fanout_* read queue 0's core whether or not dut-cores.sh
+  fanout had run. Without the ntuple rule the broadcast hashes to any
+  queue and the number describes an arbitrary core; and in baseline and
+  tc the routed frames then share cores with the clients in a way the
+  XDP points' do not. run.sh now wants the rule, queue 0's interrupt on
+  one cpu and irqbalance off. STEERING_CHECK=0 runs anyway, with the
+  fanout_* columns left empty.
+
+- The clients. With nosmt, cpus 16-31 are offline and DUT_CLIENT_CPUS is
+  8-31: every client process pinned past 15 failed in taskset and the run
+  went on with a third of its clients. Client cpus are now filtered by
+  what is online, more processes than cpus is refused, sweep.sh sizes
+  --client-procs from the same count, and parse.py marks a run ok=0 when
+  fewer clients report than the run was labelled with.
+
+- report.py printed one total of dropped rows. It now lists them per
+  cluster size, variant and reason, since a variant that fails more at
+  high load has its peak taken over the survivors.
+
+- verify.sh handed the fan-out node the replica port (12345) as the
+  broadcast address; the leader has sent to 12000 since the fan-out node
+  learned to run a replica of its own, so the XDP points could not be
+  verified at all.
+
+Checked on maestrale as it is today (stock mlx5_core, no ntuple rule,
+nosmt): each refusal fires in preflight, before anything is touched.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ scripts/node.sh   |  12 +++++-
+ scripts/parse.py  |  13 +++++-
+ scripts/report.py |  21 ++++++++--
+ scripts/run.sh    | 105 +++++++++++++++++++++++++++++++++++++++++++++-
+ scripts/sweep.sh  |  18 ++++++--
+ scripts/verify.sh |   5 ++-
+ 6 files changed, 162 insertions(+), 12 deletions(-)
+
+diff --git a/scripts/node.sh b/scripts/node.sh
+index 699a359..d7a1d27 100755
+--- a/scripts/node.sh
++++ b/scripts/node.sh
+@@ -47,7 +47,13 @@ expand_cpus() {
+ }
+ 
+ read -ra REPLICA_CPU_LIST <<< "$(expand_cpus "$REPLICA_CPUS")"
+-read -ra CLIENT_CPU_LIST <<< "$(expand_cpus "$CLIENT_CPUS")"
++# Only the online ones: a client process pinned to an offline cpu never starts,
++# and the run would go on with fewer clients than it is labelled with.
++online=" $(expand_cpus "$(cat /sys/devices/system/cpu/online)") "
++CLIENT_CPU_LIST=()
++for c in $(expand_cpus "$CLIENT_CPUS"); do
++    [[ $online == *" $c "* ]] && CLIENT_CPU_LIST+=("$c")
++done
+ 
+ mkdir -p "$run"
+ 
+@@ -159,6 +165,10 @@ cmd_client() {
+         echo "clients ($clients) must divide by processes ($procs)" >&2
+         exit 1
+     fi
++    if [ "$procs" -gt "${#CLIENT_CPU_LIST[@]}" ]; then
++        echo "$procs client processes, but only ${#CLIENT_CPU_LIST[@]} online cpus in CLIENT_CPUS=$CLIENT_CPUS" >&2
++        exit 1
++    fi
+ 
+     # Unlink rather than truncate: with fs.protected_regular set, root cannot
+     # open someone else's file for writing in a sticky directory like /tmp.
+diff --git a/scripts/parse.py b/scripts/parse.py
+index ae62863..b55730c 100755
+--- a/scripts/parse.py
++++ b/scripts/parse.py
+@@ -39,7 +39,7 @@ FIELDS = ["variant", "replicas", "threads", "payload", "client_procs", "requests
+           "leader_steady_pct", "leader_steady_core_pct",
+           "follower_cpu", "follower_steady_pct", "follower_steady_core_pct",
+           "follower_is_fanout", "little_ratio", "starved_clients",
+-          "ok", "note"]
++          "mlx5_srcversion", "ok", "note"]
+ 
+ 
+ def main():
+@@ -100,6 +100,9 @@ def main():
+     ap.add_argument("--follower-steady-pct", type=float, default=None)
+     ap.add_argument("--follower-steady-core-pct", type=float, default=None)
+     ap.add_argument("--follower-is-fanout", default=None)
++    # Which mlx5_core the DUT ran. Every variant of a sweep has to have run on
++    # the same one, and the stock and clone drivers both load as mlx5_core.
++    ap.add_argument("--mlx5-srcversion", default=None)
+     ap.add_argument("--out")
+     a = ap.parse_args()
+ 
+@@ -140,6 +143,8 @@ def main():
+         row["follower_cpu"] = a.follower_cpu
+     if a.follower_is_fanout:
+         row["follower_is_fanout"] = a.follower_is_fanout
++    if a.mlx5_srcversion:
++        row["mlx5_srcversion"] = a.mlx5_srcversion
+ 
+     if not done:
+         row["ok"] = 0
+@@ -198,6 +203,12 @@ def main():
+         row["ok"] = 1 if "view change" not in text.lower() else 0
+         if not row["ok"]:
+             row["note"] = "view change"
++        elif len(done) != a.threads:
++            # One "Completed" line per client. Fewer means client processes
++            # that never ran -- pinned to an offline cpu, killed by the
++            # deadline -- and the run measured fewer clients than its label.
++            row["ok"] = 0
++            row["note"] = f"clients {len(done)} of {a.threads}"
+         elif not row["median_us"]:
+             # Every client reported, and not one of them completed a request
+             # inside the window: the clients ran, the cluster did not serve
+diff --git a/scripts/report.py b/scripts/report.py
+index 4e97fee..1d4135d 100755
+--- a/scripts/report.py
++++ b/scripts/report.py
+@@ -35,15 +35,22 @@ def main():
+     os.makedirs(outdir, exist_ok=True)
+ 
+     rows = defaultdict(list)
+-    dropped = 0
++    dropped = defaultdict(int)
++    drivers = defaultdict(set)
+     unmeasured = defaultdict(int)
+     for r in csv.DictReader(open(a.csv)):
+         # ok=0, or a row with no latency at all: the clients ran and the
+         # cluster served none of them, which parse.py called ok=1 before it
+         # knew to look. Either way there is nothing in it to summarise.
+         if r.get("ok") != "1" or not r.get("median_us"):
+-            dropped += 1
++            # Counted per point and reason, not in one total: a variant that
++            # fails more often at high load has its peak taken over the runs
++            # that survived, and that has to be visible next to the peak.
++            dropped[(int(r["replicas"]), r["variant"],
++                     r.get("note") or "ok=0")] += 1
+             continue
++        if r.get("mlx5_srcversion"):
++            drivers[r["mlx5_srcversion"]].add(r["variant"])
+         # A sweep from before the comparison was cut down to four points can
+         # still be summarised; the variants it no longer covers are named
+         # rather than silently folded in.
+@@ -59,11 +66,17 @@ def main():
+         rows[key].append(r)
+ 
+     if dropped:
+-        print(f"({dropped} rows dropped: ok=0)")
++        print(f"({sum(dropped.values())} rows dropped, ok=0:)")
++        for (n, v, why), c in sorted(dropped.items()):
++            print(f"   {n:>3} replicas  {v:<11} x{c}  {why}")
++    if len(drivers) > 1:
++        print("(WARNING: the sweep ran on more than one mlx5_core: " +
++              "; ".join(f"{sv} for {', '.join(sorted(vs))}"
++                        for sv, vs in drivers.items()) + ")")
+     if unmeasured:
+         print("(ignored: " + ", ".join(f"{v} x{c}" for v, c in
+                                        sorted(unmeasured.items())) + ")")
+-    if dropped or unmeasured:
++    if dropped or unmeasured or len(drivers) > 1:
+         print()
+ 
+     def col(rs, name):
+diff --git a/scripts/run.sh b/scripts/run.sh
+index a5abd47..3bb7887 100755
+--- a/scripts/run.sh
++++ b/scripts/run.sh
+@@ -52,6 +52,15 @@ CLIENTS_ON_DUT=${CLIENTS_ON_DUT:-1}
+ # Away from the fan-out core (dut-cores.sh pins it to cpu 1) and away from the
+ # local replica's (DUT_REPLICA_CPU, 3).
+ DUT_CLIENT_CPUS=${DUT_CLIENT_CPUS:-8-31}
++# The out-of-tree clone driver, to tell it from the stock mlx5_core: the XDP
++# points need it, and with the stock one loaded they drop every broadcast. Its
++# srcversion is what is compared; CLONE_SRCVERSION can give it directly.
++CLONE_KO=${CLONE_KO:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)/mellanox-clone-xdp/mellanox-out-of-tree-clone/mlx5/core/mlx5_core.ko}
++CLONE_SRCVERSION=${CLONE_SRCVERSION:-}
++# 0 skips the check that the broadcast is steered to a core of its own. The
++# run then still happens, but its fanout_* columns are left empty: without the
++# steering they describe whichever core queue 0 happens to be on.
++STEERING_CHECK=${STEERING_CHECK:-1}
+ # All of grecale for the replicas when the clients are not there; otherwise the
+ # split the old topology used.
+ REPLICA_CPUS=${REPLICA_CPUS:-0-31}
+@@ -130,6 +139,75 @@ preflight() {
+     done
+     [ -r /sys/module/mlx5_core/srcversion ] || {
+         echo "mlx5_core is not loaded" >&2; exit 1; }
++
++    # Loaded is not enough: the stock mlx5_core loads as well, and with it the
++    # XDP points drop every broadcast. They fail loudly then -- a view change,
++    # ok=0 -- but report.py drops ok=0 rows, so what is left is a sweep with
++    # holes in exactly the variants it is about.
++    case "$variant" in
++    xdp|xdp-inline)
++        local loaded want
++        loaded=$(cat /sys/module/mlx5_core/srcversion)
++        want=$CLONE_SRCVERSION
++        if [ -z "$want" ]; then
++            if [ ! -r "$CLONE_KO" ]; then
++                echo "cannot tell whether mlx5_core is the clone driver: no $CLONE_KO" >&2
++                echo "  set CLONE_KO to the clone driver's .ko, or CLONE_SRCVERSION" >&2
++                exit 1
++            fi
++            want=$(modinfo -F srcversion "$CLONE_KO")
++        fi
++        if [ "$loaded" != "$want" ]; then
++            echo "mlx5_core is srcversion $loaded, the clone driver is $want:" >&2
++            echo "  $variant needs XDP_CLONE_TX, which only the clone driver has" >&2
++            exit 1
++        fi
++        ;;
++    esac
++
++    # The broadcast on a core of its own (`dut-cores.sh fanout`): an ntuple
++    # rule sending UDP/$FANOUT_PORT to queue 0, queue 0's interrupt on one cpu,
++    # and irqbalance off so that it stays there. Without all three the fanout_*
++    # columns measure an arbitrary core, and in baseline and tc the routed
++    # frames share cores with the clients in a way the XDP points' do not.
++    if [ "$STEERING_CHECK" = 1 ]; then
++        local why=""
++        if ! sudo ethtool -n "$ETH" 2>/dev/null | awk -v p="$FANOUT_PORT" '
++                /^Filter:/                 { port = "" }
++                /Dest port:/               { port = $3 }
++                /Action: Direct to queue/  { if (port == p && $NF == 0) found = 1 }
++                END { exit !found }'; then
++            why="no ntuple rule sends udp/$FANOUT_PORT to queue 0"
++        elif systemctl is-active --quiet irqbalance 2>/dev/null; then
++            why="irqbalance is running and will move queue 0's interrupt"
++        else
++            local q0
++            q0=$(fanout_queue_irq_affinity)
++            if [ -z "$q0" ] || [[ $q0 == *[,-]* ]]; then
++                why="queue 0's interrupt is not pinned to one cpu (${q0:-unknown})"
++            fi
++        fi
++        if [ -n "$why" ]; then
++            echo "the broadcast is not steered to a core of its own: $why" >&2
++            echo "  sudo scripts/dut-cores.sh fanout $ETH 1 $FANOUT_PORT" >&2
++            echo "  (or STEERING_CHECK=0 to run without, and no fanout_* columns)" >&2
++            exit 1
++        fi
++    fi
++
++    # One client process per online core. A process pinned to an offline cpu
++    # never starts -- taskset refuses it -- and the run goes on with fewer
++    # clients than it is labelled with. With nosmt, cpus 16-31 are offline
++    # and DUT_CLIENT_CPUS=8-31 loses two processes in three.
++    if [ "$CLIENTS_ON_DUT" = 1 ]; then
++        local usable
++        read -ra usable <<< "$(client_cpus)"
++        if [ "$client_procs" -gt "${#usable[@]}" ]; then
++            echo "$client_procs client processes, but only ${#usable[@]} online cpus in" >&2
++            echo "  DUT_CLIENT_CPUS=$DUT_CLIENT_CPUS (online: $(cat /sys/devices/system/cpu/online))" >&2
++            exit 1
++        fi
++    fi
+ }
+ 
+ # "8-31,3" -> "8 9 10 ... 31 3"
+@@ -147,6 +225,27 @@ expand_cpus() {
+     echo "${out[@]}"
+ }
+ 
++# DUT_CLIENT_CPUS without the cpus that are offline.
++client_cpus() {
++    local c online=" $(expand_cpus "$(cat /sys/devices/system/cpu/online)") " out=()
++    for c in $(expand_cpus "$DUT_CLIENT_CPUS"); do
++        [[ $online == *" $c "* ]] && out+=("$c")
++    done
++    echo "${out[@]}"
++}
++
++# The affinity list of queue 0's completion interrupt, as written.
++fanout_queue_irq_affinity() {
++    local pci irq name
++    pci=$(basename "$(readlink -f "/sys/class/net/$ETH/device")")
++    for irq in $(ls "/sys/class/net/$ETH/device/msi_irqs" 2>/dev/null | sort -n); do
++        name=$(awk -v k="$irq:" '$1 == k {print $NF; exit}' /proc/interrupts)
++        case "$name" in
++            mlx5_comp*@pci:"$pci") cat "/proc/irq/$irq/smp_affinity_list"; return ;;
++        esac
++    done
++}
++
+ local_client_log=/tmp/electrode-client-local.log
+ follower_samples=/tmp/electrode-follower.samples
+ 
+@@ -227,7 +326,7 @@ run_clients_local() {
+         echo "clients ($threads) must divide by processes ($client_procs)" >&2
+         return 1
+     fi
+-    read -ra cpus <<< "$(expand_cpus "$DUT_CLIENT_CPUS")"
++    read -ra cpus <<< "$(client_cpus)"
+ 
+     rm -f "$local_client_log" "$local_client_log".*
+     for (( j = 0; j < client_procs; j++ )); do
+@@ -503,7 +602,8 @@ dut_busiest_cpu=$(echo "$percore" | awk '
+ # everything.
+ fanout_cpu=""
+ fanout_irq_share=""
+-fanout_queue=$(fanout_queue_cpu)
++fanout_queue=""
++[ "$STEERING_CHECK" = 1 ] && fanout_queue=$(fanout_queue_cpu)
+ if [ -n "$fanout_queue" ]; then
+     fanout_cpu="cpu$fanout_queue"
+     fanout_irq_share=$(join /tmp/electrode-irq.0 /tmp/electrode-irq.1 | awk -v c="$fanout_cpu" '
+@@ -570,6 +670,7 @@ python3 "$here/parse.py" \
+     --variant "$variant" --replicas "$replicas" --requests "$requests" \
+     --threads "$threads" --client-procs "$client_procs" --warmup "$warmup" --rep "$rep" \
+     --payload "$payload" \
++    --mlx5-srcversion "$(cat /sys/module/mlx5_core/srcversion)" \
+     --dut-busy-cores "$dut_busy" --dut-softirq-cores "$dut_softirq" \
+     --dut-loader-cpu-s "$dut_loader" \
+     --dut-busiest-pct "$dut_busiest" --dut-busiest-cpu "${dut_busiest_cpu#cpu}" \
+diff --git a/scripts/sweep.sh b/scripts/sweep.sh
+index 687bbec..8131d94 100755
+--- a/scripts/sweep.sh
++++ b/scripts/sweep.sh
+@@ -6,8 +6,9 @@
+ #
+ # The clients run on this machine by default (CLIENTS_ON_DUT), so grecale
+ # spends all of itself on replicas and --client-procs can be as wide as the
+-# cores this node has spare -- DUT_CLIENT_CPUS is twenty-four of them, hence a
+-# default of 24. At every client count in the sweep that leaves one or two
++# cores this node has spare: by default, the cpus of DUT_CLIENT_CPUS that are
++# online -- twenty-four with SMT on, eight with nosmt, where cpus 16-31 do not
++# exist and a process pinned to one never starts. At every client count in the sweep that leaves one or two
+ # clients per process, so the thing that saturates is the leader or the fan-out
+ # core, never a client process. That was the failure the per-process split was
+ # introduced for in the first place.
+@@ -40,7 +41,18 @@ REMOTE=${REMOTE:-XDP_CLONE/electrode}
+ variants=(baseline tc xdp xdp-inline tc-fanout)
+ replicas=(3)
+ threads=(2 4 8 16 32 64 128)
+-client_procs=24
++DUT_CLIENT_CPUS=${DUT_CLIENT_CPUS:-8-31}
++client_procs=$(python3 - "$DUT_CLIENT_CPUS" "$(cat /sys/devices/system/cpu/online)" <<'PY'
++import sys
++def cpus(spec):
++    out = set()
++    for part in spec.split(","):
++        lo, _, hi = part.partition("-")
++        out.update(range(int(lo), int(hi or lo) + 1))
++    return out
++print(len(cpus(sys.argv[1]) & cpus(sys.argv[2])))
++PY
++)
+ requests=10000
+ warmup=3
+ # Seconds of measurement per run. The client then stops on a clock and every
+diff --git a/scripts/verify.sh b/scripts/verify.sh
+index 37f64f2..d79b8a9 100755
+--- a/scripts/verify.sh
++++ b/scripts/verify.sh
+@@ -34,6 +34,9 @@ GRECALE=${GRECALE:-grecale}
+ REMOTE=${REMOTE:-XDP_CLONE/electrode}
+ FANOUT_IP=${FANOUT_IP:-192.168.101.1}
+ PORT=${PORT:-12345}
++# The address the leader's broadcast goes to, which is not the replica port:
++# it has been 12000 since the fan-out node learned to run a replica of its own.
++FANOUT_PORT=${FANOUT_PORT:-12000}
+ REQUESTS=${REQUESTS:-3000}
+ REPLICAS=${REPLICAS:-3}
+ 
+@@ -72,7 +75,7 @@ for v in "${variants[@]}"; do
+ 
+     cleanup
+     sudo setsid nohup "$root/xdp-fanout/fanout" "$ETH" \
+-        -f "$FANOUT_IP:$PORT" -o "$root/xdp-fanout/$object" \
++        -f "$FANOUT_IP:$FANOUT_PORT" -o "$root/xdp-fanout/$object" \
+         -c "$root/config.txt" -m "$root/config.macs" \
+         -e "$(cat "$root/config.extra")" \
+         > /tmp/electrode-verify.log 2>&1 < /dev/null &
+-- 
+2.43.0
+

@@ -1,0 +1,271 @@
+From 7df762013194c0eca4aebdb8f471c57b6c353883 Mon Sep 17 00:00:00 2001
+From: cizzoo <ffrancy01@gmail.com>
+Date: Fri, 20 Nov 2026 17:09:14 +0000
+Subject: [PATCH 4/4] XDP_CLONE.md: say which numbers predate the harness fixes
+
+Every table here was measured before the fixes that followed it: the
+request-count window that read up to twice the throughput at 31
+replicas, coalescing off, the MTU mismatch, the clients on grecale, the
+leader sharing its core, a fixed run order -- and, above all, with no
+point that separates XDP_CLONE from simply duplicating off the leader.
+A section at the top says so, each table carries a note of which of
+those applies, and the five points, the run instructions and the known
+limits describe the harness as it now is. The single-machine NIC is
+added as a limit: the leader's n-1 sends in baseline and tc load the
+queues the followers are served by, which a real cluster would not.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ XDP_CLONE.md | 128 ++++++++++++++++++++++++++++++++++++++++++---------
+ 1 file changed, 106 insertions(+), 22 deletions(-)
+
+diff --git a/XDP_CLONE.md b/XDP_CLONE.md
+index e8a04c3..e8f5123 100644
+--- a/XDP_CLONE.md
++++ b/XDP_CLONE.md
+@@ -5,6 +5,43 @@ tree build and run on Ubuntu 24.04 with a stock kernel. Upstream is
+ [Electrode-NSDI23/Electrode](https://github.com/Electrode-NSDI23/Electrode),
+ NSDI'23.
+ 
++## Status of the numbers below (branch `conext`)
++
++**Every table in this document was measured before the harness fixes that
++followed it, and none of them should be cited until it is measured again.**
++In order of how much they change:
++
++- **Nothing separated the mechanism from the move.** The XDP points duplicate
++  on another machine *and* with another mechanism, and their lead over `tc`
++  was read as XDP_CLONE's. With the fan-out core 82-99% idle, any duplicator on
++  that node may buy the same lead. `tc-fanout` (*The five points*) is that
++  duplicator on a stock kernel; without it in a table, the table says nothing
++  about XDP_CLONE.
++- **The tables of 11 to 15 September** (*What it measures*, the 31-replica
++  ones, the prune comparison) predate the fixed measurement window: clients
++  stopped on a request count, and summing their rates read up to twice the
++  throughput at 31 replicas (`bench/benchmark.h`). They also predate the MTU
++  fix of 22 September (stragglers at 15 and 31 replicas), ran with interrupt
++  coalescing off, which `tune.sh` measures as halving the throughput at 31
++  replicas, and had the clients on grecale, which this document calls the
++  ceiling of that topology.
++- **The leader did not have a core to itself.** At 15 and 31 replicas it shared
++  one with a follower, so the leader-CPU figures and the per-request fit of
++  *Where the leader's time actually goes* are the leader plus a follower.
++- **The padding comparison** sets a one-repetition sweep in the current
++  topology beside an archived sweep from the old one; its "changes nothing"
++  is not a comparison of like with like.
++- **Runs could be shorter of clients than their label** (client processes
++  pinned to offline cpus never started), **the fan-out core was not checked to
++  be the one doing the duplication**, and **nothing checked that the clone
++  driver was loaded**. `run.sh` now refuses all three, `parse.py` marks a run
++  short of clients `ok=0`, and every row records the `mlx5_core` it ran on.
++- **The run order was fixed**, baseline first in every repetition; `sweep.sh`
++  now shuffles it from a recorded seed.
++
++The tables are kept as the record of what was measured, each with a note of
++which of these applies.
++
+ ## Why a fan-out node
+ 
+ Electrode's broadcast offload, `SEC("FastBroadCast")` in
+@@ -34,7 +71,7 @@ copies leave from there.
+ The clients run on maestrale, beside the fan-out program; see *Saturating the
+ fan-out node*.
+ 
+-## The four points
++## The five points
+ 
+ | variant | where the broadcast is duplicated | packets on the wire |
+ |---|---|---|
+@@ -42,8 +79,18 @@ fan-out node*.
+ | `tc` | the leader's own TC egress hook — Electrode's offload | n in, n out |
+ | `xdp` | the fan-out node, `XDP_CLONE_TX`, a page and a header rewrite per copy | 1 in, n out |
+ | `xdp-inline` | the fan-out node, descriptor stamped on the original: one shared RX page, each copy's header handed to the NIC as the WQE inline header | 1 in, n out |
+-
+-In all four the packet crosses the fan-out node on its way to a follower, so
++| `tc-fanout` | the fan-out node, on a **stock kernel and driver**: XDP passes the broadcast up, a TC ingress program makes one `bpf_clone_redirect()` per recipient | 1 in, n out |
++
++`tc-fanout` is the control the comparison was missing. The XDP points differ
++from `tc` in two things at once -- the duplication leaves the leader, and it is
++done by XDP_CLONE -- and only `tc-fanout` splits them: `tc` against `tc-fanout`
++is what moving the duplication off the leader buys, `tc-fanout` against `xdp`
++is what XDP_CLONE adds on top. A devmap with `BPF_F_BROADCAST` cannot be this
++control: every copy has to be readdressed to its own follower, all the slots
++would point at one interface, and an egress program cannot tell which slot a
++frame came from.
++
++In all five the packet crosses the fan-out node on its way to a follower, so
+ the hop count is identical and what the numbers compare is the duplication
+ itself. That parity is the whole reason for the network-namespace topology:
+ put the replicas side by side in one namespace and their packets never reach a
+@@ -92,7 +139,7 @@ second). It does two jobs:
+   destination for its own recipient. The source address and port are never
+   touched, so a follower answers the leader and not this node.
+ - **routing**: everything else is forwarded to its destination by rewriting the
+-  two MAC addresses, which is what gives the four variants the same hop count.
++  two MAC addresses, which is what gives every variant the same hop count.
+ 
+ *Except the sender*, not *except the leader*. `VRClient::SendRequest()` sends
+ **every** request with `SendMessageToAll()`, not just the retries — so a
+@@ -104,8 +151,8 @@ only**. `TC_BROADCAST` acts on packets whose view word has the top bit set, and
+ only the leader's `CloseBatch()`, `SendNullCommit()` and `ResendPrepare()` set
+ it; offloading the client's request broadcast as well would hand the XDP points
+ a saving the TC point does not have, and with `-t` clients sharing one process
+-and one event loop, a large one. The client sends its three unicasts in all
+-four variants.
++and one event loop, a large one. The client sends its three unicasts in every
++variant.
+ 
+ On the inline build nothing in the packet is written at all: the 42-byte
+ Ethernet/IP/UDP header is built in the run's own metadata, stamped with
+@@ -127,14 +174,24 @@ On maestrale (the DUT), which drives the whole thing over ssh:
+ 
+ ```bash
+ make -C xdp-fanout                                   # once
++sudo scripts/dut-cores.sh fanout enp52s0f1np1 1      # the broadcast on cpu 1 alone
++export CLONE_KO=<path to the clone driver's mlx5_core.ko>
+ scripts/run.sh --variant xdp-inline --replicas 3 --threads 4
+-scripts/sweep.sh --replicas 3 5 7 --threads 1 2 4 8 16 --reps 3 --out results/e1.csv
++scripts/sweep.sh --replicas 3 5 7 --threads 2 4 8 16 32 64 --reps 3 --out results/e1.csv
+ ```
+ 
+-`sweep.sh` pins both machines to `performance` and turns interrupt coalescing
+-off for the duration, then puts them back: a Paxos round trip here is under a
+-hundred microseconds and the mlx5 default adapts `rx-usecs` to the load, so
+-without that the numbers would describe the coalescing.
++`run.sh` refuses to start unless the broadcast is steered to a core of its own
++(an ntuple rule for UDP/12000 to queue 0, that queue's interrupt on one cpu,
++irqbalance off), unless `xdp` and `xdp-inline` find the clone driver loaded
++(its srcversion against `CLONE_KO`'s, or `CLONE_SRCVERSION`), and unless there
++is an online cpu for every client process. `STEERING_CHECK=0` runs without the
++first, and leaves the `fanout_*` columns empty.
++
++`sweep.sh` pins both machines to `performance` for the duration and puts them
++back. Interrupt coalescing is left at the driver default unless `COALESCE=off`:
++turning it off halves the throughput at thirty-one replicas (`tune.sh`). It
++shuffles the run order of every repetition from a seed (`SEED`, `--seed`) and
++writes the seed and the order beside the CSV.
+ 
+ The fan-out needs `rx_striding_rq off` (the clone actions only exist on the
+ legacy-RQ path) and `xdp_tx_mpwqe off` (an MPWQE session shares one eseg
+@@ -165,6 +222,10 @@ measured.
+ 
+ ## What it measures
+ 
++> Measured on 11 September with the old harness -- request-count windows,
++> coalescing off, clients on grecale, the MTU mismatch, no `tc-fanout`. See
++> *Status of the numbers below*.
++
+ 216 runs, three repetitions each, three cluster sizes, one to thirty-two
+ clients. Peak throughput, and the median latency at thirty-two clients:
+ 
+@@ -194,8 +255,8 @@ is not a null result about the mechanism: see *Known limits*.
+ Reproduce with:
+ 
+ ```bash
+-scripts/sweep.sh --replicas 3 5 7 --threads 1 2 4 8 16 32 \
+-                 --client-procs 4 --reps 3 --out results/e1.csv
++scripts/sweep.sh --replicas 3 5 7 --threads 2 4 8 16 32 64 \
++                 --reps 3 --out results/e1.csv
+ scripts/report.py results/e1.csv
+ ```
+ 
+@@ -206,6 +267,10 @@ offload silently did nothing, so `scripts/verify.sh` counts, on the leader, the
+ datagrams userspace handed to the stack against the frames that actually left
+ its interface, over 3000 requests:
+ 
++> Measured on 11 September. `verify.sh` handed the fan-out node the wrong
++> broadcast port from 16 September until the `conext` branch, so the current
++> harness has not been verified yet.
++
+ | variant | datagrams | frames on the wire | to the fan-out node | to a follower |
+ |---|---|---|---|---|
+ | baseline | 60060 | 59696 | 0 | 47758 |
+@@ -248,6 +313,9 @@ Verified at 31 replicas: the leader hands 12,012 datagrams to the stack and
+ 732,822 frames leave its interface — the same count the baseline puts there
+ from 732,732 datagrams of its own.
+ 
++> 14 September: request-count windows (up to 2x at 31 replicas), coalescing
++> off, the MTU mismatch, the leader sharing its core, no `tc-fanout`.
++
+ | 31 replicas, 8 clients | throughput | median |
+ |---|---|---|
+ | baseline | 5.39 kops | 1485 µs |
+@@ -260,6 +328,9 @@ from 732,732 datagrams of its own.
+ The broadcast offload takes the *sends* off the leader and leaves the
+ *receives*, and the receives are what is left. Measured, at four cluster sizes:
+ 
++> At 15 and 31 replicas the leader shared its core with a follower, so those
++> two rows -- and the slope of the fit below -- are not the leader alone.
++
+ | replicas | leader CPU per request | datagrams **received**/request | datagrams **sent**/request |
+ |---|---|---|---|
+ | 3 | 21.4 µs | 4.9 | 4.9 |
+@@ -278,6 +349,10 @@ intercept.)
+ That is precisely what Electrode's *other* offload attacks, so the two belong
+ in the same table. At 31 replicas, 16 clients, two repetitions each:
+ 
++> 15 September, two repetitions, with every caveat of the 31-replica table
++> above; and the harness that ran `prune` has since been removed, so it cannot
++> be reproduced.
++
+ | | throughput | vs baseline | median |
+ |---|---|---|---|
+ | baseline | 3.35 kops | 1.00x | 4864 µs |
+@@ -336,7 +411,7 @@ are not the fan-out's (`CLIENTS_ON_DUT=1`, the default; `0` restores the old
+ topology, which `scripts/verify.sh` still wants). Nothing in the eBPF had to
+ change: the program already passes anything addressed to the local address that
+ is not the fan-out port, which is exactly what a client's replies are. Hop
+-parity is untouched — client traffic takes the same path in all four variants,
++parity is untouched — client traffic takes the same path in every variant,
+ and replica-to-replica traffic still crosses the fan-out node.
+ 
+ **Narrowing the DUT to one core stopped meaning what it meant.**
+@@ -392,6 +467,10 @@ measured here**. Peak throughput against the baseline's, beside the archived
+ sweep at no padding (`results16_out_comp`, three repetitions, and only to 32
+ clients):
+ 
++> The 1024 B columns are one repetition in the current topology, the 0 B ones
++> an archived sweep from the old one (clients on grecale, before the MTU fix):
++> the two halves of each pair differ in more than the padding.
++
+ | replicas | TC, 0 B | TC, 1024 B | `xdp`, 0 B | `xdp`, 1024 B | inline, 0 B | inline, 1024 B |
+ |---|---|---|---|---|---|---|
+ | 3  | 1.02x | 1.05x | 1.13x | 1.20x | 1.14x | 1.21x |
+@@ -417,8 +496,12 @@ points' one does.
+ ## Known limits
+ 
+ - **Namespaces, not machines.** The replicas share grecale's CPU, so the
+-  absolute throughput is not comparable with the paper's; the four variants are
+-  comparable with each other, which is what the experiment is for.
++  absolute throughput is not comparable with the paper's. They also share its
++  NIC, and that is not neutral between the variants: the leader's n-1 sends in
++  `baseline` and `tc` load the same queues and completion interrupts the
++  followers are served by, while the points that duplicate on maestrale send
++  one frame. Part of their lead may be a single-machine effect a real cluster,
++  one NIC per replica, would not have.
+ - **The fan-out node is nowhere near its limit here.** Maestrale's busiest core
+   is 94-99% idle during a run, which is why `xdp` and `xdp-inline` come out the
+   same: the shared page and the missing 320-byte memcpy are a saving on a
+@@ -426,12 +509,13 @@ points' one does.
+   `microbenchmark/`, which measures the node itself.
+ - **Cluster sizes are odd.** Multi-Paxos wants 2f+1, so the sizes near thirty
+   are 31 and 33, not 32.
+-- **Past fourteen replicas they share cores.** grecale has sixteen physical
+-  cores, `scripts/node.sh` gives the replicas fourteen of them and wraps, so at
+-  thirty-one most cores carry two. That is a property of running a thirty-one
+-  node cluster on one machine, not of any variant, and it is the same for all
+-  four — but it is why the absolute throughput falls away with the cluster
+-  size.
++- **Large clusters share cores, but never the leader's.** `scripts/node.sh`
++  gives the leader the first cpu of `REPLICA_CPUS` and keeps the followers off
++  it and off its SMT siblings; the followers wrap over the rest, so at
++  thirty-one most of their cores carry two. That is the same for every variant,
++  and it is why the absolute throughput falls away with the cluster size.
++  Before the `conext` branch the leader was on cpu 0 and shared its core from
++  seventeen replicas on (fifteen with the older 2-15 layout).
+ - **View changes are not handled**, upstream's own caveat. A run in which one
+   happens is reported with `ok=0` rather than as a measurement.
+ - **The two machines did not agree on the MTU, and a replica that fell behind
+-- 
+2.43.0
+
