@@ -468,6 +468,55 @@ def histogram_percentiles(histogram, percentiles=LATENCY_PERCENTILES):
     return out
 
 
+def corrected_histogram(stats, pg_id):
+    """The probe's latency histogram with its first bucket rebuilt.
+
+    Returns (histogram, info). TRex's bucket "0" -- every sample under 10 us --
+    cannot be trusted. CTimeHistogram::Add() keeps those samples out of the
+    buckets and only counts them; dump_json() then reports that count through
+    m_short_latency, which is never initialised or reset and only ever grows.
+    So the bucket holds the largest number of sub-10-us samples any earlier
+    run on that server produced, not the current window's. Whenever the
+    window has fewer of them than the high-water mark -- the usual case on a
+    machine whose round trip is about 10 us -- the histogram looks like it
+    holds a few percent of the packets: 1% to 100% on identical runs.
+
+    The buckets from 10 us up are exact and rx_pkts counts the very same
+    packets (both are incremented in RXLatency::handle_correct_flow), so what
+    is under 10 us is what is left: rx_pkts minus those buckets. Both come out
+    of the one get_pgid_stats() call, hence the one window.
+
+    info: {"rx": rx_pkts, "above": samples in buckets >= 10 us,
+           "below": rebuilt bucket 0, "raw_total": what TRex reported,
+           "short": True if rx_pkts was less than the exact buckets} -- the
+    last flags a window where the two counters disagree (packets in flight at
+    the read), which the caller may want to say out loud.
+    """
+    section = stats.get("latency") or {}
+    entry = section.get(pg_id, section.get(str(pg_id)))
+    raw = ((entry or {}).get("latency") or {}).get("histogram", {}) or {}
+
+    flows = stats.get("flow_stats") or {}
+    flow = flows.get(pg_id, flows.get(str(pg_id)))
+    if not flow:
+        raise RuntimeError(f"No flow_stats for pg_id={pg_id}: cannot rebuild bucket 0.")
+    rx = int(counter_total(flow.get("rx_pkts", {}), "rx_pkts"))
+
+    histogram = {int(k): int(v) for k, v in raw.items() if int(k) != 0 and int(v) > 0}
+    above = sum(histogram.values())
+    below = rx - above
+    if below > 0:
+        histogram[0] = below
+    info = {
+        "rx": rx,
+        "above": above,
+        "below": max(below, 0),
+        "raw_total": sum(int(v) for v in raw.values()),
+        "short": below < 0,
+    }
+    return histogram, info
+
+
 def latency_sample(client, pg_id=1):
     """min / avg / p50..p99 / max for @pg_id since the last clear, or None.
 
@@ -482,7 +531,8 @@ def latency_sample(client, pg_id=1):
         return None
 
     values = entry.get("latency", {})
-    percentiles = histogram_percentiles(values.get("histogram", {}))
+    histogram, _ = corrected_histogram(stats, pg_id)
+    percentiles = histogram_percentiles(histogram)
     if percentiles is None:
         return None
 

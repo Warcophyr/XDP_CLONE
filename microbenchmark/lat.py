@@ -36,6 +36,8 @@ LATENCY_METRICS = [
     "rx_tx_ratio",
     "copies",
     "probe_samples",
+    "probe_below10",
+    "probe_hist_raw",
     "probe_tx",
 ]
 
@@ -85,7 +87,14 @@ def latency_stats(client, pg_id=PG_PROBE, load_pg_id=PG_LOAD):
 
     latency_entry = _pgid_entry(latency_section, pg_id)
     latency_values = latency_entry.get("latency", {})
-    histogram = latency_values.get("histogram", {})
+    # TRex's bucket 0 (samples under 10 us) is a stale high-water mark, not this
+    # window's count -- see bench.corrected_histogram().
+    histogram, hist_info = bench.corrected_histogram(stats, pg_id)
+    if hist_info["short"]:
+        tqdm.write(
+            f"⚠️ probe rx_pkts={hist_info['rx']} < histogram buckets >=10us="
+            f"{hist_info['above']}: counters disagree, bucket 0 set to 0."
+        )
 
     if load_pg_id is None:
         rx_tx_ratio = 1
@@ -125,6 +134,8 @@ def latency_stats(client, pg_id=PG_PROBE, load_pg_id=PG_LOAD):
         "rx_pkts": rx_total if load_pg_id is not None else 0.0,
         "tx_pkts": tx_total if load_pg_id is not None else 0.0,
         "probe_samples": float(sum(int(v) for v in histogram.values())),
+        "probe_below10": float(hist_info["below"]),
+        "probe_hist_raw": float(hist_info["raw_total"]),
         "probe_tx": probe_tx,
         "rx_tx_ratio": rx_tx_ratio,
         "copies": num_copies,
