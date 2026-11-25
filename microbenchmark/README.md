@@ -10,6 +10,8 @@ microbenchmark/
 ├── no-drop-throughput.py   same search, plus a confirmation phase (NDR)
 ├── cycles.py               where the cycles go, per kernel function, 8..32 copies
 ├── plot_cycles.py          six figures out of what cycles.py wrote
+├── size-sweep.py           NDR and CPU per frame against the frame size
+├── plot_size_sweep.py      two figures out of what size-sweep.py wrote
 ├── bench_common.py         paths, NIC preflight, app list, process handling
 ├── profiles/               TRex stream profiles
 ├── results/                every CSV the scripts write (untracked)
@@ -21,9 +23,33 @@ microbenchmark/
     ├── xdp-clone-tstamp/           same, for the latency test
     ├── inline-xdp-clone/           XDP_CLONE_TX(n) + WQE inline header
     ├── inline-xdp-clone-tstamp/    same, for the latency test
+    ├── gather-xdp-clone/           XDP_CLONE_TX(n) + header by gather (and its inline ref)
+    ├── gather-xdp-clone-tstamp/    same, for the latency test
     ├── tc-clone/                   TC-based clone, for comparison
-    └── tc-clone-tstamp/            same, for the latency test
+    ├── tc-clone-tstamp/            same, for the latency test
+    ├── xdp-bpf-f-broadcast/        devmap + BPF_F_BROADCAST, stock kernel
+    └── xdp-bpf-f-broadcast-tstamp/ same, probe (UDP 8902) bounced uncloned
 ```
+
+## `xdp-bpf-f-broadcast`
+
+The stock-kernel way to fan out from XDP, for comparison with the
+`XDP_CLONE_TX` patch: a devmap whose slots all hold `$ETH`, and
+`bpf_redirect_map(..., BPF_F_BROADCAST)`, which emits one `xdpf_clone()` per
+populated slot through `ndo_xdp_xmit`. It is in all four test matrices
+(`bench_common.*_APPS`).
+
+Its argument is the copy count, like every other app here. BPF_F_BROADCAST
+emits one frame per populated slot and the original is one of them, so the
+program fills `copies + 1` slots (the devmap holds `MAX_CLONES + 1` = 65) and
+the wire sees the same `copies + 1` frames as `XDP_CLONE_TX(copies)`.
+`copies=0` leaves the devmap empty and returns a plain `XDP_TX`, the same
+reference row the other apps use.
+
+`cycles.py` charges the devmap path (`xdp_do_redirect`, `dev_map_*`,
+`bq_*`, `xdpf_clone`) to `clone-helper`, which `plot_cycles.py` draws as
+"skb + clone"; the page and the memcpy inside `xdpf_clone()` still land in
+"page + memcpy".
 
 ## Running
 
@@ -150,6 +176,97 @@ Worth keeping in mind when reading `copies=0` against the rest of a column: at
 one frame in and one frame out there is nothing to amortise the per-RX-packet
 cost over, which is why `xdp-clone` emits only ~6.7 Mpps there and ~10.6 Mpps at
 `copies=2`.
+
+## `gather-xdp-clone` (opt-in)
+
+The same header as the inline apps, handed to the NIC by **gather** instead:
+the driver copies it into a per-SQ header ring and gives the WQE an extra data
+segment pointing at it, in front of the packet's (`AXDP_TX_GATHER`, driver
+branch `gather` of `mellanox-clone-xdp`).
+The trade: the WQE stays one WQEBB at any header length, where an inline header
+of more than 18 bytes makes it two, and headers go up to 128 bytes instead of
+64; but the NIC makes one more PCIe read per frame. Which way that nets out is
+what these apps measure.
+
+Each app directory builds one source twice, at the same `HDR_LEN`:
+`gather_xdp_clone` (gather) and `gather_xdp_clone_inline` (inline, the
+reference). Same program, same header, byte-identical frames, so the pair
+isolates the mechanism. Both stamp the original, i.e. both are on the
+shared-page path.
+
+* `gather-xdp-clone` pushes an `HDR_LEN`-byte header (default 12) copied from
+  the packet: the frames are `HDR_LEN` bytes longer than `xdp-clone`'s, so read
+  it against its own inline reference, not against `inline-xdp-clone`.
+* `gather-xdp-clone-tstamp` *replaces* the packet's first 12 bytes (the MAC
+  pair) with themselves, through the driver-side `AXDP_TX_REPLACE` rather than
+  `bpf_xdp_adjust_head()`, so it never writes the packet and can stamp the
+  original. The frames are byte-identical to `xdp-clone-tstamp`'s. This is
+  also the move to the shared page that the note on `inline-xdp-clone-tstamp`
+  above calls the obvious next step, though only for the gather pair:
+  `inline-xdp-clone-tstamp` itself is unchanged.
+
+They are not in the default tables. `BENCH_GATHER=1` adds them to
+`THROUGHPUT_APPS`, `LATENCY_APPS` and `CYCLES_APPS` (as `gather-xdp-clone` and
+`gather-inline-ref`); `BENCH_GATHER=only` runs them alone. `launch_app()`
+refuses to start them unless the loaded `mlx5_core` has the srcversion of the
+gather build (`BENCH_GATHER_KO`, default the `.ko` in `mellanox-clone-xdp`,
+which must be built from the `gather` branch and loaded): a driver
+without the flag masks it off and inlines the header, which would give a full
+set of plausible numbers for the wrong mechanism. With `BENCH_GATHER` set every
+script writes its CSVs under `results/gather/` instead of `results/`, so a
+gather run never overwrites the reference ones.
+
+`gather-ab.py` sweeps the header length (12, 16, 20, 64, 128 by default; 16 vs
+20 is where the inline WQE doubles, 128 is gather only), rebuilding the pair
+for each, at 128-byte frames so the input is the same at every point. It
+records NDR, cycles per frame and the counters of an overload probe, including
+`rx_xdp_tx_err`, which moves if the driver refuses a descriptor.
+
+    export ETH=enp52s0f1np1
+    (cd apps/gather-xdp-clone && make) && (cd apps/gather-xdp-clone-tstamp && make)
+    python3 gather-ab.py                              # results/gather_ab.csv
+    BENCH_GATHER=only python3 lat.py                  # latency, the pair alone
+    BENCH_GATHER=only python3 no-drop-throughput.py   # NDR, the pair alone
+
+## Frame size (`size-sweep.py`)
+
+Every other test sends one frame size, which hides the one thing the size
+changes. `xdp-clone` and `xdp-bpf-f-broadcast` pay a page and a memcpy of the
+whole frame per copy. `tc-clone` pays an skb per copy but shares the data.
+`inline-xdp-clone` on its shared-page path copies nothing. The sweep measures
+how each one scales with the size, at 64 to 3512 B (3512 is the largest frame a
+non-multi-buffer XDP program sees on mlx5: MTU 3498 + 14).
+
+Two numbers per point:
+
+* **NDR**, the same search as `no-drop-throughput.py`, but capped at the line
+  rate *for that size* (`link speed / ((size + 24) * 8)`, egress being
+  `copies + 1` times ingress). For large frames every application may reach
+  that cap, and then the NDR no longer tells them apart.
+* **CPU per emitted frame** at a fixed `--load-fps` (500k frames/s by default,
+  the latency test's constant), in unhalted cycles. It comes from
+  `perf stat -a -e cycles`, minus what the same cores do with the application
+  attached and no traffic. `/proc/stat` cannot be used here: without
+  `CONFIG_IRQ_TIME_ACCOUNTING` it misses softirq that runs on an otherwise idle
+  core.
+  This number still separates the mechanisms once the link is the limit.
+
+It has to run on the DUT, and anything else busy there gets charged to the
+fan-out. Above 1514 B the MTU has to be raised on both sides. The script checks
+the DUT. It cannot check TRex, and a TRex port that drops oversized frames shows
+up as `measured_fanout` 0.
+
+```bash
+sudo ip link set $ETH mtu 3498
+python3 size-sweep.py                                   # everything, ~hours
+python3 size-sweep.py --apps inline-xdp-clone,xdp-clone --copies 4 --sizes 64,1514,3512
+python3 plot_size_sweep.py        # results/figures/size-cpu.* and size-ndr.*
+```
+
+`results/size_sweep_summary.csv` has one row per (size, app, copies). A
+`fixed_lossy=True` row means the fixed load was more than that point could
+carry. Its CPU figure then describes a saturated datapath, not the cost of the
+load, and the plot draws it hollow.
 
 ## Where the cycles go
 
