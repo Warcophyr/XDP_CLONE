@@ -409,7 +409,7 @@ def main():
             base_command = config["base_command"]
             for configured_copies in config["clones"]:
                 tqdm.write(f"\n=== {app_name} | configured_copies={configured_copies} ===")
-                process = launch_program(base_command, configured_copies)
+                process = bench.launch_app(config, configured_copies)
                 if process is None:
                     raise RuntimeError(
                         f"Failed to start {app_name} with configured_copies={configured_copies}"

@@ -1,4 +1,3 @@
-
 from tqdm import tqdm
 from time import sleep
 import csv
@@ -270,7 +269,7 @@ def main():
             for configured_copies in config.get("clones", []):
                 tqdm.write(f"Starting {app_name} with configured copies={configured_copies}")
                 set_load(client, configured_copies)
-                process = launch_program(base_command, configured_copies)
+                process = bench.launch_app(config, configured_copies)
                 if process is None:
                     raise RuntimeError(
                         f"Failed to start {app_name} with configured copies={configured_copies}"

@@ -24,10 +24,27 @@ def profile(name):
     return os.path.join(PROFILES_DIR, name)
 
 
+def _gather_mode():
+    """BENCH_GATHER, normalised: "" (off), "1" or "only". See the gather tables."""
+    mode = os.environ.get("BENCH_GATHER", "").strip().lower()
+    return "" if mode in ("", "0", "no", "off") else mode
+
+
 def result(name):
-    """Path of an output CSV, with results/ created if it is not there yet."""
-    os.makedirs(RESULTS_DIR, exist_ok=True)
-    return os.path.join(RESULTS_DIR, name)
+    """Path of an output CSV, with its directory created if it is not there yet.
+
+    With BENCH_GATHER set the run measures a different driver and a different
+    set of apps, so it writes under results/gather/ instead: the same file names
+    in results/ hold the reference runs, and must not be overwritten by it.
+    """
+    directory = os.path.join(RESULTS_DIR, "gather") if _gather_mode() else RESULTS_DIR
+    # BENCH_RESULTS_SUBDIR=<name> keeps one run apart from the others, e.g.
+    # the same apps measured on a different driver.
+    sub = os.environ.get("BENCH_RESULTS_SUBDIR", "").strip().strip("/")
+    if sub:
+        directory = os.path.join(directory, sub)
+    os.makedirs(directory, exist_ok=True)
+    return os.path.join(directory, name)
 
 
 def app(directory, binary):
@@ -37,6 +54,9 @@ def app(directory, binary):
     scripts have always done it.
     """
     return f"sudo {os.path.join(APPS_DIR, directory, binary)} $ETH"
+
+
+SWEEP = [0, 1, 2, 4, 8, 16, 32, 64]
 
 
 # ---------------------------------------------------------------------------
@@ -104,6 +124,14 @@ LATENCY_APPS = {
         "base_command": app("tc-clone-tstamp", "tc_clone"),
         "clones": [0, 1, 2, 4, 8, 16, 32, 64],
     },
+    # The -tstamp build bounces the probe (UDP 8902) back with a plain XDP_TX and
+    # broadcasts everything else, like the other -tstamp apps. The plain build
+    # would broadcast the probe too, and the histogram would hold copies + 1
+    # samples per probe packet sent.
+    "xdp-bpf-f-broadcast": {
+        "base_command": app("xdp-bpf-f-broadcast-tstamp", "xdp_bpf_f_broadcast"),
+        "clones": SWEEP,
+    },
 }
 
 THROUGHPUT_APPS = {
@@ -120,7 +148,11 @@ THROUGHPUT_APPS = {
         "base_command": app("tc-clone", "tc_clone"),
         "clones": [0, 1, 2, 4, 8, 16, 32, 64],
     },
-    
+    "xdp-bpf-f-broadcast": {
+        "base_command": app("xdp-bpf-f-broadcast", "xdp_bpf_f_broadcast"),
+        "clones": SWEEP,
+    },
+
     # "xdp-clone": {
     #         "base_command": app("xdp-clone", "xdp_clone"),
     #         "clones": [0],
@@ -187,7 +219,168 @@ CYCLES_APPS = {
         "clones": [8, 16, 32],
         "load_fps": 600_000,
     },
+    # Stock-kernel fan-out: every copy is an xdpf_clone() (page + memcpy) queued
+    # through the devmap and sent with ndo_xdp_xmit, rather than built in the
+    # driver's RX loop. cycles.py charges the devmap to "clone-helper".
+    "xdp-bpf-f-broadcast": {
+        "base_command": app("xdp-bpf-f-broadcast", "xdp_bpf_f_broadcast"),
+        "clones": [8, 16, 32],
+    },
 }
+
+# ---------------------------------------------------------------------------
+# Gather applications (opt-in)
+# ---------------------------------------------------------------------------
+# The gather counterparts of the inline apps (apps/gather-xdp-clone*), each
+# built twice from one source: "gather-xdp-clone" hands the header to the NIC
+# through the driver's header ring and an extra data segment (AXDP_TX_GATHER),
+# "gather-inline-ref" inlines the very same header into the WQE. Same program,
+# same header, byte-identical frames: the pair isolates the mechanism. Both are
+# on the shared-page path. Neither compares directly with inline-xdp-clone,
+# whose frames carry no header at all.
+#
+# Opt-in, so that the default runs stay exactly what they were:
+#
+#   BENCH_GATHER=1     the default tables, plus these
+#   BENCH_GATHER=only  these alone
+#
+# 'gather' marks the apps that need the gather driver *loaded*. A driver
+# without it masks the flag off and inlines the header instead, so a run on
+# the wrong driver gives a full set of numbers for the wrong mechanism:
+# launch_app() checks the loaded module against GATHER_KO and refuses if they
+# differ.
+GATHER_KO = os.environ.get(
+    "BENCH_GATHER_KO",
+    os.path.join(BASE_DIR, "..", "mellanox-clone-xdp",
+                 "mellanox-out-of-tree-clone", "mlx5", "core", "mlx5_core.ko"),
+)
+GATHER_CLONES = [0, 1, 2, 4, 8, 16, 32, 64]
+
+GATHER_THROUGHPUT_APPS = {
+    "gather-xdp-clone": {
+        "base_command": app("gather-xdp-clone", "gather_xdp_clone"),
+        "clones": GATHER_CLONES,
+        "inline": True,
+        "gather": True,
+    },
+    "gather-inline-ref": {
+        "base_command": app("gather-xdp-clone", "gather_xdp_clone_inline"),
+        "clones": GATHER_CLONES,
+        "inline": True,
+        # Inline only: runs on any A-XDP driver, gather or not, which is
+        # what lets it measure the gather patch's cost to the inline path.
+        "gather": False,
+    },
+}
+
+GATHER_LATENCY_APPS = {
+    "gather-xdp-clone": {
+        "base_command": app("gather-xdp-clone-tstamp", "gather_xdp_clone"),
+        "clones": GATHER_CLONES,
+        "inline": True,
+        "gather": True,
+    },
+    "gather-inline-ref": {
+        "base_command": app("gather-xdp-clone-tstamp", "gather_xdp_clone_inline"),
+        "clones": GATHER_CLONES,
+        "inline": True,
+        # Inline only: runs on any A-XDP driver, gather or not, which is
+        # what lets it measure the gather patch's cost to the inline path.
+        "gather": False,
+    },
+}
+
+GATHER_CYCLES_APPS = {
+    name: {**config, "clones": [8, 16, 32]}
+    for name, config in GATHER_THROUGHPUT_APPS.items()
+}
+
+
+def _merge_gather_apps():
+    mode = _gather_mode()
+    if not mode:
+        return
+    pairs = ((THROUGHPUT_APPS, GATHER_THROUGHPUT_APPS),
+             (LATENCY_APPS, GATHER_LATENCY_APPS),
+             (CYCLES_APPS, GATHER_CYCLES_APPS))
+    for table, extra in pairs:
+        if mode == "only":
+            table.clear()
+        table.update(extra)
+
+
+_merge_gather_apps()
+
+
+def _restrict_clones():
+    """BENCH_CLONES=0,8 runs only those copy counts, in every table, and
+    BENCH_APPS=a,b only those applications.
+
+    For a quick look without editing the tables; unset, nothing changes.
+    """
+    apps = [a.strip() for a in os.environ.get("BENCH_APPS", "").split(",") if a.strip()]
+    if apps:
+        for table in (THROUGHPUT_APPS, LATENCY_APPS, CYCLES_APPS):
+            for name in list(table):
+                if name not in apps:
+                    del table[name]
+    raw = os.environ.get("BENCH_CLONES", "").strip()
+    if not raw:
+        return
+    wanted = [int(x) for x in raw.split(",") if x.strip()]
+    for table in (THROUGHPUT_APPS, LATENCY_APPS, CYCLES_APPS):
+        for config in table.values():
+            config["clones"] = list(wanted)
+
+
+_restrict_clones()
+
+
+def _module_srcversion(ko=None):
+    """srcversion of the loaded mlx5_core, or of the .ko at @ko."""
+    if ko is None:
+        try:
+            with open("/sys/module/mlx5_core/srcversion") as f:
+                return f.read().strip()
+        except OSError:
+            return None
+    out = sp.run(["modinfo", "-F", "srcversion", ko],
+                 capture_output=True, text=True)
+    return out.stdout.strip() or None
+
+
+# A string only the gather driver has (en/xdp.c, mlx5e_xdp_read_tx_desc()).
+# The srcversion match alone is not enough: GATHER_KO sits in the same tree as
+# the reference driver, and a .ko not rebuilt since the `gather` checkout
+# matches the loaded reference module perfectly well.
+GATHER_KO_MARKER = b"gather header on an SQ with no header ring"
+
+
+def check_gather_driver():
+    """Refuse unless GATHER_KO is a gather build and it is the one loaded."""
+    try:
+        with open(GATHER_KO, "rb") as f:
+            is_gather = GATHER_KO_MARKER in f.read()
+    except OSError as e:
+        raise RuntimeError(
+            f"cannot read {GATHER_KO} ({e}); build the gather driver "
+            "or point BENCH_GATHER_KO at it") from e
+    if not is_gather:
+        raise RuntimeError(
+            f"{GATHER_KO} is not a gather build: rebuild it from the "
+            "mellanox-clone-xdp `gather` branch and load it")
+    loaded = _module_srcversion()
+    wanted = _module_srcversion(GATHER_KO)
+    if wanted is None:
+        raise RuntimeError(
+            f"cannot read srcversion of {GATHER_KO}; build the gather driver "
+            "or point BENCH_GATHER_KO at it")
+    if loaded != wanted:
+        raise RuntimeError(
+            f"the loaded mlx5_core ({loaded}) is not the gather build "
+            f"({wanted}, {GATHER_KO}). Load it first (its Makefile's `reload`): "
+            "the old driver would silently inline the header instead.")
+
 
 # ---------------------------------------------------------------------------
 # NIC preflight
@@ -368,6 +561,17 @@ def launch_program(base_command, clones, ready_timeout=15):
             tqdm.write("  " + line)
     stop_program(process)
     return None
+
+
+def launch_app(config, copies, ready_timeout=15):
+    """launch_program() for one entry of an *_APPS table, at @copies copies.
+
+    Every application takes the copy count as-is and puts copies + 1 frames on
+    the wire; xdp-bpf-f-broadcast turns it into copies + 1 devmap slots itself.
+    """
+    if config.get("gather"):
+        check_gather_driver()
+    return launch_program(config["base_command"], copies, ready_timeout)
 
 
 def stop_program(process, timeout=5):

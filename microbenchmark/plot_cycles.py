@@ -49,12 +49,27 @@ import matplotlib.pyplot as plt
 
 import bench_common as bench
 
-FIGURES_DIR = os.path.join(bench.RESULTS_DIR, "figures")
+# Next to the CSVs this reads: results/figures, or results/gather/figures under
+# BENCH_GATHER, so a gather run never overwrites the reference figures.
+FIGURES_DIR = os.path.join(os.path.dirname(bench.result("figures")), "figures")
 PHASES_CSV = bench.result("cycles_phases.csv")
 SUMMARY_CSV = bench.result("cycles_summary.csv")
 SYMBOLS_CSV = bench.result("cycles_symbols.csv")
 
-APPS = ("xdp-clone", "inline-xdp-clone", "tc-clone")
+APPS = ("xdp-clone", "inline-xdp-clone", "tc-clone", "xdp-bpf-f-broadcast")
+# The applications without tc-clone, for the zoomed figure.
+XDP_APPS = ("xdp-clone", "inline-xdp-clone", "xdp-bpf-f-broadcast")
+
+
+def present(apps, points):
+    """@apps that cycles.py actually wrote points for, in @apps' order.
+
+    So a CSV from a run that predates an application, or skipped one, still
+    draws: the figures below size themselves to what is there rather than to
+    the APPS list.
+    """
+    have = {app_name for app_name, _copies in points}
+    return tuple(app_name for app_name in apps if app_name in have)
 
 # ---------------------------------------------------------------------------
 # Stages: the fourteen phases of cycles_phases.csv, folded into eight and a grey
@@ -360,7 +375,9 @@ def figure_stages_absolute(points, apps=APPS, name="stages-absolute", zoom=False
     totals = [sum(points[key].values()) for key in keys]
     ceiling = max(totals)
 
-    fig, ax = plt.subplots(figsize=(8.6 if not zoom else 6.4, 5.0))
+    # 8.6 in. was sized for nine bars; wider as the bar count grows.
+    width = max(6.4 if zoom else 8.6, 0.8 * len(keys) + 1.4)
+    fig, ax = plt.subplots(figsize=(width, 5.0))
     frame(ax, ylabel="cycles per frame out")
 
     stages = used_stages(points, keys)
@@ -468,7 +485,7 @@ def figure_stages_share(points):
     keys = points_in_order(points)
     positions = grouped_positions(keys)
 
-    fig, ax = plt.subplots(figsize=(8.6, 5.0))
+    fig, ax = plt.subplots(figsize=(max(8.6, 0.8 * len(keys) + 1.4), 5.0))
     frame(ax, ylabel="share of the point's cycles")
 
     totals = [sum(points[key].values()) for key in keys]
@@ -569,7 +586,7 @@ def figure_stages_horizontal(points):
     totals = [sum(points[key].values()) for key in keys]
     ceiling = max(totals)
 
-    fig, ax = plt.subplots(figsize=(9.2, 5.2))
+    fig, ax = plt.subplots(figsize=(9.2, max(5.2, 0.45 * len(keys) + 1.2)))
     frame(ax, xlabel="cycles per frame out", grid_axis="x")
 
     stages = used_stages(points, keys)
@@ -651,18 +668,20 @@ def figure_stages_horizontal(points):
 # ---------------------------------------------------------------------------
 # 4. one level down: the functions themselves
 # ---------------------------------------------------------------------------
-def figure_functions():
+def figure_functions(apps=APPS):
     """The eight hottest symbols of each application, per application.
 
-    Not one chart with a common set: the three mechanisms share almost no hot
-    function, so a global top eight would be tc-clone's list with the two XDP
-    columns empty beside it. Three panels, each with its own eight and its own
-    legend, is the same data without that hole -- and the colours are per panel,
-    which is why each panel carries its legend directly underneath.
+    Not one chart with a common set: the mechanisms share almost no hot
+    function, so a global top eight would be tc-clone's list with the XDP
+    columns empty beside it. One panel per application, each with its own eight
+    and its own legend, is the same data without that hole -- and the colours
+    are per panel, which is why each panel carries its legend directly
+    underneath.
     """
-    fig, axes = plt.subplots(1, 3, figsize=(13.5, 6.4))
+    fig, axes = plt.subplots(1, len(apps), figsize=(4.5 * len(apps), 6.4), squeeze=False)
+    axes = list(axes[0])
     panels = []
-    for app_name in APPS:
+    for app_name in apps:
         symbols, points = load_functions(app_name)
         panels.append((app_name, symbols, points))
 
@@ -752,23 +771,32 @@ def figure_functions():
 # ---------------------------------------------------------------------------
 # 5. what actually changed between 8 and 32 copies
 # ---------------------------------------------------------------------------
-def figure_delta(points):
+def figure_delta(points, apps=APPS):
     """32 copies minus 8, per stage: the question the sweep was built to ask.
 
     Diverging, so the sign is the first thing read: one warm hue for what grows,
     one cool for what shrinks, and nothing at the middle. The totals barely move,
     which is the finding -- this is where the little that moves is.
     """
-    fig, axes = plt.subplots(1, 3, figsize=(12.6, 4.4), sharex=True)
+    # Only the applications that have both ends of the sweep: a missing point
+    # would otherwise read as zero cycles and draw as a huge change.
+    apps = tuple(a for a in apps if (a, 8) in points and (a, 32) in points)
+    if not apps:
+        print("  delta-8-to-32 skipped: no application has both 8 and 32 copies")
+        return
+    fig, axes = plt.subplots(
+        1, len(apps), figsize=(4.2 * len(apps), 4.4), sharex=True, squeeze=False
+    )
+    axes = list(axes[0])
     deltas = {}
-    for app_name in APPS:
+    for app_name in apps:
         low, high = points[(app_name, 8)], points[(app_name, 32)]
         deltas[app_name] = {
             stage: high.get(stage, 0.0) - low.get(stage, 0.0) for stage in STAGE_ORDER
         }
     span = max(abs(v) for values in deltas.values() for v in values.values())
 
-    for ax, app_name in zip(axes, APPS):
+    for ax, app_name in zip(axes, apps):
         frame(ax, grid_axis="x")
         ax.spines["left"].set_visible(False)
         stages = list(reversed(STAGE_ORDER))
@@ -839,18 +867,21 @@ def main():
         raise SystemExit(f"{PHASES_CSV} is not there; run cycles.py first")
 
     points = load_stages()
+    apps = present(APPS, points)
     print("Writing figures:")
-    figure_stages_absolute(points)
-    figure_stages_absolute(
-        points,
-        apps=("xdp-clone", "inline-xdp-clone"),
-        name="stages-xdp-zoom",
-        zoom=True,
-    )
+    figure_stages_absolute(points, apps=apps)
+    xdp_apps = present(XDP_APPS, points)
+    if xdp_apps:
+        figure_stages_absolute(
+            points,
+            apps=xdp_apps,
+            name="stages-xdp-zoom",
+            zoom=True,
+        )
     figure_stages_share(points)
     figure_stages_horizontal(points)
-    figure_functions()
-    figure_delta(points)
+    figure_functions(apps)
+    figure_delta(points, apps)
 
 
 if __name__ == "__main__":

@@ -216,11 +216,19 @@ PHASES = (
     # net.core.bpf_jit_kallsyms=1 to have a name at all.
     ("bpf-prog", r"^(bpf_prog_|__bpf_prog_run|bpf_dispatcher)"),
     # The copy itself, where it is a helper rather than driver code: this is
-    # where tc-clone's work is.
+    # where tc-clone's work is, and xdp-bpf-f-broadcast's -- the redirect, the
+    # devmap's walk over its slots, xdpf_clone() per slot and the bulk queue
+    # that hands the frames to ndo_xdp_xmit. Before "xdp-core", which would
+    # otherwise take xdp_do_redirect and xdpf_clone as generic XDP plumbing; the
+    # XDP_TX applications never reach any of these. The page and the memcpy
+    # inside xdpf_clone() still come out as page-pool and memcpy.
     (
         "clone-helper",
         r"^(bpf_clone_redirect|bpf_xdp_clone|skb_clone|__skb_clone|pskb_|skb_copy"
-        r"|skb_ensure_writable|skb_cow|__copy_skb_header)",
+        r"|skb_ensure_writable|skb_cow|__copy_skb_header"
+        r"|dev_map_|__dev_map_|dev_hash_|bq_enqueue|bq_xmit_all|__dev_flush|dev_flush"
+        r"|xdpf_clone|xdp_do_redirect|__xdp_do_redirect|xdp_do_flush|__bpf_xdp_redirect_map"
+        r"|bpf_xdp_redirect_map|is_valid_dst|devmap_)",
     ),
     # mlx5 RX, and with it the clone loop: it is inlined into
     # mlx5e_skb_from_cqe_linear(), so the per-copy driver work is charged here.
@@ -1449,7 +1457,7 @@ def main():
             load_fps = config.get("load_fps", bench.CYCLES_LOAD_FPS)
             for copies in config.get("clones", []):
                 tqdm.write(f"\n=== {app_name} | copies={copies} ===")
-                process = launch_program(config["base_command"], copies)
+                process = bench.launch_app(config, copies)
                 if process is None:
                     raise RuntimeError(f"Failed to start {app_name} at {copies} copies")
                 pin_to(process, APP_CPU)
