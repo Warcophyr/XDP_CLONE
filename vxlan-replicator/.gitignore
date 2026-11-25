@@ -1,0 +1,5 @@
+bpf/*.bpf.o
+bpf/vrep
+vteps*.conf
+results*/
+bpf/selftest

@@ -1,0 +1,687 @@
+<title>Replica VXLAN su XDP_CLONE</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+/* Layout: one reading column (lab report, same family as tx-ring.html); figures and tables use the full container. */
+:root {
+  --bg: #f7f8f8;
+  --surface: #fcfcfb;
+  --fg: #16191c;
+  --fg-2: #4a5056;
+  --fg-3: #7b8188;
+  --rule: #dde1e4;
+  --accent: #23637a;
+  --s-xdp: #2a78d6;
+  --s-xdp-inline: #1baf7a;
+  --s-tc: #eb6834;
+  --s-linux: #4a3aa7;
+  --s-xdp-bcast: #e87ba4;
+  --p-rx: #2a78d6; --p-bpf: #eb6834; --p-clone: #1baf7a; --p-page: #eda100;
+  --p-copy: #6250d6; --p-skb: #e87ba4; --p-tx: #008300; --p-other: #a3a9ae;
+  --warn-bg: #fff4e0;
+  --warn-fg: #7a4b00;
+  --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #131516; --surface: #1a1a19; --fg: #e8eaec; --fg-2: #b2b8bd; --fg-3: #858b91;
+    --rule: #2d3236; --accent: #6fb3c9;
+    --s-xdp: #3987e5; --s-xdp-inline: #199e70; --s-tc: #e06530; --s-linux: #8f7be8; --s-xdp-bcast: #d55181;
+    --p-rx: #3987e5; --p-bpf: #d95926; --p-clone: #199e70; --p-page: #c98500;
+    --p-copy: #9085e9; --p-skb: #d55181; --p-tx: #0ca30c; --p-other: #6b7177;
+    --warn-bg: #3a2c12; --warn-fg: #f0c674; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #131516; --surface: #1a1a19; --fg: #e8eaec; --fg-2: #b2b8bd; --fg-3: #858b91;
+  --rule: #2d3236; --accent: #6fb3c9;
+  --s-xdp: #3987e5; --s-xdp-inline: #199e70; --s-tc: #e06530; --s-linux: #8f7be8; --s-xdp-bcast: #d55181;
+    --p-rx: #3987e5; --p-bpf: #d95926; --p-clone: #199e70; --p-page: #c98500;
+    --p-copy: #9085e9; --p-skb: #d55181; --p-tx: #0ca30c; --p-other: #6b7177;
+  --warn-bg: #3a2c12; --warn-fg: #f0c674; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg);
+  font-family: var(--font-body); font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 960px; margin: 0 auto; padding-block: 48px 72px; display: grid; gap: 44px; }
+.prose { max-width: 68ch; display: grid; gap: 14px; min-width: 0; }
+header { display: grid; gap: 10px; }
+.eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--fg-3); }
+h1 { font-family: var(--font-display); font-weight: 600; font-size: clamp(30px, 5vw, 42px); line-height: 1.1; margin: 0; text-wrap: balance; }
+h2 { font-family: var(--font-display); font-weight: 600; font-size: 24px; line-height: 1.2; margin: 0; text-wrap: balance; }
+h3 { font-family: var(--font-display); font-weight: 500; font-size: 18px; margin: 0; }
+p, ul, ol { margin: 0; }
+ul, ol { padding-left: 1.2em; display: grid; gap: 6px; }
+.lede { font-size: 18px; color: var(--fg-2); max-width: 70ch; }
+code, .mono { font-family: var(--font-mono); font-size: .88em; }
+code { background: color-mix(in srgb, var(--accent) 10%, transparent); padding: 1px 5px; border-radius: 4px; }
+strong { font-weight: 600; }
+section { display: grid; gap: 18px; min-width: 0; }
+.verdict { display: grid; gap: 12px; border-left: 3px solid var(--accent); padding: 4px 0 4px 18px; }
+.verdict li::marker { color: var(--accent); }
+.note { background: var(--warn-bg); color: var(--warn-fg); border-radius: 6px; padding: 12px 16px; font-size: 15px; max-width: 75ch; }
+
+/* Figures */
+figure { margin: 0; display: grid; gap: 12px; min-width: 0; }
+.panels { display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); gap: 14px; background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 16px 10px 8px; }
+@media (max-width: 760px) { .panels { grid-template-columns: minmax(0, 1fr); } }
+.panel { min-width: 0; }
+.panel h4 { font-family: var(--font-mono); font-weight: 500; font-size: 13px; color: var(--fg-2); margin: 0 0 2px 8px; }
+.panel svg { width: 100%; height: auto; display: block; overflow: visible; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14px; color: var(--fg-2); align-items: center; }
+.legend span { display: inline-flex; align-items: center; gap: 8px; }
+.legend svg { width: 26px; height: 12px; overflow: visible; }
+figcaption { font-size: 14px; color: var(--fg-2); max-width: 78ch; }
+.ax { fill: var(--fg-3); font-family: var(--font-mono); font-size: 10px; }
+.axt { fill: var(--fg-3); font-family: var(--font-body); font-size: 10.5px; }
+.grid { stroke: var(--rule); stroke-width: 1; }
+.ref { stroke: var(--fg-3); stroke-width: 1.2; stroke-dasharray: 4 3; }
+.lbl { font-family: var(--font-body); font-size: 11px; fill: var(--fg-2); }
+.pt { cursor: default; }
+.pt:focus { outline: none; }
+.pt:focus .mk, .pt:hover .mk { stroke-width: 3; }
+
+/* Tables */
+.tablebox { overflow-x: auto; border: 1px solid var(--rule); border-radius: 8px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 14px; font-variant-numeric: tabular-nums; }
+th, td { padding: 7px 12px; text-align: right; border-bottom: 1px solid var(--rule); white-space: nowrap; }
+th:first-child, td:first-child, th.l, td.l { text-align: left; }
+thead th { font-weight: 600; color: var(--fg-2); font-size: 12px; letter-spacing: .03em; text-transform: uppercase; background: color-mix(in srgb, var(--rule) 35%, transparent); }
+tbody tr:last-child td { border-bottom: 0; }
+tr.grp td { border-top: 2px solid var(--rule); }
+td.best { font-weight: 600; color: var(--accent); }
+.key { display: inline-flex; align-items: center; gap: 7px; }
+.key i { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+.chip { display: inline-block; font-family: var(--font-mono); font-size: 11px; padding: 0 6px; border-radius: 999px; border: 1px solid var(--rule); color: var(--fg-3); margin-left: 4px; }
+.muted { color: var(--fg-3); }
+dl.modes { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 8px 18px; margin: 0; max-width: 80ch; }
+dl.modes dt { font-weight: 600; }
+dl.modes dd { margin: 0; color: var(--fg-2); }
+@media (max-width: 560px) { dl.modes { grid-template-columns: minmax(0, 1fr); } dl.modes dd { margin-bottom: 8px; } }
+/* Cycle breakdown stacked bars */
+.seg { display: inline-flex; border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; }
+.seg button { font: inherit; font-size: 13px; padding: 5px 12px; background: var(--surface); color: var(--fg-2); border: 0; cursor: pointer; }
+.seg button + button { border-left: 1px solid var(--rule); }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--surface); }
+.seg button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.brkbar .sg { cursor: default; }
+.brkbar .sg:hover rect, .brkbar .sg:focus rect { stroke: var(--fg); stroke-width: 1.5; }
+.brkbar .sg:focus { outline: none; }
+.brkbar .ml { font-family: var(--font-mono); font-size: 11px; fill: var(--fg-2); }
+.brkbar .tv { font-family: var(--font-mono); font-size: 10.5px; fill: var(--fg-2); }
+.brkbar .iv { font-family: var(--font-mono); font-size: 10px; }
+.legend .sw { width: 12px; height: 12px; border-radius: 2px; display: inline-block; }
+details.tables > summary { cursor: pointer; color: var(--fg-2); font-size: 14px; }
+details.tables[open] > summary { margin-bottom: 12px; }
+details.tables { display: grid; gap: 12px; }
+/* Cycle breakdown table */
+table.brk td.c { min-width: 120px; }
+.cell { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 8px; }
+.cell .bar { height: 10px; border-radius: 0 3px 3px 0; min-width: 1px; }
+.cell .v { font-variant-numeric: tabular-nums; min-width: 3.2em; text-align: right; }
+table.brk tr.tot td { font-weight: 600; border-top: 2px solid var(--rule); }
+table.brk th.m { text-align: left; }
+/* Diagram */
+.diagbox { overflow-x: auto; background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 14px 12px; }
+.diagbox svg { display: block; width: 100%; min-width: 720px; height: auto; }
+.dg-box { fill: var(--bg); stroke: var(--fg-3); stroke-width: 1.2; }
+.dg-node { fill: color-mix(in srgb, var(--accent) 8%, var(--surface)); stroke: var(--accent); stroke-width: 2; }
+.dg-t { font-family: var(--font-body); font-size: 13px; fill: var(--fg); }
+.dg-b { font-weight: 600; }
+.dg-m { font-family: var(--font-mono); font-size: 11px; fill: var(--fg-2); }
+.dg-s { font-family: var(--font-body); font-size: 11.5px; fill: var(--fg-2); }
+.dg-a { font-family: var(--font-body); font-size: 12px; font-weight: 600; fill: var(--accent); }
+.dg-edge { stroke: var(--fg-2); stroke-width: 1.5; fill: none; }
+.dg-head { fill: var(--fg-2); }
+.dg-hot { fill: color-mix(in srgb, var(--accent) 22%, var(--surface)); stroke: var(--accent); stroke-width: 1.2; }
+.dg-cold { fill: var(--bg); stroke: var(--fg-3); stroke-width: 1.2; }
+.dg-brace-hot { stroke: var(--accent); stroke-width: 1.5; fill: none; }
+.dg-brace { stroke: var(--fg-3); stroke-width: 1.5; fill: none; }
+.dg-sep { stroke: var(--rule); stroke-width: 1; stroke-dasharray: 4 4; }
+footer { font-size: 13px; color: var(--fg-3); border-top: 1px solid var(--rule); padding-top: 18px; display: grid; gap: 6px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">XDP_CLONE · maestrale · ConnectX-6 Dx 100G · un core · 23 novembre 2026</div>
+    <h1>Con XDP_CLONE un nodo di replica VXLAN arriva al line rate con un core</h1>
+    <p class="lede">Un nodo di replica (AR-REPLICATOR, RFC 9574) riceve una volta ogni frame broadcast, multicast o unknown-unicast di una VNI e lo rispedisce a tutti i VTEP della sua flood list. Ogni copia differisce solo nei 42 byte di header esterno. Abbiamo confrontato cinque modi di farlo sullo stesso core: due in XDP con <code>XDP_CLONE_TX</code>, uno in XDP senza patch con <code>BPF_F_BROADCAST</code>, uno in TC e il nodo costruito con i device vxlan e bridge del kernel.</p>
+  </header>
+
+  <section class="verdict">
+    <h2>In breve</h2>
+    <ul id="verdict">
+      <li><strong>La replica a pagina condivisa costa 270–360 cicli per copia e non dipende dalla dimensione del frame.</strong> Con 64 VTEP il frame da 1514 B costa 280 cicli, quello da 128 B 269. Il path con copia sale a 640–920 cicli a 1514 B, perché paga una pagina e una <code>memcpy</code> per ogni copia.</li>
+      <li><strong>Con frame da 1514 B la pagina condivisa raggiunge il line rate</strong> (100.8 Gbit/s, 8.2 M copie/s) per ogni numero di VTEP. Con 32–64 VTEP il core resta al ~60%. Il path con copia si ferma a 71 Gbit/s fino a 16 VTEP e scende a 35 Gbit/s a 64.</li>
+      <li><strong>L'XDP di oggi, senza patch, costa 2.8–5.1 volte la pagina condivisa.</strong> Con <code>BPF_F_BROADCAST</code> su una devmap ogni copia costa 930–1420 cicli, perché il kernel clona l'intero frame in una pagina nuova e poi un programma di egress riscrive l'header. A 1514 B si ferma a 32–42 Gbit/s, contro il line rate della pagina condivisa. Costa anche 1.3–3 volte il path con copia di XDP_CLONE, ma la metà di TC.</li>
+      <li><strong>Il profilo dice dove va la differenza.</strong> La pagina condivisa spende i suoi ~300 cicli tra programma, RX e TX del driver. Il path con copia aggiunge copia e azzeramento delle pagine, che crescono con la dimensione del frame. BPF_F_BROADCAST spende un terzo del tempo per allocare la pagina di ogni clone. TC e Linux lo spendono negli skb e nello stack, e per Linux un terzo è netfilter.</li>
+      <li><strong>TC e lo stack Linux costano molto di più.</strong> <code>bpf_clone_redirect</code> spende 1600–2200 cicli per copia (5.6–6.9× la pagina condivisa). Il nodo vxlan + bridge 3650–4950 (13–15×). Con 64 VTEP e frame da 128 B la pagina condivisa consegna 13.8 M copie/s, TC 1.9 e Linux 1.0.</li>
+      <li><strong>Sopra la saturazione TC e Linux crollano, XDP no.</strong> Al 3–5% oltre il no-drop rate, con molti VTEP, TC e Linux consegnano meno del 40% delle copie. Tutti e tre i modi XDP, broadcast compreso, scartano solo l'eccesso.</li>
+      <li><strong>La latenza non migliora.</strong> I due modi XDP hanno una mediana di 35–68 µs, come l'anomalia dei ~40 µs già vista nel microbenchmark. TC sta a 73–200 µs.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Cosa fa il nodo</h2>
+    <figure>
+      <div class="diagbox">
+        <svg viewBox="0 0 880 425" role="img" aria-label="Il leaf manda un frame BUM incapsulato in VXLAN al nodo di replica, che lo rispedisce in N copie ai VTEP della flood list della VNI, escluso il leaf. Ogni copia differisce solo nei 42 byte di header Ethernet, IP e UDP; header VXLAN e frame interno sono gli stessi byte in tutte le copie.">
+          <defs>
+            <marker id="dg-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 z" class="dg-head"/>
+            </marker>
+          </defs>
+
+          <!-- leaf -->
+          <rect x="20" y="95" width="150" height="64" rx="6" class="dg-box"/>
+          <text x="95" y="122" text-anchor="middle" class="dg-t dg-b">VTEP leaf</text>
+          <text x="95" y="142" text-anchor="middle" class="dg-m">10.200.1.1</text>
+          <text x="95" y="180" text-anchor="middle" class="dg-s">non riceve copie</text>
+          <text x="95" y="196" text-anchor="middle" class="dg-s">(split horizon)</text>
+
+          <!-- leaf to replicator -->
+          <line x1="170" y1="127" x2="326" y2="127" class="dg-edge" marker-end="url(#dg-arrow)"/>
+          <text x="248" y="117" text-anchor="middle" class="dg-s">1 frame BUM</text>
+          <text x="248" y="145" text-anchor="middle" class="dg-m">VXLAN, VNI 100</text>
+
+          <!-- replicator -->
+          <rect x="330" y="62" width="210" height="130" rx="8" class="dg-node"/>
+          <text x="435" y="88" text-anchor="middle" class="dg-t dg-b">nodo di replica</text>
+          <text x="435" y="106" text-anchor="middle" class="dg-m">192.168.101.1 · un core</text>
+          <line x1="346" y1="118" x2="524" y2="118" class="dg-sep"/>
+          <text x="435" y="140" text-anchor="middle" class="dg-s">XDP: VNI → flood list</text>
+          <text x="435" y="160" text-anchor="middle" class="dg-m">XDP_CLONE_TX(N − 1)</text>
+          <text x="435" y="180" text-anchor="middle" class="dg-s">originale + N − 1 copie</text>
+
+          <!-- fan-out -->
+          <line x1="540" y1="127" x2="684" y2="60" class="dg-edge" marker-end="url(#dg-arrow)"/>
+          <line x1="540" y1="127" x2="684" y2="104" class="dg-edge" marker-end="url(#dg-arrow)"/>
+          <line x1="540" y1="127" x2="684" y2="182" class="dg-edge" marker-end="url(#dg-arrow)"/>
+          <text x="604" y="206" text-anchor="middle" class="dg-s">N copie,</text>
+          <text x="604" y="222" text-anchor="middle" class="dg-s">una per VTEP</text>
+
+          <!-- remote VTEPs -->
+          <rect x="690" y="44" width="170" height="32" rx="6" class="dg-box"/>
+          <text x="775" y="64" text-anchor="middle" class="dg-m">VTEP 10.200.0.1</text>
+          <rect x="690" y="88" width="170" height="32" rx="6" class="dg-box"/>
+          <text x="775" y="108" text-anchor="middle" class="dg-m">VTEP 10.200.0.2</text>
+          <text x="775" y="146" text-anchor="middle" class="dg-t">⋮</text>
+          <rect x="690" y="166" width="170" height="32" rx="6" class="dg-box"/>
+          <text x="775" y="186" text-anchor="middle" class="dg-m">VTEP 10.200.0.N</text>
+
+          <line x1="20" y1="240" x2="860" y2="240" class="dg-sep"/>
+
+          <!-- one copy on the wire -->
+          <text x="20" y="266" class="dg-t dg-b">Una copia sul filo</text>
+          <rect x="20" y="278" width="80" height="38" class="dg-hot"/>
+          <text x="60" y="302" text-anchor="middle" class="dg-m">Eth 14 B</text>
+          <rect x="100" y="278" width="100" height="38" class="dg-hot"/>
+          <text x="150" y="302" text-anchor="middle" class="dg-m">IPv4 20 B</text>
+          <rect x="200" y="278" width="62" height="38" class="dg-hot"/>
+          <text x="231" y="302" text-anchor="middle" class="dg-m">UDP 8 B</text>
+          <rect x="262" y="278" width="78" height="38" class="dg-cold"/>
+          <text x="301" y="302" text-anchor="middle" class="dg-m">VXLAN 8 B</text>
+          <rect x="340" y="278" width="520" height="38" class="dg-cold"/>
+          <text x="600" y="302" text-anchor="middle" class="dg-m">frame del tenant (fino a 1464 B)</text>
+
+          <path d="M20,322 v8 H262 v-8" class="dg-brace-hot"/>
+          <text x="141" y="348" text-anchor="middle" class="dg-a">42 B, cambiano per copia</text>
+          <text x="141" y="366" text-anchor="middle" class="dg-s">MAC, IP di destinazione, checksum</text>
+          <path d="M262,322 v8 H860 v-8" class="dg-brace"/>
+          <text x="561" y="348" text-anchor="middle" class="dg-t dg-b">uguali in tutte le copie</text>
+          <text x="561" y="366" text-anchor="middle" class="dg-s">header VXLAN e frame interno: il nodo non li tocca</text>
+
+          <text x="141" y="396" text-anchor="middle" class="dg-s">pagina condivisa: header</text>
+          <text x="141" y="412" text-anchor="middle" class="dg-s">inline nel descrittore TX</text>
+          <text x="561" y="396" text-anchor="middle" class="dg-s">pagina condivisa: letti via DMA dalla stessa pagina RX, mai scritti</text>
+          <text x="561" y="412" text-anchor="middle" class="dg-s">copia, BPF_F_BROADCAST, TC, Linux: copiati in un buffer nuovo per ogni copia</text>
+        </svg>
+      </div>
+      <figcaption>Il nodo serve una VNI con N VTEP remoti. Il leaf manda una volta il frame broadcast, multicast o unknown-unicast, e il nodo lo rispedisce a tutti gli altri VTEP della flood list, escluso il leaf. L'IP sorgente esterno resta quello del leaf. Ogni copia differisce solo nell'header esterno; il resto sono byte identici, ed è quello che la pagina condivisa evita di copiare.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>Cosa abbiamo confrontato</h2>
+    <dl class="modes" id="modes">
+      <dt><span class="key"><i style="background:var(--s-xdp-inline)"></i>XDP pagina condivisa</span></dt>
+      <dd>Il programma restituisce <code>XDP_CLONE_TX(n)</code>. Ogni copia scrive il nuovo header esterno (42 byte: MAC, IP di destinazione, checksum, UDP) nel descrittore TX (<code>AXDP_TX_REPLACE</code>). Tutte le copie escono dalla stessa pagina di ricezione, che non viene mai scritta.</dd>
+      <dt><span class="key"><i style="background:var(--s-xdp)"></i>XDP con copia</span></dt>
+      <dd>Stesso programma, ma il driver alloca una pagina per copia e ci copia il frame. Il programma riscrive l'header della propria copia.</dd>
+      <dt><span class="key"><i style="background:var(--s-xdp-bcast)"></i>XDP BPF_F_BROADCAST</span></dt>
+      <dd>XDP senza patch, come si fa oggi upstream: <code>bpf_redirect_map()</code> con <code>BPF_F_BROADCAST</code> su una devmap in cui tutti gli slot contengono questa interfaccia. Il kernel crea un clone per slot (<code>xdpf_clone</code>: pagina nuova e copia dell'intero frame) e l'originale va all'ultimo slot. L'unico punto in cui si può cambiare ogni copia è il programma di egress della devmap, e il kernel lo esegue una volta per bulk queue, non per slot. Per questo il programma conta le copie: l'ingresso scrive un numero di sequenza nei metadati, e i clone lo ereditano.</dd>
+      <dt><span class="key"><i style="background:var(--s-tc)"></i>TC clone_redirect</span></dt>
+      <dd>Programma su TC ingress: per ogni VTEP riscrive l'header e chiama <code>bpf_clone_redirect()</code> sulla stessa interfaccia. Dopo ogni clone il kernel rende di nuovo scrivibile l'originale, quindi ogni copia copia anche la parte lineare del frame.</dd>
+      <dt><span class="key"><i style="background:var(--s-linux)"></i>Linux vxlan + bridge</span></dt>
+      <dd>Nessun programma: per VNI un bridge con un device vxlan in ingresso e uno in uscita, con una voce FDB tutta a zero per VTEP. Ogni frame viene decapsulato, inondato dal bridge e ri-incapsulato per ogni VTEP (<code>skb_clone</code>, route, neighbour, qdisc). L'IP sorgente esterno diventa quello del replicatore.</dd>
+    </dl>
+    <div class="prose">
+      <p>TRex fa da leaf e da tutti i VTEP. Manda frame VXLAN al replicatore (<code>192.168.101.1</code>) e conta le copie che tornano. La coda di ricezione è ristretta a un core (CPU 1), la coda TX è a 32768 descrittori. Per ogni combinazione di VTEP per VNI (4–64) e dimensione del frame esterno (128, 512 e 1514 B) lo script cerca il <em>no-drop rate</em> (NDR, almeno il 99.9% delle copie consegnate) e poi misura tre volte un carico fisso di 500k copie/s.</p>
+      <p>I cicli vengono da <code>perf stat -e cycles:k</code>, al netto del consumo a vuoto. Gli altri core sono rimasti a livello idle in tutti i modi, quindi la replica sta tutta sul core di ricezione e i numeri sotto si riferiscono a quel core.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Costo per copia</h2>
+    <div class="prose">
+      <p>Al no-drop rate il core è saturo e i cicli divisi per le copie in uscita danno il costo della replica, senza il peso degli interrupt che domina a basso carico. È la misura più diretta di quanto lavoro fa ogni modo per ogni frame che esce.</p>
+    </div>
+    <figure>
+      <div class="legend" data-legend></div>
+      <div class="panels" id="fig-sat"></div>
+      <figcaption id="cap-sat"></figcaption>
+    </figure>
+    <div class="tablebox"><table id="tab-sat"></table></div>
+  </section>
+
+  <section id="sec-brk">
+    <h2>Dove vanno i cicli</h2>
+    <div class="prose" id="brk-prose">
+      <p>Profilo con <code>perf</code> del core di ricezione, con ogni modo al 90% del suo no-drop rate (80% per Linux a 128 B, che al 90% perdeva già copie), 32 VTEP e una VNI. Le fasi sono quelle di <code>microbenchmark/cycles.py</code>, raggruppate qui in otto voci. Lo script è <code>scripts/vxlan-cycles.py</code>.</p>
+      <ul>
+        <li><strong>Pagina condivisa, ~300 cicli per copia, uguali a 128 e a 1514 B.</strong> Si dividono tra il programma XDP (~100), la trasmissione nel driver (~120: un descrittore per copia e le sue completion) e la ricezione (~70). Allocazione di pagine e copie non compaiono.</li>
+        <li><strong>XDP con copia: 450 cicli a 128 B, 920 a 1514 B.</strong> La differenza è quasi tutta copia (da 67 a 392) e pagine (da 39 a 168). Un terzo della "copia" a 1514 B è <code>clear_page</code>: il page pool resta vuoto, prende pagine nuove dall'allocatore, e il kernel di maestrale le azzera (<code>CONFIG_INIT_ON_ALLOC_DEFAULT_ON</code>). È un altro segno che con molte copie il page pool si esaurisce.</li>
+        <li><strong>BPF_F_BROADCAST: 1100–1190 cicli.</strong> Il peso maggiore è ottenere la pagina di ogni clone (390–530 cicli: allocatore, lock per-CPU e azzeramento), poi devmap e <code>xdpf_clone</code> (180–250) e i due programmi, di ingresso e di egress (140–170). Copiare i byte costa poco: il costo sta nel procurarsi una pagina nuova per ogni copia.</li>
+        <li><strong>TC: 1700–2100 cicli</strong>, di cui 1170–1470 nella parte skb: allocazione e rilascio degli skb, la qdisc con il suo spin lock (un quarto del tempo a 1514 B) e lo xmit.</li>
+        <li><strong>Linux: ~4000–4250 cicli</strong>, quasi tutti nello stack. Un terzo (33–36%) è netfilter: maestrale ha regole nftables e conntrack attivi per Docker e OVS, e ogni frame decapsulato e ri-incapsulato li attraversa. Un nodo dedicato non li avrebbe: senza netfilter si scenderebbe a 2500–2800 cicli, comunque 8–9 volte la pagina condivisa.</li>
+      </ul>
+    </div>
+    <figure>
+      <div style="display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between">
+        <div class="legend" id="brk-legend"></div>
+        <div class="seg" role="group" aria-label="Scala delle barre">
+          <button type="button" id="brk-abs" aria-pressed="true">cicli per copia</button>
+          <button type="button" id="brk-pct" aria-pressed="false">quota %</button>
+        </div>
+      </div>
+      <div class="panels brkbar" id="fig-brk" style="--cols: 2"></div>
+      <figcaption>Una barra per modo, 32 VTEP. Qui il colore indica la fase, non il modo. In "cicli per copia" i due pannelli hanno la stessa scala; in "quota %" ogni barra è il 100% dei cicli di quel modo. Passando sopra un segmento si leggono valore e quota.</figcaption>
+    </figure>
+    <details class="tables">
+      <summary>Tabelle con i valori</summary>
+      <div class="tablebox"><table class="brk" id="tab-brk-128"></table></div>
+      <div class="tablebox"><table class="brk" id="tab-brk-1514"></table></div>
+    </details>
+    <p class="muted" style="font-size:14px;max-width:78ch" id="brk-cap">Cicli per copia sul core di ricezione, al netto dell'idle. Il totale viene da <code>perf stat</code>, i campioni lo ripartiscono tra le fasi: dove il kernel ha rallentato il campionamento (XDP con copia e BPF_F_BROADCAST a 1514 B) i campioni coprivano la metà o due terzi dei cicli, e lì le quote sono meno precise. I campioni che cadono in un lock o in una funzione non classificata sono attribuiti al primo chiamante con una fase propria. Le barre sono in scala con la cella più grande della tabella.</p>
+  </section>
+
+  <section>
+    <h2>Throughput senza perdite</h2>
+    <figure>
+      <div class="legend" data-legend></div>
+      <div class="panels" id="fig-ndr"></div>
+      <figcaption id="cap-ndr"></figcaption>
+    </figure>
+    <div class="prose" id="ndr-prose">
+      <p>A 128 e 512 B il limite è la CPU per tutti e cinque i modi. La pagina condivisa guadagna throughput man mano che i VTEP crescono, perché il costo fisso di ogni frame in ingresso (ricezione, parsing, lookup della flood list) si divide su più copie.</p>
+      <p>Il path con copia fa il contrario: oltre i 16 VTEP perde throughput, e con 64 VTEP a 128 B perde copie con il core a 1.5 GHz su 3.7. Il limite lì non è la CPU. È coerente con l'esaurimento delle pagine nel page pool già osservato nell'A/B sulla coda TX (<code>rx_pp_alloc_empty</code>), ma in questo sweep i contatori del driver non sono stati registrati. Un indizio a favore viene da <code>BPF_F_BROADCAST</code>: anche lui alloca una pagina per copia, ma con <code>dev_alloc_page()</code> e non dal page pool di ricezione. A 64 VTEP resta limitato dalla CPU e consegna quasi quanto il path con copia, che lì ha il core mezzo vuoto.</p>
+      <p><code>BPF_F_BROADCAST</code> è sempre limitato dalla CPU, con il core a 3.7 GHz in ogni punto. Fa 2.6–4.0 M copie/s, cioè 32–42 Gbit/s a 1514 B, e perde throughput man mano che i VTEP crescono. Ogni clone costa l'allocazione di una pagina, la copia dell'intero frame, un'esecuzione del programma di egress e una trasmissione su <code>ndo_xdp_xmit</code>.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Oltre la saturazione</h2>
+    <div class="prose" id="ov-prose">
+      <p>La ricerca del no-drop rate prova anche carichi poco sopra il limite, e lì i modi si separano in modo netto. In XDP un frame che non trova posto viene scartato prima di costare qualcosa, quindi oltre il limite l'uscita resta quella massima. In TC e in Linux il frame è già un skb quando viene scartato, spesso dopo essere stato clonato. Il core spende cicli su copie che non usciranno, e l'uscita crolla.</p>
+      <p>Con 64 VTEP, al 3–5% sopra il no-drop rate, TC consegna il 27–37% delle copie e Linux il 17–57%. Al 35% sopra scendono entrambi intorno al 5%. Per un nodo di replica è il comportamento peggiore possibile: un picco di BUM appena sopra la capacità spegne il flooding per tutte le VNI servite.</p>
+    </div>
+    <figure>
+      <div class="legend" data-legend></div>
+      <div class="panels" id="fig-ov" style="--cols: 2"></div>
+      <figcaption>Ogni punto è una sonda della ricerca NDR. Asse x: carico offerto rispetto al no-drop rate di quel modo. Asse y: copie consegnate rispetto a quelle consegnate al no-drop rate. Una curva piatta a 1 vuol dire che il nodo scarta solo l'eccesso.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>A carico fisso</h2>
+    <div class="prose">
+      <p>A 500k copie/s il core lavora a una frazione della sua capacità e buona parte dei cicli va in interrupt e poll NAPI quasi vuoti. In queste condizioni i due modi XDP_CLONE si avvicinano, e a 128 B sono indistinguibili. Il distacco dagli altri tre modi invece resta.</p>
+    </div>
+    <figure>
+      <div class="legend" data-legend></div>
+      <div class="panels" id="fig-fixed"></div>
+      <figcaption>Cicli kernel del core di ricezione per copia, a 500k copie/s, media di tre misure. Scala logaritmica.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>Latenza</h2>
+    <div class="prose" id="lat-prose">
+      <p>Latenza misurata da TRex su ogni copia, al carico fisso di 500k copie/s. Per Linux non è misurabile: TRex riconosce i pacchetti di latenza dall'IP ID esterno, che XDP e TC conservano mentre il device vxlan ne genera uno nuovo.</p>
+      <p>I due modi XDP_CLONE sono equivalenti e restano intorno ai 40–60 µs (<code>BPF_F_BROADCAST</code> 40–80 µs), molto più di quanto costi la replica (meno di un µs per frame). È la stessa anomalia misurata nel microbenchmark per i modi con clone: probabilmente dipende da quando vengono raccolte le completion TX o dalla coalescenza degli interrupt, non dalla replica. Va studiata a parte.</p>
+    </div>
+    <div class="tablebox"><table id="tab-lat"></table></div>
+  </section>
+
+  <section id="sec-vni">
+    <h2>256 flood list</h2>
+    <div class="prose" id="vni-prose">
+      <p>Un replicatore vero serve molte VNI, ognuna con la sua flood list. Qui TRex cambia VNI a ogni frame su 256 flood list, quindi ogni frame consecutivo legge una voce diversa della mappa e una lista di VTEP diversa.</p>
+      <p><strong>Per i due modi XDP_CLONE non cambia niente di misurabile.</strong> La pagina condivisa resta entro il 3% sia nel no-drop rate sia nei cicli per copia, e il path con copia entro il 4% fino a 32 VTEP. Le 256 liste occupano circa 200 KB (796 byte per voce) e restano in cache.</p>
+      <p><code>BPF_F_BROADCAST</code> varia tra −6% e +24% senza una direzione: a 8 VTEP perde un po', a 32 VTEP guadagna, a 64 non cambia. È sempre limitato dalla CPU, quindi la differenza è nel costo per copia, e quella dispersione (1090–1280 cicli contro 1030–1420) è più grande di qualunque effetto delle flood list.</p>
+      <p>TC guadagna il 5–15%. Non è un effetto delle flood list: già con una VNI TC perdeva copie con il core a 2.7–3.1 GHz invece di 3.7, quindi il suo limite dipende da come arrivano i burst più che dalla CPU, e varia da un run all'altro.</p>
+    </div>
+    <div class="tablebox"><table id="tab-vni"></table></div>
+  </section>
+
+  <section>
+    <h2>Limiti e cose aperte</h2>
+    <ul class="prose" id="open">
+      <li><strong>Un solo core, per scelta.</strong> Su 16 code il nodo lavora a pochi punti percentuali di CPU e nessun modo raggiunge un limite. Su un core il limite c'è e i modi si possono confrontare.</li>
+      <li><strong>Copia a 64 VTEP.</strong> La causa delle perdite a core non saturo va confermata con i contatori del driver (<code>rx_pp_alloc_empty</code>, <code>rx_xdp_tx_full</code>) durante la sonda.</li>
+      <li><strong>Latenza di 40–60 µs nei modi XDP.</strong> È aperta come nel microbenchmark. Da guardare: <code>ethtool -c</code> e il momento in cui il driver raccoglie le completion.</li>
+      <li><strong>Linux non fa split horizon e ri-origina l'header.</strong> Nello sweep il leaf non è in nessuna flood list, quindi tutti i modi spediscono gli stessi frame. Il replicatore XDP mantiene l'IP sorgente del leaf, come chiede la bozza su AR esteso per i leaf multihomed.</li>
+      <li><strong>Il no-drop rate di TC non è limitato dalla CPU.</strong> Al limite il core è a 2.7–3.1 GHz (3.3–3.7 con 256 VNI). Le perdite vengono probabilmente dalla coda di uscita dei clone e non sono state indagate (<code>tc -s qdisc</code> durante la sonda).</li>
+      <li><strong>La versione <code>BPF_F_BROADCAST</code> si basa su un dettaglio del kernel.</strong> Il programma di egress riconosce la copia dalla posizione in cui arriva, quindi conta sul fatto che i frame di un broadcast arrivino in ordine di slot sullo stesso CPU (<code>dev_map_enqueue_multi</code>, <code>bq_xmit_all</code> in 6.8). Il controllo su veth verifica che ogni frame raggiunga esattamente i VTEP giusti; sul cavo lo sweep conferma solo il numero di copie consegnate. Inoltre il numero di frame è quello degli slot della devmap: con flood list di lunghezze diverse si clonano frame che poi vengono scartati.</li>
+      <li><strong>Le statistiche dei programmi BPF sono accese su maestrale</strong> (<code>kernel.bpf_stats_enabled=1</code>): ogni esecuzione di un programma legge l'orologio due volte. Nel profilo vale il 15% della pagina condivisa, il 4–9% degli altri modi XDP e quasi niente per TC e Linux. Tutti i numeri del report le includono, quindi il vantaggio della pagina condivisa è sottostimato.</li>
+      <li><strong>Netfilter pesa su Linux.</strong> Un terzo dei suoi cicli va in nftables e conntrack, che sono lì per altri servizi della macchina. Il confronto con Linux va letto con questo margine.</li>
+      <li><strong>Frame più grandi di 1514 B non provati.</strong> Servono MTU fino a 3498 sull'interfaccia (single-buffer XDP).</li>
+    </ul>
+  </section>
+
+  <footer>
+    <div>Codice: <code>vxlan-replicator/</code> (programmi in <code>bpf/</code>, sweep in <code>scripts/trex-vxlan.py</code>). Dati: <code>results/vxlan_summary_{xdp,base,vni256}.csv</code> e i relativi <code>vxlan_probes_*.csv</code> e log.</div>
+    <div>Driver mlx5 patchato (srcversion 61C328EB8DF0DC94193FE4D), <code>rx_striding_rq</code> e <code>xdp_tx_mpwqe</code> off, MTU 1500, governor performance durante le misure.</div>
+  </footer>
+</div>
+
+<script>
+const D = /*DATA*/null;
+const MODES = ["xdp-inline", "xdp", "tc", "linux", "xdp-bcast"];
+const NAME = { "xdp-inline": "XDP pagina condivisa", xdp: "XDP con copia", tc: "TC clone_redirect", linux: "Linux vxlan + bridge", "xdp-bcast": "XDP BPF_F_BROADCAST" };
+const SHORT = { "xdp-inline": "inline", xdp: "copia", tc: "tc", linux: "linux", "xdp-bcast": "broadcast" };
+const MARK = { "xdp-inline": "square", xdp: "circle", tc: "tri", linux: "diamond", "xdp-bcast": "vtri" };
+const VTEPS = [4, 8, 16, 32, 64], FRAMES = [128, 512, 1514];
+const NS = "http://www.w3.org/2000/svg";
+const col = m => `var(--s-${m})`;
+const fmt = (v, d = 0) => v == null ? "–" : v.toLocaleString("it-IT", { minimumFractionDigits: d, maximumFractionDigits: d });
+const pick = (rows, m, v, fr) => rows.find(r => r.mode === m && r.vteps === v && r.frame === fr);
+const R1 = D.vni1;
+
+function el(name, attrs, parent) {
+  const e = document.createElementNS(NS, name);
+  for (const k in attrs) {
+    /* Theme colours are custom properties: set them as style, not as SVG
+     * presentation attributes, so every browser resolves var(). */
+    if ((k === "fill" || k === "stroke") && String(attrs[k]).startsWith("var(")) e.style.setProperty(k, attrs[k]);
+    else e.setAttribute(k, attrs[k]);
+  }
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function marker(g, mode, cx, cy, hollow) {
+  const c = col(mode), fill = hollow ? "var(--surface)" : c, s = 4.6;
+  const a = { class: "mk", stroke: hollow ? c : "var(--surface)", "stroke-width": hollow ? 2 : 1.5, fill };
+  if (MARK[mode] === "circle") el("circle", { cx, cy, r: s, ...a }, g);
+  else if (MARK[mode] === "square") el("rect", { x: cx - s, y: cy - s, width: 2 * s, height: 2 * s, ...a }, g);
+  else if (MARK[mode] === "tri") el("path", { d: `M${cx},${cy - s - 1} L${cx + s + 1},${cy + s} L${cx - s - 1},${cy + s} Z`, ...a }, g);
+  else if (MARK[mode] === "vtri") el("path", { d: `M${cx},${cy + s + 1} L${cx + s + 1},${cy - s} L${cx - s - 1},${cy - s} Z`, ...a }, g);
+  else el("path", { d: `M${cx},${cy - s - 1} L${cx + s + 1},${cy} L${cx},${cy + s + 1} L${cx - s - 1},${cy} Z`, ...a }, g);
+}
+document.querySelectorAll("[data-legend]").forEach(box => {
+  for (const m of MODES) {
+    const s = document.createElement("span");
+    const svg = el("svg", { viewBox: "0 0 26 12" });
+    el("line", { x1: 0, x2: 26, y1: 6, y2: 6, stroke: col(m), "stroke-width": 2 }, svg);
+    marker(svg, m, 13, 6, false);
+    s.appendChild(svg);
+    s.appendChild(document.createTextNode(NAME[m]));
+    box.appendChild(s);
+  }
+});
+
+/* One small-multiples chart. spec: {xs, xlog2, xlabel, xfmt, log, ymin, ymax, ticks, ylabel, ref, refLabel} */
+function chart(container, panels, spec) {
+  const W = 300, H = 232, M = { l: 46, r: 46, t: 12, b: 40 };
+  const [x0, x1] = [spec.xs[0], spec.xs[spec.xs.length - 1]];
+  const xp = v => spec.xlog2
+    ? M.l + (Math.log2(v) - Math.log2(x0)) / (Math.log2(x1) - Math.log2(x0)) * (W - M.l - M.r)
+    : M.l + (v - x0) / (x1 - x0) * (W - M.l - M.r);
+  const yp = v => spec.log
+    ? H - M.b - (Math.log10(v) - Math.log10(spec.ymin)) / (Math.log10(spec.ymax) - Math.log10(spec.ymin)) * (H - M.t - M.b)
+    : H - M.b - (v - spec.ymin) / (spec.ymax - spec.ymin) * (H - M.t - M.b);
+  for (const p of panels) {
+    const div = document.createElement("div");
+    div.className = "panel";
+    div.innerHTML = `<h4>${p.title}</h4>`;
+    const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": p.aria }, div);
+    for (const v of spec.ticks) {
+      el("line", { x1: M.l, x2: W - M.r, y1: yp(v), y2: yp(v), class: "grid" }, svg);
+      el("text", { x: M.l - 6, y: yp(v) + 3, "text-anchor": "end", class: "ax" }, svg).textContent = fmt(v, spec.tickDec || 0);
+    }
+    for (const v of spec.xs) {
+      el("text", { x: xp(v), y: H - M.b + 15, "text-anchor": "middle", class: "ax" }, svg).textContent = spec.xfmt ? spec.xfmt(v) : v;
+    }
+    el("text", { x: (M.l + W - M.r) / 2, y: H - 6, "text-anchor": "middle", class: "axt" }, svg).textContent = spec.xlabel;
+    if (spec.ref != null) {
+      el("line", { x1: M.l, x2: W - M.r, y1: yp(spec.ref), y2: yp(spec.ref), class: "ref" }, svg);
+      el("text", { x: M.l + 4, y: yp(spec.ref) + 13, class: "axt" }, svg).textContent = spec.refLabel;
+    }
+    const ends = [];
+    for (const s of p.series) {
+      const pts = s.pts.filter(q => q[1] != null && (!spec.log || q[1] > 0));
+      if (!pts.length) continue;
+      el("polyline", { points: pts.map(q => `${xp(q[0])},${yp(Math.min(q[1], spec.ymax))}`).join(" "),
+        fill: "none", stroke: col(s.mode), "stroke-width": 2, "stroke-linejoin": "round" }, svg);
+      for (const q of pts) {
+        const g = el("g", { class: "pt", tabindex: 0 }, svg);
+        marker(g, s.mode, xp(q[0]), yp(Math.min(q[1], spec.ymax)), q[2]);
+        el("title", {}, g).textContent = q[3];
+      }
+      const last = pts[pts.length - 1];
+      ends.push({ y: yp(Math.min(last[1], spec.ymax)), x: xp(last[0]), mode: s.mode });
+    }
+    if (!spec.noEndLabels) {
+      ends.sort((a, b) => a.y - b.y);
+      for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 12) ends[i].y = ends[i - 1].y + 12;
+      for (const e of ends) el("text", { x: e.x + 9, y: e.y + 4, class: "lbl" }, svg).textContent = SHORT[e.mode];
+    }
+    container.appendChild(div);
+  }
+}
+
+/* ---- Fig 1: cost per copy at the no-drop rate ---- */
+chart(document.getElementById("fig-sat"), FRAMES.map(fr => ({
+  title: `frame da ${fr} B`, aria: `cicli per copia al no-drop rate, frame da ${fr} B`,
+  series: MODES.map(m => ({ mode: m, pts: VTEPS.map(v => {
+    const r = pick(R1, m, v, fr);
+    return r && [v, r.sat, r.capped || r.core_ghz < 2.6,
+      `${NAME[m]}, ${v} VTEP, ${fr} B: ${fmt(r.sat)} cicli/copia, core a ${fmt(r.core_ghz, 2)} GHz` +
+      (r.capped ? " (line rate, core non saturo)" : r.core_ghz < 2.6 ? " (perde prima di saturare il core)" : "")];
+  }) })),
+})), { xs: VTEPS, xlog2: true, xlabel: "VTEP per VNI", log: true, ymin: 200, ymax: 6000, ticks: [200, 500, 1000, 2000, 5000] });
+document.getElementById("cap-sat").textContent =
+  "Cicli kernel del core di ricezione divisi per le copie in uscita, al no-drop rate. Scala logaritmica. " +
+  "Marker vuoto: il punto non è limitato dalla CPU, perché ha raggiunto il line rate (inline a 1514 B) " +
+  "oppure perde copie con il core sotto i 2.6 GHz (path con copia a 64 VTEP, 128 e 1514 B). Lì il numero è il costo a quel carico, non a saturazione.";
+
+/* table: cost at saturation, per mode, rows = frames, cols = vteps */
+(() => {
+  const t = document.getElementById("tab-sat");
+  t.innerHTML = `<thead><tr><th class="l">modo</th><th>frame</th>${VTEPS.map(v => `<th>${v} VTEP</th>`).join("")}</tr></thead>`;
+  const tb = el("tbody"); t.appendChild(tb);
+  MODES.forEach((m, mi) => FRAMES.forEach((fr, fi) => {
+    const tr = document.createElement("tr");
+    if (fi === 0 && mi > 0) tr.className = "grp";
+    tr.innerHTML = `<td class="l">${fi === 0 ? `<span class="key"><i style="background:${col(m)}"></i>${NAME[m]}</span>` : ""}</td><td>${fr} B</td>` +
+      VTEPS.map(v => { const r = pick(R1, m, v, fr); return `<td>${fmt(r && r.sat)}</td>`; }).join("");
+    tb.appendChild(tr);
+  }));
+})();
+
+/* ---- Fig 2: no-drop throughput, Gbit/s on the wire ---- */
+chart(document.getElementById("fig-ndr"), FRAMES.map(fr => ({
+  title: `frame da ${fr} B`, aria: `throughput senza perdite, frame da ${fr} B`,
+  series: MODES.map(m => ({ mode: m, pts: VTEPS.map(v => {
+    const r = pick(R1, m, v, fr);
+    return r && [v, r.ndr_gbps, false, `${NAME[m]}, ${v} VTEP, ${fr} B: ${fmt(r.ndr_gbps, 1)} Gbit/s, ${fmt(r.ndr_mpps, 2)} M copie/s`];
+  }) })),
+})), { xs: VTEPS, xlog2: true, xlabel: "VTEP per VNI", log: false, ymin: 0, ymax: 105, ticks: [0, 20, 40, 60, 80, 100], ref: 100, refLabel: "line rate" });
+document.getElementById("cap-ndr").textContent =
+  "Copie consegnate senza perdite, in Gbit/s sul filo (preambolo, IFG e FCS inclusi). La linea tratteggiata è il line rate a 100 Gbit/s.";
+
+/* ---- Fig 3: overload ---- */
+chart(document.getElementById("fig-ov"), [["64-512", "64 VTEP, 512 B"], ["8-1514", "8 VTEP, 1514 B"]].map(([k, t]) => ({
+  title: t, aria: `consegna oltre il no-drop rate, ${t}`,
+  series: MODES.map(m => ({ mode: m, pts: (D.overload[k][m] || []).filter(q => q[0] >= 0.95).map(q =>
+    [q[0], q[1], false, `${NAME[m]}: carico ${fmt(q[0], 2)}× NDR, consegnate ${fmt(q[2], 1)}%, uscita ${fmt(q[1], 2)}× quella al NDR`]) })),
+})), { xs: [1, 1.25, 1.5, 1.75, 2], xlog2: false, xlabel: "carico offerto / no-drop rate", xfmt: v => fmt(v, 2) + "×",
+  log: false, ymin: 0, ymax: 1.1, ticks: [0, 0.25, 0.5, 0.75, 1], tickDec: 2, noEndLabels: false });
+
+/* ---- Fig 4: fixed load ---- */
+chart(document.getElementById("fig-fixed"), FRAMES.map(fr => ({
+  title: `frame da ${fr} B`, aria: `cicli per copia a carico fisso, frame da ${fr} B`,
+  series: MODES.map(m => ({ mode: m, pts: VTEPS.map(v => {
+    const r = pick(R1, m, v, fr);
+    return r && [v, r.fixed_core, r.lossy, `${NAME[m]}, ${v} VTEP, ${fr} B: ${fmt(r.fixed_core)} cicli/copia a 500k copie/s`];
+  }) })),
+})), { xs: VTEPS, xlog2: true, xlabel: "VTEP per VNI", log: true, ymin: 300, ymax: 6000, ticks: [500, 1000, 2000, 5000] });
+
+/* ---- Cycle breakdown ---- */
+(() => {
+  const C = D.cycles;
+  if (!C.length) { document.getElementById("sec-brk").hidden = true; return; }
+  /* cycles.py's stages, folded into what the comparison turns on. */
+  const GROUPS = [
+    ["RX e interrupt", ["mlx5-rx", "irq+softirq"]],
+    ["programma BPF", ["bpf-prog"]],
+    ["clone e redirect", ["clone-helper"]],
+    ["allocazione pagine", ["page-pool"]],
+    ["copia e azzeramento", ["memcpy"]],
+    ["skb e stack", ["skb+slab", "net-stack", "mlx5-tx"]],
+    ["TX XDP e DMA", ["mlx5-xdp-tx", "dma-sync"]],
+    ["altro", ["xdp-core", "other", "locks", "user"]],
+  ];
+  const vteps = Math.max(...C.map(r => r.vteps));
+  const modes = MODES.filter(m => C.some(r => r.mode === m));
+  for (const fr of [128, 1514]) {
+    const t = document.getElementById(`tab-brk-${fr}`);
+    const rows = C.filter(r => r.frame === fr && r.vteps === vteps);
+    if (!rows.length) { t.parentElement.hidden = true; continue; }
+    const val = (m, phases) => rows.filter(r => r.mode === m && phases.includes(r.phase)).reduce((a, r) => a + r.cpo, 0);
+    const tot = m => rows.filter(r => r.mode === m && r.phase !== "idle").reduce((a, r) => a + r.cpo, 0);
+    const max = Math.max(...modes.flatMap(m => GROUPS.map(([, ph]) => val(m, ph))));
+    t.innerHTML = `<thead><tr><th class="l">${vteps} VTEP, ${fr} B<br>cicli per copia</th>` +
+      modes.map(m => `<th class="m"><span class="key"><i style="background:${col(m)}"></i>${SHORT[m]}</span></th>`).join("") + `</tr></thead>`;
+    const tb = el("tbody"); t.appendChild(tb);
+    for (const [name, ph] of GROUPS) {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `<td class="l">${name}</td>` + modes.map(m => {
+        const v = val(m, ph);
+        return `<td class="c"><div class="cell"><div class="bar" style="width:${(v / max * 100).toFixed(1)}%;background:${col(m)}"></div><span class="v">${fmt(v)}</span></div></td>`;
+      }).join("");
+      tb.appendChild(tr);
+    }
+    const tr = document.createElement("tr");
+    tr.className = "tot";
+    tr.innerHTML = `<td class="l">totale (core occupato)</td>` + modes.map(m => `<td class="c"><span class="v">${fmt(tot(m))}</span></td>`).join("");
+    tb.appendChild(tr);
+  }
+
+  /* Stacked bars: segments in the order a frame meets them. */
+  const PCOL = ["--p-rx", "--p-bpf", "--p-clone", "--p-page", "--p-copy", "--p-skb", "--p-tx", "--p-other"];
+  const ORDER = ["xdp-inline", "xdp", "xdp-bcast", "tc", "linux"].filter(m => modes.includes(m));
+  const legend = document.getElementById("brk-legend");
+  GROUPS.forEach(([name], i) => {
+    const sp = document.createElement("span");
+    sp.innerHTML = `<i class="sw" style="background:var(${PCOL[i]})"></i>${name}`;
+    legend.appendChild(sp);
+  });
+  const fig = document.getElementById("fig-brk");
+  const seg = (m, fr) => GROUPS.map(([, ph]) => C.filter(r => r.mode === m && r.frame === fr && r.vteps === vteps && ph.includes(r.phase)).reduce((a, r) => a + r.cpo, 0));
+  const totals = [128, 1514].flatMap(fr => ORDER.map(m => seg(m, fr).reduce((a, b) => a + b, 0)));
+  const absMax = Math.ceil(Math.max(...totals) / 1000) * 1000;
+
+  function draw(pct) {
+    fig.innerHTML = "";
+    const W = 440, BH = 22, GAP = 12, M = { l: 64, r: 46, t: 6, b: 34 };
+    const H = M.t + ORDER.length * (BH + GAP) - GAP + M.b;
+    const xmax = pct ? 100 : absMax;
+    const xp = v => M.l + v / xmax * (W - M.l - M.r);
+    const ticks = pct ? [0, 25, 50, 75, 100] : Array.from({ length: absMax / 1000 + 1 }, (_, i) => i * 1000);
+    for (const fr of [128, 1514]) {
+      const div = document.createElement("div");
+      div.className = "panel";
+      div.innerHTML = `<h4>frame da ${fr} B</h4>`;
+      const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img",
+        "aria-label": `Cicli per copia divisi per fase, frame da ${fr} B, ${pct ? "in percentuale" : "in cicli"}` }, div);
+      for (const v of ticks) {
+        el("line", { x1: xp(v), x2: xp(v), y1: M.t, y2: H - M.b, class: "grid" }, svg);
+        el("text", { x: xp(v), y: H - M.b + 14, "text-anchor": "middle", class: "ax" }, svg).textContent = pct ? v + "%" : fmt(v);
+      }
+      el("text", { x: (M.l + W - M.r) / 2, y: H - 4, "text-anchor": "middle", class: "axt" }, svg).textContent =
+        pct ? "quota dei cicli del core" : "cicli per copia";
+      ORDER.forEach((m, i) => {
+        const y = M.t + i * (BH + GAP);
+        const vals = seg(m, fr), tot = vals.reduce((a, b) => a + b, 0);
+        el("text", { x: M.l - 8, y: y + BH / 2 + 4, "text-anchor": "end", class: "ml" }, svg).textContent = SHORT[m];
+        let acc = 0;
+        vals.forEach((v, gi) => {
+          if (v <= 0) return;
+          const val = pct ? v / tot * 100 : v;
+          const x0 = xp(acc), x1 = xp(acc + val);
+          acc += val;
+          const w = x1 - x0;
+          if (w < 0.3) return;
+          const g = el("g", { class: "sg", tabindex: 0 }, svg);
+          el("rect", { x: x0, y, width: Math.max(w - 1, 0.5), height: BH, fill: `var(${PCOL[gi]})` }, g);
+          el("title", {}, g).textContent = `${NAME[m]}, ${fr} B, ${GROUPS[gi][0]}: ${fmt(v)} cicli per copia (${fmt(v / tot * 100)}%)`;
+        });
+        if (!pct) el("text", { x: xp(tot) + 6, y: y + BH / 2 + 4, class: "tv" }, svg).textContent = fmt(tot);
+      });
+      fig.appendChild(div);
+    }
+  }
+  const bAbs = document.getElementById("brk-abs"), bPct = document.getElementById("brk-pct");
+  const set = pct => { bAbs.setAttribute("aria-pressed", String(!pct)); bPct.setAttribute("aria-pressed", String(pct)); draw(pct); };
+  bAbs.addEventListener("click", () => set(false));
+  bPct.addEventListener("click", () => set(true));
+  draw(false);
+})();
+
+/* ---- Latency table ---- */
+(() => {
+  const t = document.getElementById("tab-lat");
+  const pts = [[8, 512], [64, 128], [64, 1514]];
+  t.innerHTML = `<thead><tr><th class="l">modo</th>${pts.map(([v, fr]) => `<th>${v} VTEP, ${fr} B<br>p50 / p99 µs</th>`).join("")}</tr></thead>`;
+  const tb = el("tbody"); t.appendChild(tb);
+  for (const m of MODES) {
+    const tr = document.createElement("tr");
+    tr.innerHTML = `<td class="l"><span class="key"><i style="background:${col(m)}"></i>${NAME[m]}</span></td>` +
+      pts.map(([v, fr]) => { const r = pick(R1, m, v, fr); return `<td>${r && r.p50 != null ? `${fmt(r.p50)} / ${fmt(r.p99)}` : '<span class="muted">non misurabile</span>'}</td>`; }).join("");
+    tb.appendChild(tr);
+  }
+})();
+
+/* ---- 256 VNIs ---- */
+(() => {
+  const R = D.vni256;
+  const sec = document.getElementById("sec-vni");
+  if (!R.length) { sec.hidden = true; return; }
+  const t = document.getElementById("tab-vni");
+  t.innerHTML = `<thead><tr><th class="l">modo</th><th>VTEP</th><th>frame</th><th>NDR 1 VNI<br>M copie/s</th><th>NDR 256 VNI<br>M copie/s</th><th>Δ</th><th>cicli/copia<br>1 VNI</th><th>cicli/copia<br>256 VNI</th></tr></thead>`;
+  const tb = el("tbody"); t.appendChild(tb);
+  let first = true;
+  for (const m of MODES) for (const v of [8, 32, 64]) for (const fr of FRAMES) {
+    const a = pick(R1, m, v, fr), b = pick(R, m, v, fr);
+    if (!b) continue;
+    const d = a && b ? (b.ndr_mpps / a.ndr_mpps - 1) * 100 : null;
+    const tr = document.createElement("tr");
+    if (v === 8 && fr === 128 && !first) tr.className = "grp";
+    first = false;
+    tr.innerHTML = `<td class="l">${v === 8 && fr === 128 ? `<span class="key"><i style="background:${col(m)}"></i>${NAME[m]}</span>` : ""}</td>` +
+      `<td>${v}</td><td>${fr} B</td><td>${fmt(a && a.ndr_mpps, 2)}${a && a.capped ? '<span class="chip">line rate</span>' : ""}</td>` +
+      `<td>${fmt(b.ndr_mpps, 2)}${b.capped ? '<span class="chip">line rate</span>' : ""}</td>` +
+      `<td>${d == null ? "–" : (d > 0 ? "+" : "") + fmt(d, 0) + "%"}</td><td>${fmt(a && a.sat)}</td><td>${fmt(b.sat)}</td>`;
+    tb.appendChild(tr);
+  }
+})();
+</script>

@@ -1,0 +1,8 @@
+*.bpf.o
+*.bpf.skel.h
+apps/tc-clone-dscp/tc_clone_dscp
+apps/xdp-clone-dscp/xdp_clone_dscp
+apps/devmap-dscp/devmap_dscp
+tests/test_run
+benchmark/results/
+__pycache__/
