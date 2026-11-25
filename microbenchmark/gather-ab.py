@@ -31,7 +31,13 @@ back to the default (12) at the end, which is what bench_common's tables run.
 
 Every point sends --size-byte frames, the same for all HDR_LEN, so the input is
 the same everywhere. It has to be at least the largest HDR_LEN: the program
-copies the header from the packet and drops what is shorter. Hence 128, not 64.
+copies the header from the packet and drops what is shorter. The default, 64,
+covers every HDR_LEN the inline reference can take. The gather-only 128 point
+needs --size 128 and fewer flows: TRex's cfg_mlx.yaml sizes its pools for
+64-byte frames, and 10000 streams of 128 bytes on 30 cores run mbuf_128 dry and
+abort the server. --flows 1000 is fine:
+
+    python3 gather-ab.py --hdr-lens 128 --copies 8 --size 128 --flows 1000
 
 Needs the gather driver loaded (launch_app() checks it against
 bench_common.GATHER_KO) and the usual setup: one RX queue, promisc on,
@@ -102,8 +108,8 @@ def build(hdr_len):
     sp.run(["make", "-s", "-C", APP_DIR, f"HDR_LEN={hdr_len}", target], check=True)
 
 
-def setup_trex(size):
-    """no-drop-throughput.py's setup_trex(), at @size-byte frames."""
+def setup_trex(size, flows):
+    """no-drop-throughput.py's setup_trex(), at @size-byte frames, @flows flows."""
     client = STLClient(server=ndt.TREX_SERVER)
     client.connect()
     client.acquire(ports=ndt.PORTS, force=True)
@@ -113,6 +119,7 @@ def setup_trex(size):
         direction=0,
         port_id=0,
         packet_size=size,
+        num_flows=flows,
     ).get_streams()
     client.add_streams(streams, ports=ndt.PORTS)
     return client
@@ -121,13 +128,15 @@ def setup_trex(size):
 def main():
     ints = lambda s: [int(x) for x in s.split(",") if x]  # noqa: E731
     ap = argparse.ArgumentParser(description="Gather vs inline header A/B.")
-    ap.add_argument("--hdr-lens", type=ints, default=[12, 16, 20, 64, 128],
+    ap.add_argument("--hdr-lens", type=ints, default=[12, 16, 20, 64],
                     help="multiples of 4; above 64 only the gather build runs")
     ap.add_argument("--apps", default=",".join(APPS),
                     help=f"comma-separated, of: {', '.join(APPS)}")
     ap.add_argument("--copies", type=ints, default=[1, 8, 64])
-    ap.add_argument("--size", type=int, default=128,
+    ap.add_argument("--size", type=int, default=64,
                     help="L2 frame size without FCS; at least max(--hdr-lens)")
+    ap.add_argument("--flows", type=int, default=10000,
+                    help="flows in the Zipf profile; lower it above 64-byte frames")
     args = ap.parse_args()
 
     if not args.hdr_lens:
@@ -143,9 +152,13 @@ def main():
     if unknown:
         ap.error(f"unknown app(s) {unknown}; known: {', '.join(APPS)}")
 
-    bench.check_gather_driver()
+    # Only the gather build needs the gather driver; the inline reference
+    # runs on any A-XDP driver (that is how the gather patch's cost to the
+    # inline path is measured: the same build on both drivers).
+    if any(APPS[n].get("gather") for n in names):
+        bench.check_gather_driver()
     eth = bench.check_nic(need_inline=True)
-    client = setup_trex(args.size)
+    client = setup_trex(args.size, args.flows)
     bench.set_governor("performance")
     rows = []
     fields = ["hdr_len", "application", "frame_size", "configured_copies",
@@ -209,8 +222,15 @@ def main():
     finally:
         bench.set_governor("schedutil")
         save()
-        client.release(ports=ndt.PORTS)
-        client.disconnect()
+        # Drop the streams before letting go of the port: a release with the
+        # profile's streams still loaded leaves the server unable to serve the
+        # next session's acquire.
+        try:
+            client.reset(ports=ndt.PORTS)
+            client.release(ports=ndt.PORTS)
+            client.disconnect()
+        except Exception as e:  # the server may be the reason we are here
+            print(f"[trex] cleanup failed: {e}", flush=True)
         build(DEFAULT_HDR_LEN)
 
 
