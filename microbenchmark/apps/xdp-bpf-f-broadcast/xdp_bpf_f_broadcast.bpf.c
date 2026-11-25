@@ -14,7 +14,10 @@
 #include <linux/ip.h>
 #include <linux/udp.h>
 
+/* Copies per packet, as XDP_CLONE_TX(n) counts them: the original is not one. */
 #define MAX_CLONES 64
+/* Frames per packet: the original and its copies. */
+#define MAX_SLOTS (MAX_CLONES + 1)
 
 #ifdef DEBUG
 #define bpf_printk(fmt, ...)                                                   \
@@ -27,18 +30,20 @@
 #endif
 
 /*
- * One slot per transmitted copy. Userspace stores the *same* ifindex in
- * slots 0..n_clone-1, so BPF_F_BROADCAST emits one copy per populated slot
- * out of that interface (the equivalent of the old XDP_CLONE_TX(n)).
+ * One slot per transmitted *frame*. BPF_F_BROADCAST emits one frame per
+ * populated slot and consumes the original in doing so, so n copies need
+ * n + 1 slots. Userspace stores the *same* ifindex in slots 0..n_clone, and
+ * the program then puts the original and n_clone copies on the wire out of
+ * that interface -- the same n_clone + 1 frames as XDP_CLONE_TX(n_clone).
  */
 struct {
   __uint(type, BPF_MAP_TYPE_DEVMAP);
-  __uint(max_entries, MAX_CLONES);
+  __uint(max_entries, MAX_SLOTS);
   __type(key, __u32);
   __type(value, __u32);
 } tx_ports SEC(".maps");
 
-/* Number of copies; must match the number of populated slots in tx_ports. */
+/* Number of copies; tx_ports holds n_clone + 1 populated slots. */
 __u64 n_clone = 4;
 
 SEC("xdp") int xdp_bpf_f_broadcast(struct xdp_md *ctx) {

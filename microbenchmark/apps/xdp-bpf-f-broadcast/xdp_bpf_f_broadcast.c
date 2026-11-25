@@ -8,8 +8,9 @@
 #include <unistd.h>
 #include "xdp_bpf_f_broadcast.bpf.skel.h"
 
-#define MAX_CLONES                                                             \
-  64 /* must match max_entries of tx_ports in the BPF program */
+/* Must match MAX_CLONES in the BPF program, whose tx_ports holds one slot more
+ * (the original is one of the frames BPF_F_BROADCAST emits). */
+#define MAX_CLONES 64
 
 int if_index;
 int n_clone = 4;
@@ -66,10 +67,14 @@ int main(int argc, char **argv) {
     return 1;
   }
 
-  /* One slot per copy, all pointing at the same egress interface.
+  /* One slot per frame -- the original and its n_clone copies -- all pointing
+   * at the same egress interface, so the wire sees n_clone + 1 frames like
+   * XDP_CLONE_TX(n_clone). n_clone == 0 leaves the map empty: the program then
+   * returns a plain XDP_TX and never looks at it.
    * Must be filled BEFORE attaching: an empty devmap drops the packet. */
+  __u32 slots = n_clone ? (__u32)n_clone + 1 : 0;
   int map_fd = bpf_map__fd(xdp_bpf_f_broadcast->maps.tx_ports);
-  for (__u32 i = 0; i < (__u32)n_clone; i++) {
+  for (__u32 i = 0; i < slots; i++) {
     if (bpf_map_update_elem(map_fd, &i, &if_index, BPF_ANY)) {
       perror("tx_ports update");
       xdp_bpf_f_broadcast_bpf__destroy(xdp_bpf_f_broadcast);
@@ -85,7 +90,7 @@ int main(int argc, char **argv) {
     xdp_bpf_f_broadcast_bpf__destroy(xdp_bpf_f_broadcast);
     return 1;
   }
-  printf("BPF program attached (%d copies)\n", n_clone);
+  printf("BPF program attached (%d copies, %u devmap slots)\n", n_clone, slots);
   fflush(stdout);
 
   signal(SIGINT, sig_handler);
