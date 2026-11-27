@@ -1,0 +1,5 @@
+[2026-11-24T18:10:50.007909006Z INFO  fc_client_rtp] connecting to 10.99.0.100:5678 from 0.0.0.0:9999 with scid 2a5ba6ba3276a779938fd99cdebbddc5
+[2026-11-24T18:10:50.013599624Z INFO  quiche::multicast] Client creates multicast path?
+[2026-11-24T18:11:06.509514878Z INFO  fc_client_rtp] connection closed, recv=9740 sent=45 lost=0 retrans=0 sent_bytes=4140 recv_bytes=12107891 lost_bytes=0
+[2026-11-24T18:11:06.509612851Z INFO  fc_client_rtp] connection closed, recv=9740 sent=45 lost=0 retrans=0 sent_bytes=4140 recv_bytes=12107891 lost_bytes=0
+RESULT-NB-STREAM-RECV 9730

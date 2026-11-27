@@ -1,0 +1,6 @@
+23:53:19 0. mediasoup NDR done
+23:53:19 1. mediasoup probe latency
+23:56:17    exit 0
+23:56:17 2. Figure 15 end to end (TRex off)
+23:58:19    exit 1
+23:58:19 fwdlat_e2e left the NIC unrestored: stopping

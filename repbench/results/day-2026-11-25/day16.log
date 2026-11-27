@@ -1,0 +1,17 @@
+22:44:04 1. TRex off
+22:44:15 2. smoke: du and xdp at N = 2
+22:45:22    exit 0
+22:45:22    2 rows
+22:45:22 3. CDF runs: N = 10 and 64, 5000 msgs/s, 20 s, 3 reps, seven variants
+23:19:31    exit 0
+23:19:31    42 rows, not ok: tc/64:stats delivery dups udp_errors 
+23:19:31 4. the root's ceiling: xdp at N = 2, 500 000 and 1 000 000 msgs/s
+23:22:34    exit 0
+23:22:34    2 rows, not ok: xdp/2:delivery udp_errors xdp/2:delivery udp_errors 
+23:22:34 5. message rate at F = 10
+23:39:45    exit 0
+23:39:45    30 rows, not ok: tc/10:delivery tc/10:delivery xdp/10:delivery udp_errors xdp-gather/10:delivery udp_errors xdp-bcast/10:delivery udp_errors tc/10:delivery xdp-gather/10:delivery udp_errors xdp-bcast/10:delivery udp_errors tc/10:delivery xdp/10:delivery udp_errors 
+23:39:45 6. TRex
+23:39:45    starting TRex on grecale (tmux trex-restored)
+23:40:08    TRex up
+23:40:08 day16 done

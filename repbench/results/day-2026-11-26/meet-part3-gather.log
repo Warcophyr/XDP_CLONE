@@ -1,0 +1,29 @@
+/trex/v3.08/external_libs/scapy-2.4.3/scapy/layers/ipsec.py:469: CryptographyDeprecationWarning: Blowfish has been deprecated
+  cipher=algorithms.Blowfish,
+/trex/v3.08/external_libs/scapy-2.4.3/scapy/layers/ipsec.py:483: CryptographyDeprecationWarning: CAST5 has been deprecated
+  cipher=algorithms.CAST5,
+[preflight] enp52s0f1np1: rx_striding_rq=off, xdp_tx_mpwqe=off
+governor performance: set on 32 cores
+Running command: sudo /home/vladimiro/XDP_CLONE/scallop/bpf/sfuctl enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/scallop/bpf/big/sfu_gather.bpf.o -c results/day-2026-11-26/meet-part3-gather/conf/gate-sfu-hi-gather/streams.conf -s 192.168.101.1:3000 -d 12 
+Program ready
+14:53:34    calibration: 4.0001 frames per packet measured, 4.0000 expected -> OK
+14:53:36   gate sfu-hi-gather: wire OK: 7 packets, receivers and headers right
+14:53:36   gate sfu-hi-gather: OK
+Program terminated.
+14:53:36 == P 66 sfu-hi-gather: 496 meetings in the map (32736 streams), single-stream estimate 8.0 meetings
+Running command: sudo /home/vladimiro/XDP_CLONE/scallop/bpf/sfuctl enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/scallop/bpf/big/sfu_gather.bpf.o -c results/day-2026-11-26/meet-part3-gather/conf/sfu-hi-gather-66/streams.conf -s 192.168.101.1:3000 -d 12 
+Program ready
+14:53:39    up in 3 s
+14:53:47    calibration: 65.0000 frames per packet measured, 65.0000 expected -> OK
+14:53:54     search      77.0 kpps -> tx      77.2 rx    5018.5 kfps fanout 65.009/65.0 deliv 100.015% OK rep-cpu  69.8%
+14:54:01     search     154.0 kpps -> tx     154.4 rx    7153.3 kfps fanout 46.339/65.0 deliv  71.290% LOSS rep-cpu 100.0%
+14:54:08     search     115.5 kpps -> tx     115.8 rx    7186.1 kfps fanout 62.059/65.0 deliv  95.475% LOSS rep-cpu 100.0%
+14:54:15     search      96.2 kpps -> tx      96.5 rx    6272.9 kfps fanout 65.006/65.0 deliv 100.010% OK rep-cpu  87.5%
+14:54:23     search     105.9 kpps -> tx     106.1 rx    6900.7 kfps fanout 65.010/65.0 deliv 100.015% OK rep-cpu  95.5%
+14:54:30     search     110.7 kpps -> tx     111.0 rx    7172.4 kfps fanout 64.626/65.0 deliv  99.425% LOSS rep-cpu 100.0%
+14:54:37     search     108.3 kpps -> tx     108.6 rx    7056.5 kfps fanout 65.007/65.0 deliv 100.011% OK rep-cpu  97.5%
+14:54:58    NDR 108.3 kpps in (sent 108.6) = 5.7 meetings, 7.056 Mfps out, confirm 3/3
+Program terminated.
+governor schedutil: set on 32 cores
+14:55:28 NIC restored
+14:55:28 done

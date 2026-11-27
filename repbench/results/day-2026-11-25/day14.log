@@ -1,0 +1,8 @@
+21:21:04 0. core sweep (--rx-cap 130, 8 cores) done
+   NIC restored
+21:21:06 1. cpu-sweep: every core's busy % at each point's no-drop rate
+21:41:18    attempt 1 exit 0
+   NIC restored
+21:41:20 2. Scallop latency (probe at 100 kpps and at half the NDR, N = 2..64, nine variants)
+22:14:56    exit 0
+22:14:56 3. Flexicast replicator, last: repbench modes

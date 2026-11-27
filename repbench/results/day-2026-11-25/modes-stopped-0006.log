@@ -1,0 +1,28 @@
+/trex/v3.08/external_libs/scapy-2.4.3/scapy/layers/ipsec.py:469: CryptographyDeprecationWarning: Blowfish has been deprecated
+  cipher=algorithms.Blowfish,
+/trex/v3.08/external_libs/scapy-2.4.3/scapy/layers/ipsec.py:483: CryptographyDeprecationWarning: CAST5 has been deprecated
+  cipher=algorithms.CAST5,
+[preflight] enp52s0f1np1: rx_striding_rq=off, xdp_tx_mpwqe=off
+governor performance: set on 32 cores
+00:05:49 steered udp/4433,8902 -> queue 0 on cpu 5 (rules [1023, 1022])
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator_gather.bpf.o -r results/day-2026-11-25/modes/conf/gate-xdp-gather/receivers.conf -x results/day-2026-11-25/modes/conf/gate-xdp-gather/hosts.conf -f 192.168.101.1 -p 4433 -R 
+Program ready
+Program terminated.
+governor schedutil: set on 32 cores
+00:05:59 NIC restored
+00:05:59 done
+Traceback (most recent call last):
+  File "/home/vladimiro/XDP_CLONE/repbench/repbench.py", line 808, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/vladimiro/XDP_CLONE/repbench/repbench.py", line 700, in main
+    passed = gate(trex, emit, snap, args.out, args.variants)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vladimiro/XDP_CLONE/repbench/repbench.py", line 601, in gate
+    row = trex.window(4, 5.0)
+          ^^^^^^^^^^^^^^^^^^^
+  File "/home/vladimiro/XDP_CLONE/repbench/repbench.py", line 469, in window
+    time.sleep(DRAIN)
+  File "/home/vladimiro/XDP_CLONE/repbench/repbench.py", line 640, in interrupt
+    raise KeyboardInterrupt(f"signal {sig}")
+KeyboardInterrupt: signal 2

@@ -1,0 +1,3 @@
+frame,n,variant,n_eff,ndr_pps,ndr_capped,ndr_frames_pps,confirm_ok,common_cpu_rep,common_ok,common_fanout
+1200,2,fc,2.0,3125000.0,0,6250000.0,3,0.09101953771722004,1,2.0
+1200,2,sfu-hi,2.000019956494841,2375000.0,0,4750047.396675248,3,0.11401911131669829,1,2.000006992441171

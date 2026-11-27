@@ -1,0 +1,2 @@
+p,n,variant,meetings_cfg,ndr_in_pps,tx_in_pps,capped,trex_short,meetings,frames_out_pps,estimate_single_stream,confirm_ok,cpu_rep_at_ndr,cpu_sock_at_ndr,elapsed_s
+66,65,sfu-hi-gather,496,108261.4536199095,108558.75,0,0,5.671826018808777,7056318.75,8.04450601610845,3,0.9750013576013189,5.1293870428015254e-05,82

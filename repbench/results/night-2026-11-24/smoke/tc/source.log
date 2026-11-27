@@ -1,0 +1,18 @@
+[2026-11-24T18:10:49.011052825Z INFO  quiche_apps::mc_app::rtp] new RTP server listening for RTP in 127.0.0.1:11111
+[2026-11-24T18:10:49.011091083Z INFO  quiche_apps::mc_app::rtp] Stop msg in bytes: [83, 84, 79, 80, 32, 82, 84, 80]
+[2026-11-24T18:10:50.007628976Z WARN  fc_server_rtp_tokio] Doing stateless retry
+[2026-11-24T18:10:50.010539988Z WARN  fc_server_rtp_tokio] Doing stateless retry
+[2026-11-24T18:10:50.012699327Z INFO  quiche_apps::mc_app::asynchronous::uc] add a new source cid: [135, 135, 161, 168, 5, 30, 34, 168, 251, 28, 187, 26, 67, 74, 166, 53]
+[2026-11-24T18:10:50.012738022Z INFO  quiche_apps::mc_app::asynchronous::uc] add a new source cid: [159, 108, 186, 252, 149, 156, 175, 220, 231, 204, 124, 88, 252, 113, 198, 42]
+[2026-11-24T18:10:50.012745018Z INFO  quiche_apps::mc_app::asynchronous::uc] add a new source cid: [12, 246, 97, 64, 153, 81, 78, 70, 97, 144, 118, 163, 107, 148, 30, 112]
+[2026-11-24T18:10:50.012750891Z INFO  quiche_apps::mc_app::asynchronous::uc] add a new source cid: [142, 7, 54, 159, 211, 168, 40, 173, 166, 127, 198, 118, 51, 203, 205, 152]
+[2026-11-24T18:10:50.013105533Z INFO  quiche_apps::mc_app::asynchronous::uc] c54aa7a27dcd179c42a204c62362066c Seen new path (10.99.0.100:5678, 10.99.0.10:4433)
+[2026-11-24T18:10:50.013231277Z INFO  quiche_apps::mc_app::asynchronous::uc] c54aa7a27dcd179c42a204c62362066c Path (10.99.0.100:5678, 10.99.0.10:4433) is now validated
+[2026-11-24T18:10:50.013354577Z INFO  quiche_apps::mc_app::asynchronous::uc] add a new source cid: [92, 223, 161, 217, 87, 114, 243, 205, 60, 50, 51, 8, 118, 95, 49, 228]
+[2026-11-24T18:10:50.013365375Z INFO  quiche_apps::mc_app::asynchronous::uc] add a new source cid: [56, 113, 38, 169, 238, 255, 211, 25, 116, 180, 204, 29, 111, 144, 150, 11]
+[2026-11-24T18:10:50.013372776Z INFO  quiche_apps::mc_app::asynchronous::uc] add a new source cid: [107, 251, 215, 100, 190, 110, 14, 30, 145, 35, 244, 136, 3, 40, 158, 93]
+[2026-11-24T18:10:50.013387394Z INFO  quiche_apps::mc_app::asynchronous::uc] add a new source cid: [198, 161, 238, 129, 107, 105, 20, 49, 118, 206, 45, 95, 21, 247, 186, 34]
+[2026-11-24T18:10:50.013753301Z INFO  quiche_apps::mc_app::asynchronous::uc] bfc2715d1fa6900b93553e20f26c2e4b Seen new path (10.99.0.100:5678, 10.99.0.11:4433)
+[2026-11-24T18:10:50.013878999Z INFO  quiche_apps::mc_app::asynchronous::uc] bfc2715d1fa6900b93553e20f26c2e4b Path (10.99.0.100:5678, 10.99.0.11:4433) is now validated
+[2026-11-24T18:11:06.498450174Z INFO  quiche_apps::mc_app::asynchronous::uc] bfc2715d1fa6900b93553e20f26c2e4b connection collected recv=44 sent=10 lost=1 retrans=0 sent_bytes=3962 recv_bytes=3815 lost_bytes=0
+[2026-11-24T18:11:06.510024626Z INFO  quiche_apps::mc_app::asynchronous::uc] c54aa7a27dcd179c42a204c62362066c connection collected recv=44 sent=10 lost=1 retrans=0 sent_bytes=3962 recv_bytes=3815 lost_bytes=0

@@ -1,0 +1,14 @@
+17:09:13 0. first Onyx smoke (two cores) done
+17:09:13 1. Onyx, eight cores for their proxy and the root
+17:15:05    smoke exit 0
+17:15:05    smoke: 12 rows, setup ok; onyx/READY written
+18:00:01    sweep exit 0
+18:00:01 2. TRex
+18:00:01    starting TRex on grecale (tmux trex-restored)
+18:00:21    TRex up
+18:00:41 3. microbenchmark core sweep (1, 4, 16 cores; gather and BPF_F_BROADCAST included)
+18:02:45    exit 1
+   NIC restored
+18:02:46 4. Flexicast replicator, last: repbench modes
+18:02:50    exit 1
+18:02:50 repbench left the NIC unrestored: stopping

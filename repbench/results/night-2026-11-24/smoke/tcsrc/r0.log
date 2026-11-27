@@ -1,0 +1,2 @@
+[2026-11-24T18:12:31.153293015Z INFO  fc_client_rtp] connecting to 10.99.0.100:5678 from 0.0.0.0:9999 with scid b03fda0ee698303477a753e190b571d1
+[2026-11-24T18:12:31.158767558Z INFO  quiche::multicast] Client creates multicast path?

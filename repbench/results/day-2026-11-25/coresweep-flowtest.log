@@ -1,0 +1,48 @@
+/trex/v3.08/external_libs/scapy-2.4.3/scapy/layers/ipsec.py:469: CryptographyDeprecationWarning: Blowfish has been deprecated
+  cipher=algorithms.Blowfish,
+/trex/v3.08/external_libs/scapy-2.4.3/scapy/layers/ipsec.py:483: CryptographyDeprecationWarning: CAST5 has been deprecated
+  cipher=algorithms.CAST5,
+[preflight] enp52s0f1np1: rx_striding_rq=off, xdp_tx_mpwqe=off
+[preflight] TX ring 32768 (kept for the whole run)
+governor performance: set on 32 cores
+[harness] pinned to CPUs [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]
+[cores] 1 combined channels on CPUs 0-0, RSS equal 1, TX ring 32768
+
+=== NDR | 1 cores | xdp-clone | copies=1 ===
+Running command: sudo /home/vladimiro/XDP_CLONE-conext/microbenchmark/apps/xdp-clone/xdp_clone enp52s0f1np1 1
+Program ready
+--- 1400 B
+
+[ZipfProfile PPS] Configurazione:
+  • Numero flussi: 1,000
+  • Skew Zipf: 0.6
+  ✅ Creati 1,000 stream (PPS mode)
+
+  📊 Top 10 flussi (distribuzione Zipf):
+     # 1: 23.92.14.107    → 10.1.181.174     (2.65%)
+     # 2: 91.20.102.122   → 23.107.187.57    (1.75%)
+     # 3: 192.168.214.75  → 23.151.216.36    (1.37%)
+     # 4: 192.168.87.117  → 91.157.151.108   (1.16%)
+     # 5: 23.103.151.131  → 172.16.157.86    (1.01%)
+     # 6: 91.1.87.236     → 23.134.162.183   (0.91%)
+     # 7: 172.16.191.188  → 23.13.119.138    (0.83%)
+     # 8: 91.160.203.58   → 172.16.216.205   (0.76%)
+     # 9: 91.235.88.49    → 23.72.44.228     (0.71%)
+     #10: 192.168.58.170  → 192.168.83.82    (0.67%)
+
+  📈 Concentrazione traffico:
+     Top 10 flussi:  11.8%
+     Top 100 flussi: 36.8%
+  tx=0.5067 rx=1.0135 Mpps (11.5 Gb/s) fanout=2.00/2 delivered=100.00% cpu=0.95 GHz 936 cyc/frame OK
+  tx=1.0137 rx=2.0274 Mpps (23.1 Gb/s) fanout=2.00/2 delivered=100.00% cpu=1.44 GHz 713 cyc/frame OK
+  tx=2.0268 rx=4.0537 Mpps (46.2 Gb/s) fanout=2.00/2 delivered=100.00% cpu=2.53 GHz 624 cyc/frame OK
+  tx=4.0497 rx=6.8146 Mpps (77.6 Gb/s) fanout=1.68/2 delivered=84.14% cpu=3.73 GHz 548 cyc/frame LOSS
+  tx=3.0377 rx=6.0754 Mpps (69.2 Gb/s) fanout=2.00/2 delivered=100.00% cpu=3.39 GHz 557 cyc/frame OK
+  tx=3.5575 rx=6.8442 Mpps (78.0 Gb/s) fanout=1.92/2 delivered=96.19% cpu=3.72 GHz 543 cyc/frame LOSS
+  tx=3.2888 rx=6.5734 Mpps (74.9 Gb/s) fanout=2.00/2 delivered=99.94% cpu=3.62 GHz 550 cyc/frame OK
+  tx=3.4202 rx=6.8194 Mpps (77.7 Gb/s) fanout=1.99/2 delivered=99.69% cpu=3.58 GHz 525 cyc/frame OK
+  tx=3.4774 rx=6.8047 Mpps (77.5 Gb/s) fanout=1.96/2 delivered=97.84% cpu=3.77 GHz 554 cyc/frame LOSS
+  tx=3.4567 rx=6.8374 Mpps (77.9 Gb/s) fanout=1.98/2 delivered=98.90% cpu=3.60 GHz 527 cyc/frame LOSS
+  tx=3.4307 rx=6.7827 Mpps (77.3 Gb/s) fanout=1.98/2 delivered=98.85% cpu=3.65 GHz 538 cyc/frame LOSS
+Program terminated.
+governor schedutil: set on 32 cores

@@ -1,0 +1,441 @@
+/trex/v3.08/external_libs/scapy-2.4.3/scapy/layers/ipsec.py:469: CryptographyDeprecationWarning: Blowfish has been deprecated
+  cipher=algorithms.Blowfish,
+/trex/v3.08/external_libs/scapy-2.4.3/scapy/layers/ipsec.py:483: CryptographyDeprecationWarning: CAST5 has been deprecated
+  cipher=algorithms.CAST5,
+[preflight] enp52s0f1np1: rx_striding_rq=off, xdp_tx_mpwqe=off
+governor performance: set on 32 cores
+Running command: sudo /home/vladimiro/XDP_CLONE/scallop/bpf/sfuctl enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/scallop/bpf/big/sfu_gather.bpf.o -c results/day-2026-11-26/meet-part2/conf/gate-sfu-hi-gather/streams.conf -s 192.168.101.1:3000 -d 12 
+Program ready
+13:50:10    calibration: 4.0000 frames per packet measured, 4.0000 expected -> OK
+13:50:12   gate sfu-hi-gather: wire OK: 7 packets, receivers and headers right
+13:50:12   gate sfu-hi-gather: OK
+Program terminated.
+Running command: sudo /home/vladimiro/XDP_CLONE/scallop/bpf/sfuctl enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/scallop/bpf/big/sfu_inline.bpf.o -c results/day-2026-11-26/meet-part2/conf/gate-sfu-hi-inline/streams.conf -s 192.168.101.1:3000 -d 12 
+Program ready
+13:50:21    calibration: 4.0000 frames per packet measured, 4.0000 expected -> OK
+13:50:23   gate sfu-hi-inline: wire OK: 7 packets, receivers and headers right
+13:50:23   gate sfu-hi-inline: OK
+Program terminated.
+Running command: sudo /home/vladimiro/XDP_CLONE/scallop/bpf/sfuctl enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/scallop/bpf/big/sfu.bpf.o -c results/day-2026-11-26/meet-part2/conf/gate-sfu-hi/streams.conf -s 192.168.101.1:3000 -d 12 
+Program ready
+13:50:32    calibration: 4.0000 frames per packet measured, 4.0000 expected -> OK
+13:50:34   gate sfu-hi: wire OK: 7 packets, receivers and headers right
+13:50:34   gate sfu-hi: OK
+Program terminated.
+Running command: sudo /home/vladimiro/XDP_CLONE/scallop/bpf/sfuctl enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/scallop/bpf/big/sfu_bcast.bpf.o -c results/day-2026-11-26/meet-part2/conf/gate-sfu-hi-bcast/streams.conf -s 192.168.101.1:3000 -d 12 
+Program ready
+13:50:43    calibration: 4.0000 frames per packet measured, 4.0000 expected -> OK
+13:50:45   gate sfu-hi-bcast: wire OK: 7 packets, receivers and headers right
+13:50:45   gate sfu-hi-bcast: OK
+Program terminated.
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator.bpf.o -r results/day-2026-11-26/meet-part2/conf/gate-ms/receivers.conf -x results/day-2026-11-26/meet-part2/conf/gate-ms/hosts.conf -f 192.168.101.1 -p 3000 
+Program ready
+Running command: env SFU_LISTEN=192.168.101.1 SFU_PORT=3000 SFU_RECEIVERS='10.200.0.1:40000 10.200.0.2:40001 10.200.0.3:40002 10.200.0.4:40003' taskset -c 6 node /home/vladimiro/XDP_CLONE/scallop/mediasoup/sfu.js 
+Program ready
+13:50:55    calibration: 4.0000 frames per packet measured, 4.0000 expected -> OK
+13:50:55   gate ms: OK
+Program terminated.
+Program terminated.
+13:50:55 == P 5 sfu-hi-gather: 6553 meetings in the map (32765 streams), single-stream estimate 1271.6 meetings
+Running command: sudo /home/vladimiro/XDP_CLONE/scallop/bpf/sfuctl enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/scallop/bpf/big/sfu_gather.bpf.o -c results/day-2026-11-26/meet-part2/conf/sfu-hi-gather-5/streams.conf -s 192.168.101.1:3000 -d 12 
+Program ready
+13:50:56    up in 1 s
+13:51:04    calibration: 4.0000 frames per packet measured, 4.0000 expected -> OK
+13:51:11     search     921.9 kpps -> tx     923.8 rx    3695.2 kfps fanout 4.000/4.0 deliv 100.002% OK rep-cpu  81.5%
+13:51:19     search    1843.8 kpps -> tx    1848.6 rx    4681.1 kfps fanout 2.532/4.0 deliv  63.307% LOSS rep-cpu 100.0%
+13:51:26     search    1382.8 kpps -> tx    1386.6 rx    4751.4 kfps fanout 3.427/4.0 deliv  85.667% LOSS rep-cpu 100.0%
+13:51:33     search    1152.3 kpps -> tx    1154.7 rx    4616.2 kfps fanout 3.998/4.0 deliv  99.946% OK rep-cpu  95.3%
+13:51:40     search    1267.6 kpps -> tx    1270.9 rx    4747.2 kfps fanout 3.735/4.0 deliv  93.382% LOSS rep-cpu 100.0%
+13:51:47     search    1210.0 kpps -> tx    1213.0 rx    4733.2 kfps fanout 3.902/4.0 deliv  97.550% LOSS rep-cpu 100.0%
+13:51:54     search    1181.2 kpps -> tx    1183.7 rx    4683.6 kfps fanout 3.957/4.0 deliv  98.922% LOSS rep-cpu  99.8%
+13:52:16    NDR 1152.3 kpps in (sent 1155.4) = 796.8 meetings, 4.622 Mfps out, confirm 3/3
+Program terminated.
+13:52:45 == P 5 sfu-hi-inline: 6553 meetings in the map (32765 streams), single-stream estimate 1271.6 meetings
+Running command: sudo /home/vladimiro/XDP_CLONE/scallop/bpf/sfuctl enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/scallop/bpf/big/sfu_inline.bpf.o -c results/day-2026-11-26/meet-part2/conf/sfu-hi-inline-5/streams.conf -s 192.168.101.1:3000 -d 12 
+Program ready
+13:52:46    up in 1 s
+13:52:54    calibration: 4.0008 frames per packet measured, 4.0000 expected -> OK
+13:53:01     search     921.9 kpps -> tx     924.4 rx    3697.6 kfps fanout 4.000/4.0 deliv 100.002% OK rep-cpu  81.0%
+13:53:08     search    1843.8 kpps -> tx    1848.7 rx    4704.9 kfps fanout 2.545/4.0 deliv  63.626% LOSS rep-cpu 100.0%
+13:53:15     search    1382.8 kpps -> tx    1385.5 rx    4745.0 kfps fanout 3.425/4.0 deliv  85.620% LOSS rep-cpu  99.8%
+13:53:22     search    1152.3 kpps -> tx    1155.2 rx    4621.1 kfps fanout 4.000/4.0 deliv 100.003% OK rep-cpu  90.5%
+13:53:29     search    1267.6 kpps -> tx    1271.0 rx    4733.3 kfps fanout 3.724/4.0 deliv  93.106% LOSS rep-cpu 100.0%
+13:53:36     search    1210.0 kpps -> tx    1212.5 rx    4730.9 kfps fanout 3.902/4.0 deliv  97.547% LOSS rep-cpu 100.0%
+13:53:44     search    1181.2 kpps -> tx    1183.4 rx    4712.1 kfps fanout 3.982/4.0 deliv  99.543% LOSS rep-cpu  99.0%
+13:54:05    NDR 1152.3 kpps in (sent 1155.4) = 796.8 meetings, 4.622 Mfps out, confirm 3/3
+Program terminated.
+13:54:34 == P 5 sfu-hi: 6553 meetings in the map (32765 streams), single-stream estimate 840.5 meetings
+Running command: sudo /home/vladimiro/XDP_CLONE/scallop/bpf/sfuctl enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/scallop/bpf/big/sfu.bpf.o -c results/day-2026-11-26/meet-part2/conf/sfu-hi-5/streams.conf -s 192.168.101.1:3000 -d 12 
+Program ready
+13:54:35    up in 1 s
+13:54:43    calibration: 4.0000 frames per packet measured, 4.0000 expected -> OK
+13:54:50     search     609.4 kpps -> tx     611.1 rx    2444.4 kfps fanout 4.000/4.0 deliv 100.002% OK rep-cpu  77.0%
+13:54:57     search    1218.8 kpps -> tx    1221.3 rx    3215.5 kfps fanout 2.633/4.0 deliv  65.822% LOSS rep-cpu 100.0%
+13:55:04     search     914.1 kpps -> tx     916.6 rx    3231.1 kfps fanout 3.525/4.0 deliv  88.128% LOSS rep-cpu 100.0%
+13:55:12     search     761.7 kpps -> tx     763.7 rx    3055.0 kfps fanout 4.000/4.0 deliv 100.003% OK rep-cpu  94.5%
+13:55:19     search     837.9 kpps -> tx     839.9 rx    3242.6 kfps fanout 3.861/4.0 deliv  96.518% LOSS rep-cpu 100.0%
+13:55:26     search     799.8 kpps -> tx     801.5 rx    3205.5 kfps fanout 3.999/4.0 deliv  99.983% OK rep-cpu  96.8%
+13:55:33     search     818.8 kpps -> tx     821.1 rx    3240.2 kfps fanout 3.946/4.0 deliv  98.656% LOSS rep-cpu 100.0%
+13:55:54    NDR 799.8 kpps in (sent 801.9) = 553.0 meetings, 3.207 Mfps out, confirm 3/3
+Program terminated.
+13:56:23 == P 5 sfu-hi-bcast: 6553 meetings in the map (32765 streams), single-stream estimate 528.0 meetings
+Running command: sudo /home/vladimiro/XDP_CLONE/scallop/bpf/sfuctl enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/scallop/bpf/big/sfu_bcast.bpf.o -c results/day-2026-11-26/meet-part2/conf/sfu-hi-bcast-5/streams.conf -s 192.168.101.1:3000 -d 12 
+Program ready
+13:56:24    up in 1 s
+13:56:32    calibration: 4.0000 frames per packet measured, 4.0000 expected -> OK
+13:56:39     search     382.8 kpps -> tx     383.9 rx    1535.7 kfps fanout 4.000/4.0 deliv 100.002% OK rep-cpu  61.3%
+13:56:47     search     765.6 kpps -> tx     767.6 rx    2429.9 kfps fanout 3.165/4.0 deliv  79.135% LOSS rep-cpu 100.0%
+13:56:54     search     574.2 kpps -> tx     575.7 rx    2302.8 kfps fanout 4.000/4.0 deliv 100.002% OK rep-cpu  93.3%
+13:57:01     search     669.9 kpps -> tx     671.8 rx    2429.3 kfps fanout 3.616/4.0 deliv  90.402% LOSS rep-cpu 100.0%
+13:57:08     search     622.1 kpps -> tx     623.5 rx    2430.6 kfps fanout 3.898/4.0 deliv  97.452% LOSS rep-cpu 100.0%
+13:57:15     search     598.2 kpps -> tx     599.7 rx    2399.0 kfps fanout 4.000/4.0 deliv 100.003% OK rep-cpu  96.3%
+13:57:22     search     610.1 kpps -> tx     611.7 rx    2429.2 kfps fanout 3.971/4.0 deliv  99.281% LOSS rep-cpu 100.0%
+13:57:44    NDR 598.2 kpps in (sent 599.8) = 413.7 meetings, 2.399 Mfps out, confirm 3/3
+Program terminated.
+13:58:13 == P 5 ms: 183 meetings in the map (915 streams), single-stream estimate 45.7 meetings
+Running command: env SFU_LISTEN=192.168.101.1 SFU_PORT=3000 SFU_MEETINGS=results/day-2026-11-26/meet-part2/conf/ms-5/meetings.json taskset -c 6 node /home/vladimiro/XDP_CLONE/scallop/mediasoup/sfu.js 
+Program ready
+13:58:17    up in 4 s
+13:58:25    calibration: 4.0000 frames per packet measured, 4.0000 expected -> OK
+13:58:32     search      33.1 kpps -> tx      33.2 rx     132.9 kfps fanout 4.000/4.0 deliv  99.989% OK rep-cpu   4.3%
+13:58:39     search      66.2 kpps -> tx      66.4 rx     235.9 kfps fanout 3.551/4.0 deliv  88.780% LOSS rep-cpu   8.3%
+13:58:46     search      49.7 kpps -> tx      49.8 rx     199.3 kfps fanout 4.000/4.0 deliv 100.009% OK rep-cpu   6.3%
+13:58:54     search      58.0 kpps -> tx      58.1 rx     222.1 kfps fanout 3.820/4.0 deliv  95.503% LOSS rep-cpu   7.3%
+13:59:01     search      53.8 kpps -> tx      54.0 rx     216.0 kfps fanout 4.001/4.0 deliv 100.015% OK rep-cpu   6.8%
+13:59:08     search      55.9 kpps -> tx      56.1 rx     219.9 kfps fanout 3.922/4.0 deliv  98.054% LOSS rep-cpu   6.8%
+13:59:15     search      54.9 kpps -> tx      55.0 rx     219.3 kfps fanout 3.986/4.0 deliv  99.642% LOSS rep-cpu   7.5%
+13:59:36    NDR 53.8 kpps in (sent 54.0) = 37.2 meetings, 0.216 Mfps out, confirm 2/3
+Program terminated.
+14:00:08    RTCP dropped on the way out: ip saddr 192.168.101.1 meta l4proto udp @th,72,8 0xc8-0xcf counter packets 7640 bytes 2016848 drop
+14:00:08 == P 10 sfu-hi-gather: 3276 meetings in the map (32760 streams), single-stream estimate 332.0 meetings
+Running command: sudo /home/vladimiro/XDP_CLONE/scallop/bpf/sfuctl enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/scallop/bpf/big/sfu_gather.bpf.o -c results/day-2026-11-26/meet-part2/conf/sfu-hi-gather-10/streams.conf -s 192.168.101.1:3000 -d 12 
+Program ready
+14:00:09    up in 1 s
+14:00:17    calibration: 9.0000 frames per packet measured, 9.0000 expected -> OK
+14:00:24     search     481.4 kpps -> tx     482.7 rx    4344.3 kfps fanout 9.000/9.0 deliv 100.002% OK rep-cpu  79.3%
+14:00:31     search     962.8 kpps -> tx     965.4 rx    5814.8 kfps fanout 6.023/9.0 deliv  66.922% LOSS rep-cpu 100.0%
+14:00:38     search     722.1 kpps -> tx     724.0 rx    5898.5 kfps fanout 8.148/9.0 deliv  90.528% LOSS rep-cpu 100.0%
+14:00:45     search     601.7 kpps -> tx     603.3 rx    5429.8 kfps fanout 9.000/9.0 deliv 100.003% OK rep-cpu  93.5%
+14:00:52     search     661.9 kpps -> tx     663.6 rx    5867.9 kfps fanout 8.842/9.0 deliv  98.246% LOSS rep-cpu 100.0%
+14:01:00     search     631.8 kpps -> tx     633.5 rx    5701.4 kfps fanout 9.000/9.0 deliv 100.004% OK rep-cpu  97.0%
+14:01:07     search     646.9 kpps -> tx     648.6 rx    5819.7 kfps fanout 8.973/9.0 deliv  99.702% LOSS rep-cpu  98.8%
+14:01:28    NDR 631.8 kpps in (sent 633.4) = 218.4 meetings, 5.701 Mfps out, confirm 3/3
+Program terminated.
+14:01:57 == P 10 sfu-hi-inline: 3276 meetings in the map (32760 streams), single-stream estimate 332.0 meetings
+Running command: sudo /home/vladimiro/XDP_CLONE/scallop/bpf/sfuctl enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/scallop/bpf/big/sfu_inline.bpf.o -c results/day-2026-11-26/meet-part2/conf/sfu-hi-inline-10/streams.conf -s 192.168.101.1:3000 -d 12 
+Program ready
+14:01:58    up in 1 s
+14:02:06    calibration: 9.0000 frames per packet measured, 9.0000 expected -> OK
+14:02:13     search     481.4 kpps -> tx     482.6 rx    4343.8 kfps fanout 9.000/9.0 deliv 100.002% OK rep-cpu  77.3%
+14:02:20     search     962.8 kpps -> tx     965.4 rx    5919.3 kfps fanout 6.131/9.0 deliv  68.124% LOSS rep-cpu 100.0%
+14:02:28     search     722.1 kpps -> tx     723.9 rx    6045.9 kfps fanout 8.351/9.0 deliv  92.793% LOSS rep-cpu 100.0%
+14:02:35     search     601.7 kpps -> tx     603.4 rx    5430.4 kfps fanout 9.000/9.0 deliv 100.003% OK rep-cpu  92.5%
+14:02:42     search     661.9 kpps -> tx     663.6 rx    5963.0 kfps fanout 8.986/9.0 deliv  99.841% LOSS rep-cpu  98.8%
+14:02:49     search     631.8 kpps -> tx     633.6 rx    5702.5 kfps fanout 9.000/9.0 deliv 100.003% OK rep-cpu  95.5%
+14:02:56     search     646.9 kpps -> tx     648.5 rx    5836.9 kfps fanout 9.000/9.0 deliv 100.002% OK rep-cpu  96.5%
+14:03:18    NDR 646.9 kpps in (sent 648.6) = 223.7 meetings, 5.837 Mfps out, confirm 3/3
+Program terminated.
+14:03:47 == P 10 sfu-hi: 3276 meetings in the map (32760 streams), single-stream estimate 191.0 meetings
+Running command: sudo /home/vladimiro/XDP_CLONE/scallop/bpf/sfuctl enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/scallop/bpf/big/sfu.bpf.o -c results/day-2026-11-26/meet-part2/conf/sfu-hi-10/streams.conf -s 192.168.101.1:3000 -d 12 
+Program ready
+14:03:48    up in 1 s
+14:03:56    calibration: 9.0000 frames per packet measured, 9.0000 expected -> OK
+14:04:03     search     276.9 kpps -> tx     277.8 rx    2499.8 kfps fanout 9.000/9.0 deliv 100.002% OK rep-cpu  66.3%
+14:04:10     search     553.8 kpps -> tx     555.3 rx    3800.7 kfps fanout 6.844/9.0 deliv  76.047% LOSS rep-cpu 100.0%
+14:04:17     search     415.3 kpps -> tx     416.4 rx    3748.1 kfps fanout 9.000/9.0 deliv 100.005% OK rep-cpu  97.8%
+14:04:24     search     484.6 kpps -> tx     485.9 rx    3823.2 kfps fanout 7.868/9.0 deliv  87.419% LOSS rep-cpu 100.0%
+14:04:31     search     449.9 kpps -> tx     451.2 rx    3816.1 kfps fanout 8.458/9.0 deliv  93.982% LOSS rep-cpu 100.0%
+14:04:38     search     432.6 kpps -> tx     433.8 rx    3818.1 kfps fanout 8.802/9.0 deliv  97.797% LOSS rep-cpu 100.0%
+14:04:46     search     424.0 kpps -> tx     425.1 rx    3817.8 kfps fanout 8.981/9.0 deliv  99.789% LOSS rep-cpu 100.0%
+14:05:07    NDR 415.3 kpps in (sent 416.4) = 143.6 meetings, 3.748 Mfps out, confirm 3/3
+Program terminated.
+14:05:36 == P 10 sfu-hi-bcast: 3276 meetings in the map (32760 streams), single-stream estimate 102.8 meetings
+Running command: sudo /home/vladimiro/XDP_CLONE/scallop/bpf/sfuctl enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/scallop/bpf/big/sfu_bcast.bpf.o -c results/day-2026-11-26/meet-part2/conf/sfu-hi-bcast-10/streams.conf -s 192.168.101.1:3000 -d 12 
+Program ready
+14:05:37    up in 1 s
+14:05:45    calibration: 9.0000 frames per packet measured, 9.0000 expected -> OK
+14:05:52     search     149.0 kpps -> tx     149.5 rx    1345.1 kfps fanout 9.000/9.0 deliv 100.000% OK rep-cpu  47.5%
+14:05:59     search     298.0 kpps -> tx     298.8 rx    2508.8 kfps fanout 8.395/9.0 deliv  93.281% LOSS rep-cpu 100.0%
+14:06:07     search     223.5 kpps -> tx     224.1 rx    2017.2 kfps fanout 9.000/9.0 deliv 100.001% OK rep-cpu  77.3%
+14:06:14     search     260.8 kpps -> tx     261.5 rx    2353.5 kfps fanout 9.000/9.0 deliv 100.003% OK rep-cpu  92.5%
+14:06:21     search     279.4 kpps -> tx     280.2 rx    2463.9 kfps fanout 8.794/9.0 deliv  97.710% LOSS rep-cpu 100.0%
+14:06:28     search     270.1 kpps -> tx     270.8 rx    2437.7 kfps fanout 9.000/9.0 deliv 100.003% OK rep-cpu  96.0%
+14:06:35     search     274.7 kpps -> tx     275.5 rx    2465.3 kfps fanout 8.950/9.0 deliv  99.441% LOSS rep-cpu 100.0%
+14:06:56    NDR 270.1 kpps in (sent 270.8) = 93.4 meetings, 2.437 Mfps out, confirm 3/3
+Program terminated.
+14:07:26 == P 10 ms: 45 meetings in the map (450 streams), single-stream estimate 11.1 meetings
+Running command: env SFU_LISTEN=192.168.101.1 SFU_PORT=3000 SFU_MEETINGS=results/day-2026-11-26/meet-part2/conf/ms-10/meetings.json taskset -c 6 node /home/vladimiro/XDP_CLONE/scallop/mediasoup/sfu.js 
+Program ready
+14:07:30    up in 4 s
+14:07:38    calibration: 9.0007 frames per packet measured, 9.0000 expected -> OK
+14:07:45     search      16.1 kpps -> tx      16.2 rx     145.8 kfps fanout 9.001/9.0 deliv 100.017% OK rep-cpu   2.5%
+14:07:52     search      32.3 kpps -> tx      32.4 rx     278.7 kfps fanout 8.606/9.0 deliv  95.627% LOSS rep-cpu   4.0%
+14:07:59     search      24.2 kpps -> tx      24.3 rx     218.6 kfps fanout 9.001/9.0 deliv 100.015% OK rep-cpu   3.3%
+14:08:06     search      28.3 kpps -> tx      28.3 rx     255.1 kfps fanout 9.001/9.0 deliv 100.008% OK rep-cpu   3.5%
+14:08:13     search      30.3 kpps -> tx      30.4 rx     251.3 kfps fanout 8.273/9.0 deliv  91.926% LOSS rep-cpu   3.8%
+14:08:20     search      29.3 kpps -> tx      29.4 rx     253.4 kfps fanout 8.633/9.0 deliv  95.922% LOSS rep-cpu   3.5%
+14:08:28     search      28.8 kpps -> tx      28.9 rx     256.8 kfps fanout 8.900/9.0 deliv  98.890% LOSS rep-cpu   3.5%
+14:08:49    NDR 28.3 kpps in (sent 28.3) = 9.8 meetings, 0.255 Mfps out, confirm 0/3
+Program terminated.
+14:09:20    RTCP dropped on the way out: ip saddr 192.168.101.1 meta l4proto udp @th,72,8 0xc8-0xcf counter packets 4303 bytes 1920336 drop
+14:09:20 == P 20 sfu-hi-gather: 1638 meetings in the map (32760 streams), single-stream estimate 87.4 meetings
+Running command: sudo /home/vladimiro/XDP_CLONE/scallop/bpf/sfuctl enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/scallop/bpf/big/sfu_gather.bpf.o -c results/day-2026-11-26/meet-part2/conf/sfu-hi-gather-20/streams.conf -s 192.168.101.1:3000 -d 12 
+Program ready
+14:09:21    up in 1 s
+14:09:30    calibration: 19.0000 frames per packet measured, 19.0000 expected -> OK
+14:09:37     search     253.4 kpps -> tx     254.5 rx    4836.4 kfps fanout 19.001/19.0 deliv 100.003% OK rep-cpu  76.0%
+14:09:44     search     506.7 kpps -> tx     508.2 rx    6464.4 kfps fanout 12.721/19.0 deliv  66.955% LOSS rep-cpu 100.0%
+14:09:51     search     380.1 kpps -> tx     381.1 rx    6501.0 kfps fanout 17.060/19.0 deliv  89.790% LOSS rep-cpu 100.0%
+14:09:58     search     316.7 kpps -> tx     317.6 rx    6034.5 kfps fanout 19.001/19.0 deliv 100.003% OK rep-cpu  93.8%
+14:10:05     search     348.4 kpps -> tx     349.4 rx    6515.1 kfps fanout 18.649/19.0 deliv  98.150% LOSS rep-cpu 100.0%
+14:10:12     search     332.6 kpps -> tx     333.5 rx    6337.0 kfps fanout 19.001/19.0 deliv 100.004% OK rep-cpu  97.0%
+14:10:20     search     340.5 kpps -> tx     341.4 rx    6487.1 kfps fanout 19.000/19.0 deliv  99.998% OK rep-cpu  99.8%
+14:10:41    NDR 340.5 kpps in (sent 341.4) = 58.9 meetings, 6.487 Mfps out, confirm 3/3
+Program terminated.
+14:11:10 == P 20 sfu-hi-inline: 1638 meetings in the map (32760 streams), single-stream estimate 87.4 meetings
+Running command: sudo /home/vladimiro/XDP_CLONE/scallop/bpf/sfuctl enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/scallop/bpf/big/sfu_inline.bpf.o -c results/day-2026-11-26/meet-part2/conf/sfu-hi-inline-20/streams.conf -s 192.168.101.1:3000 -d 12 
+Program ready
+14:11:11    up in 1 s
+14:11:19    calibration: 19.0000 frames per packet measured, 19.0000 expected -> OK
+14:11:27     search     253.4 kpps -> tx     254.7 rx    4840.0 kfps fanout 19.001/19.0 deliv 100.004% OK rep-cpu  75.3%
+14:11:34     search     506.7 kpps -> tx     508.2 rx    6563.5 kfps fanout 12.916/19.0 deliv  67.978% LOSS rep-cpu 100.0%
+14:11:41     search     380.1 kpps -> tx     381.1 rx    6609.2 kfps fanout 17.342/19.0 deliv  91.274% LOSS rep-cpu 100.0%
+14:11:48     search     316.7 kpps -> tx     317.5 rx    6033.5 kfps fanout 19.001/19.0 deliv 100.004% OK rep-cpu  92.8%
+14:11:55     search     348.4 kpps -> tx     349.3 rx    6604.7 kfps fanout 18.906/19.0 deliv  99.504% LOSS rep-cpu 100.0%
+14:12:02     search     332.6 kpps -> tx     333.4 rx    6335.6 kfps fanout 19.001/19.0 deliv 100.006% OK rep-cpu  96.0%
+14:12:09     search     340.5 kpps -> tx     341.4 rx    6487.3 kfps fanout 19.001/19.0 deliv 100.005% OK rep-cpu  97.8%
+14:12:31    NDR 340.5 kpps in (sent 341.3) = 58.9 meetings, 6.486 Mfps out, confirm 3/3
+Program terminated.
+14:13:00 == P 20 sfu-hi: 1638 meetings in the map (32760 streams), single-stream estimate 41.4 meetings
+Running command: sudo /home/vladimiro/XDP_CLONE/scallop/bpf/sfuctl enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/scallop/bpf/big/sfu.bpf.o -c results/day-2026-11-26/meet-part2/conf/sfu-hi-20/streams.conf -s 192.168.101.1:3000 -d 12 
+Program ready
+14:13:01    up in 1 s
+14:13:09    calibration: 19.0015 frames per packet measured, 19.0000 expected -> OK
+14:13:16     search     120.2 kpps -> tx     120.7 rx    2292.7 kfps fanout 19.001/19.0 deliv 100.007% OK rep-cpu  60.8%
+14:13:23     search     240.4 kpps -> tx     241.0 rx    3661.8 kfps fanout 15.192/19.0 deliv  79.960% LOSS rep-cpu 100.0%
+14:13:31     search     180.3 kpps -> tx     180.8 rx    3435.3 kfps fanout 19.002/19.0 deliv 100.010% OK rep-cpu  92.8%
+14:13:38     search     210.3 kpps -> tx     210.9 rx    3677.9 kfps fanout 17.438/19.0 deliv  91.781% LOSS rep-cpu 100.0%
+14:13:45     search     195.3 kpps -> tx     195.8 rx    3679.4 kfps fanout 18.789/19.0 deliv  98.891% LOSS rep-cpu 100.0%
+14:13:52     search     187.8 kpps -> tx     188.3 rx    3578.0 kfps fanout 19.002/19.0 deliv 100.008% OK rep-cpu  98.3%
+14:13:59     search     191.5 kpps -> tx     192.0 rx    3649.0 kfps fanout 19.001/19.0 deliv 100.007% OK rep-cpu  97.3%
+14:14:21    NDR 191.5 kpps in (sent 192.1) = 33.1 meetings, 3.650 Mfps out, confirm 3/3
+Program terminated.
+14:14:50 == P 20 sfu-hi-bcast: 1638 meetings in the map (32760 streams), single-stream estimate 24.3 meetings
+Running command: sudo /home/vladimiro/XDP_CLONE/scallop/bpf/sfuctl enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/scallop/bpf/big/sfu_bcast.bpf.o -c results/day-2026-11-26/meet-part2/conf/sfu-hi-bcast-20/streams.conf -s 192.168.101.1:3000 -d 12 
+Program ready
+14:14:51    up in 1 s
+14:14:59    calibration: 19.0000 frames per packet measured, 19.0000 expected -> OK
+14:15:06     search      70.4 kpps -> tx      70.6 rx    1342.2 kfps fanout 19.003/19.0 deliv 100.013% OK rep-cpu  47.5%
+14:15:13     search     140.8 kpps -> tx     141.2 rx    2459.0 kfps fanout 17.412/19.0 deliv  91.639% LOSS rep-cpu 100.0%
+14:15:20     search     105.6 kpps -> tx     105.9 rx    2012.8 kfps fanout 19.001/19.0 deliv 100.008% OK rep-cpu  84.5%
+14:15:28     search     123.2 kpps -> tx     123.6 rx    2349.2 kfps fanout 19.012/19.0 deliv 100.063% OK rep-cpu  98.8%
+14:15:35     search     132.0 kpps -> tx     132.4 rx    2328.3 kfps fanout 17.586/19.0 deliv  92.559% LOSS rep-cpu 100.0%
+14:15:42     search     127.6 kpps -> tx     128.0 rx    2328.9 kfps fanout 18.197/19.0 deliv  95.773% LOSS rep-cpu 100.0%
+14:15:49     search     125.4 kpps -> tx     125.8 rx    2300.5 kfps fanout 18.292/19.0 deliv  96.273% LOSS rep-cpu 100.0%
+14:16:10    NDR 123.2 kpps in (sent 123.5) = 21.3 meetings, 2.347 Mfps out, confirm 0/3
+Program terminated.
+14:16:39 == P 20 ms: 12 meetings in the map (240 streams), single-stream estimate 2.9 meetings
+Running command: env SFU_LISTEN=192.168.101.1 SFU_PORT=3000 SFU_MEETINGS=results/day-2026-11-26/meet-part2/conf/ms-20/meetings.json taskset -c 6 node /home/vladimiro/XDP_CLONE/scallop/mediasoup/sfu.js 
+Program ready
+14:16:43    up in 4 s
+14:16:52    calibration: 19.0010 frames per packet measured, 19.0000 expected -> OK
+14:16:59     search       8.4 kpps -> tx       8.4 rx     160.5 kfps fanout 19.000/19.0 deliv 100.000% OK rep-cpu   1.5%
+14:17:06     search      16.8 kpps -> tx      16.9 rx     281.3 kfps fanout 16.654/19.0 deliv  87.651% LOSS rep-cpu   2.3%
+14:17:13     search      12.6 kpps -> tx      12.7 rx     240.7 kfps fanout 19.000/19.0 deliv 100.000% OK rep-cpu   2.0%
+14:17:20     search      14.7 kpps -> tx      14.8 rx     268.8 kfps fanout 18.185/19.0 deliv  95.708% LOSS rep-cpu   2.0%
+14:17:27     search      13.7 kpps -> tx      13.7 rx     260.8 kfps fanout 19.004/19.0 deliv 100.020% OK rep-cpu   2.0%
+14:17:34     search      14.2 kpps -> tx      14.3 rx     267.8 kfps fanout 18.793/19.0 deliv  98.908% LOSS rep-cpu   1.8%
+14:17:42     search      13.9 kpps -> tx      14.0 rx     265.8 kfps fanout 19.002/19.0 deliv 100.010% OK rep-cpu   2.0%
+14:18:03    NDR 13.9 kpps in (sent 14.0) = 2.4 meetings, 0.266 Mfps out, confirm 1/3
+Program terminated.
+14:18:34    RTCP dropped on the way out: ip saddr 192.168.101.1 meta l4proto udp @th,72,8 0xc8-0xcf counter packets 2794 bytes 1927536 drop
+14:18:34 == P 30 sfu-hi-gather: 1092 meetings in the map (32760 streams), single-stream estimate 39.4 meetings
+Running command: sudo /home/vladimiro/XDP_CLONE/scallop/bpf/sfuctl enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/scallop/bpf/big/sfu_gather.bpf.o -c results/day-2026-11-26/meet-part2/conf/sfu-hi-gather-30/streams.conf -s 192.168.101.1:3000 -d 12 
+Program ready
+14:18:36    up in 1 s
+14:18:44    calibration: 29.0000 frames per packet measured, 29.0000 expected -> OK
+14:18:51     search     171.3 kpps -> tx     172.1 rx    4990.5 kfps fanout 29.001/29.0 deliv 100.005% OK rep-cpu  75.0%
+14:18:58     search     342.6 kpps -> tx     343.5 rx    6716.9 kfps fanout 19.552/29.0 deliv  67.420% LOSS rep-cpu 100.0%
+14:19:05     search     256.9 kpps -> tx     257.7 rx    6769.6 kfps fanout 26.273/29.0 deliv  90.597% LOSS rep-cpu 100.0%
+14:19:12     search     214.1 kpps -> tx     214.7 rx    6226.3 kfps fanout 29.002/29.0 deliv 100.006% OK rep-cpu  92.8%
+14:19:19     search     235.5 kpps -> tx     236.2 rx    6750.7 kfps fanout 28.584/29.0 deliv  98.565% LOSS rep-cpu 100.0%
+14:19:27     search     224.8 kpps -> tx     225.4 rx    6537.7 kfps fanout 29.002/29.0 deliv 100.007% OK rep-cpu  96.8%
+14:19:34     search     230.2 kpps -> tx     230.8 rx    6693.4 kfps fanout 29.002/29.0 deliv 100.008% OK rep-cpu  98.3%
+14:19:55    NDR 230.2 kpps in (sent 230.8) = 26.5 meetings, 6.694 Mfps out, confirm 3/3
+Program terminated.
+14:20:24 == P 30 sfu-hi-inline: 1092 meetings in the map (32760 streams), single-stream estimate 39.4 meetings
+Running command: sudo /home/vladimiro/XDP_CLONE/scallop/bpf/sfuctl enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/scallop/bpf/big/sfu_inline.bpf.o -c results/day-2026-11-26/meet-part2/conf/sfu-hi-inline-30/streams.conf -s 192.168.101.1:3000 -d 12 
+Program ready
+14:20:26    up in 1 s
+14:20:34    calibration: 29.0058 frames per packet measured, 29.0000 expected -> OK
+14:20:41     search     171.3 kpps -> tx     171.8 rx    4981.6 kfps fanout 29.002/29.0 deliv 100.005% OK rep-cpu  73.5%
+14:20:48     search     342.6 kpps -> tx     343.5 rx    6849.4 kfps fanout 19.939/29.0 deliv  68.755% LOSS rep-cpu 100.0%
+14:20:55     search     256.9 kpps -> tx     257.6 rx    6919.1 kfps fanout 26.857/29.0 deliv  92.612% LOSS rep-cpu 100.0%
+14:21:02     search     214.1 kpps -> tx     214.7 rx    6226.6 kfps fanout 29.001/29.0 deliv 100.004% OK rep-cpu  91.0%
+14:21:10     search     235.5 kpps -> tx     236.2 rx    6849.6 kfps fanout 29.003/29.0 deliv 100.009% OK rep-cpu  98.3%
+14:21:17     search     246.2 kpps -> tx     246.9 rx    6914.0 kfps fanout 28.006/29.0 deliv  96.571% LOSS rep-cpu 100.0%
+14:21:24     search     240.9 kpps -> tx     241.6 rx    6919.3 kfps fanout 28.643/29.0 deliv  98.769% LOSS rep-cpu 100.0%
+14:21:45    NDR 235.5 kpps in (sent 236.2) = 27.1 meetings, 6.849 Mfps out, confirm 3/3
+Program terminated.
+14:22:14 == P 30 sfu-hi: 1092 meetings in the map (32760 streams), single-stream estimate 15.2 meetings
+Running command: sudo /home/vladimiro/XDP_CLONE/scallop/bpf/sfuctl enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/scallop/bpf/big/sfu.bpf.o -c results/day-2026-11-26/meet-part2/conf/sfu-hi-30/streams.conf -s 192.168.101.1:3000 -d 12 
+Program ready
+14:22:16    up in 1 s
+14:22:24    calibration: 29.0006 frames per packet measured, 29.0000 expected -> OK
+14:22:31     search      66.0 kpps -> tx      66.3 rx    1923.1 kfps fanout 29.001/29.0 deliv 100.004% OK rep-cpu  47.8%
+14:22:38     search     132.0 kpps -> tx     132.4 rx    3136.2 kfps fanout 23.689/29.0 deliv  81.685% LOSS rep-cpu 100.0%
+14:22:45     search      99.0 kpps -> tx      99.3 rx    2879.8 kfps fanout 29.003/29.0 deliv 100.009% OK rep-cpu  79.0%
+14:22:53     search     115.5 kpps -> tx     115.8 rx    3123.1 kfps fanout 26.962/29.0 deliv  92.973% LOSS rep-cpu 100.0%
+14:23:00     search     107.3 kpps -> tx     107.6 rx    3109.7 kfps fanout 28.902/29.0 deliv  99.661% LOSS rep-cpu 100.0%
+14:23:07     search     103.1 kpps -> tx     103.4 rx    3000.3 kfps fanout 29.003/29.0 deliv 100.011% OK rep-cpu  90.5%
+14:23:14     search     105.2 kpps -> tx     105.5 rx    3060.1 kfps fanout 29.003/29.0 deliv 100.010% OK rep-cpu  97.5%
+14:23:35    NDR 105.2 kpps in (sent 105.5) = 12.1 meetings, 3.060 Mfps out, confirm 3/3
+Program terminated.
+14:24:04 == P 30 sfu-hi-bcast: 1092 meetings in the map (32760 streams), single-stream estimate 10.8 meetings
+Running command: sudo /home/vladimiro/XDP_CLONE/scallop/bpf/sfuctl enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/scallop/bpf/big/sfu_bcast.bpf.o -c results/day-2026-11-26/meet-part2/conf/sfu-hi-bcast-30/streams.conf -s 192.168.101.1:3000 -d 12 
+Program ready
+14:24:06    up in 1 s
+14:24:14    calibration: 29.0057 frames per packet measured, 29.0000 expected -> OK
+14:24:21     search      47.0 kpps -> tx      47.1 rx    1366.6 kfps fanout 29.005/29.0 deliv 100.017% OK rep-cpu  58.8%
+14:24:28     search      94.0 kpps -> tx      94.2 rx    2425.5 kfps fanout 25.740/29.0 deliv  88.758% LOSS rep-cpu 100.0%
+14:24:35     search      70.5 kpps -> tx      70.7 rx    2051.4 kfps fanout 29.003/29.0 deliv 100.011% OK rep-cpu  84.3%
+14:24:43     search      82.2 kpps -> tx      82.4 rx    2381.5 kfps fanout 28.888/29.0 deliv  99.614% LOSS rep-cpu 100.0%
+14:24:50     search      76.3 kpps -> tx      76.6 rx    2221.4 kfps fanout 29.002/29.0 deliv 100.006% OK rep-cpu  90.5%
+14:24:57     search      79.3 kpps -> tx      79.5 rx    2305.8 kfps fanout 29.003/29.0 deliv 100.010% OK rep-cpu  92.5%
+14:25:04     search      80.8 kpps -> tx      81.0 rx    2348.6 kfps fanout 29.003/29.0 deliv 100.010% OK rep-cpu  95.3%
+14:25:25    NDR 80.8 kpps in (sent 81.0) = 9.3 meetings, 2.348 Mfps out, confirm 3/3
+Program terminated.
+14:25:55 == P 30 ms: 6 meetings in the map (180 streams), single-stream estimate 1.3 meetings
+Running command: env SFU_LISTEN=192.168.101.1 SFU_PORT=3000 SFU_MEETINGS=results/day-2026-11-26/meet-part2/conf/ms-30/meetings.json taskset -c 6 node /home/vladimiro/XDP_CLONE/scallop/mediasoup/sfu.js 
+Program ready
+14:25:58    up in 4 s
+14:26:06    calibration: 28.9813 frames per packet measured, 29.0000 expected -> MISMATCH
+14:26:06    ERROR at P 30 ms: RuntimeError('fan-out 28.9813 vs expected 29.0000')
+Program terminated.
+14:26:09    RTCP dropped on the way out: ip saddr 192.168.101.1 meta l4proto udp @th,72,8 0xc8-0xcf counter packets 236 bytes 150808 drop
+14:26:09 == P 40 sfu-hi-gather: 819 meetings in the map (32760 streams), single-stream estimate 22.1 meetings
+Running command: sudo /home/vladimiro/XDP_CLONE/scallop/bpf/sfuctl enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/scallop/bpf/big/sfu_gather.bpf.o -c results/day-2026-11-26/meet-part2/conf/sfu-hi-gather-40/streams.conf -s 192.168.101.1:3000 -d 12 
+Program ready
+14:26:11    up in 2 s
+14:26:19    calibration: 39.0000 frames per packet measured, 39.0000 expected -> OK
+14:26:26     search     128.3 kpps -> tx     128.6 rx    5017.2 kfps fanout 39.002/39.0 deliv 100.006% OK rep-cpu  72.8%
+14:26:33     search     256.6 kpps -> tx     257.3 rx    6933.0 kfps fanout 26.947/39.0 deliv  69.094% LOSS rep-cpu 100.0%
+14:26:40     search     192.5 kpps -> tx     193.0 rx    6973.7 kfps fanout 36.138/39.0 deliv  92.661% LOSS rep-cpu 100.0%
+14:26:47     search     160.4 kpps -> tx     160.8 rx    6272.3 kfps fanout 39.002/39.0 deliv 100.005% OK rep-cpu  90.8%
+14:26:54     search     176.4 kpps -> tx     176.9 rx    6900.6 kfps fanout 39.004/39.0 deliv 100.009% OK rep-cpu  97.8%
+14:27:02     search     184.4 kpps -> tx     184.9 rx    6979.6 kfps fanout 37.745/39.0 deliv  96.783% LOSS rep-cpu 100.0%
+14:27:09     search     180.4 kpps -> tx     180.9 rx    6974.8 kfps fanout 38.549/39.0 deliv  98.844% LOSS rep-cpu 100.0%
+14:27:30    NDR 176.4 kpps in (sent 176.9) = 15.3 meetings, 6.899 Mfps out, confirm 3/3
+Program terminated.
+14:27:59 == P 40 sfu-hi-inline: 819 meetings in the map (32760 streams), single-stream estimate 22.1 meetings
+Running command: sudo /home/vladimiro/XDP_CLONE/scallop/bpf/sfuctl enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/scallop/bpf/big/sfu_inline.bpf.o -c results/day-2026-11-26/meet-part2/conf/sfu-hi-inline-40/streams.conf -s 192.168.101.1:3000 -d 12 
+Program ready
+14:28:01    up in 2 s
+14:28:09    calibration: 39.0000 frames per packet measured, 39.0000 expected -> OK
+14:28:16     search     128.3 kpps -> tx     128.6 rx    5017.5 kfps fanout 39.002/39.0 deliv 100.006% OK rep-cpu  71.8%
+14:28:23     search     256.6 kpps -> tx     257.3 rx    7077.4 kfps fanout 27.505/39.0 deliv  70.525% LOSS rep-cpu 100.0%
+14:28:31     search     192.5 kpps -> tx     193.0 rx    7094.0 kfps fanout 36.759/39.0 deliv  94.254% LOSS rep-cpu 100.0%
+14:28:38     search     160.4 kpps -> tx     160.8 rx    6273.2 kfps fanout 39.002/39.0 deliv 100.005% OK rep-cpu  89.5%
+14:28:45     search     176.4 kpps -> tx     176.9 rx    6900.5 kfps fanout 39.004/39.0 deliv 100.011% OK rep-cpu  97.0%
+14:28:52     search     184.4 kpps -> tx     184.9 rx    7119.5 kfps fanout 38.497/39.0 deliv  98.710% LOSS rep-cpu 100.0%
+14:28:59     search     180.4 kpps -> tx     180.9 rx    7057.8 kfps fanout 39.014/39.0 deliv 100.035% OK rep-cpu  98.0%
+14:29:21    NDR 180.4 kpps in (sent 180.9) = 15.6 meetings, 7.056 Mfps out, confirm 3/3
+Program terminated.
+14:29:50 == P 40 sfu-hi: 819 meetings in the map (32760 streams), single-stream estimate 7.7 meetings
+Running command: sudo /home/vladimiro/XDP_CLONE/scallop/bpf/sfuctl enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/scallop/bpf/big/sfu.bpf.o -c results/day-2026-11-26/meet-part2/conf/sfu-hi-40/streams.conf -s 192.168.101.1:3000 -d 12 
+Program ready
+14:29:51    up in 2 s
+14:30:00    calibration: 39.0078 frames per packet measured, 39.0000 expected -> OK
+14:30:07     search      44.6 kpps -> tx      44.7 rx    1744.1 kfps fanout 39.000/39.0 deliv 100.000% OK rep-cpu  52.3%
+14:30:14     search      89.2 kpps -> tx      89.4 rx    2982.3 kfps fanout 33.351/39.0 deliv  85.516% LOSS rep-cpu 100.0%
+14:30:21     search      66.9 kpps -> tx      67.1 rx    2615.8 kfps fanout 39.004/39.0 deliv 100.010% OK rep-cpu  82.3%
+14:30:28     search      78.0 kpps -> tx      78.3 rx    2982.3 kfps fanout 38.110/39.0 deliv  97.717% LOSS rep-cpu 100.0%
+14:30:35     search      72.5 kpps -> tx      72.7 rx    2834.0 kfps fanout 39.006/39.0 deliv 100.014% OK rep-cpu  88.8%
+14:30:42     search      75.2 kpps -> tx      75.5 rx    2945.9 kfps fanout 39.006/39.0 deliv 100.015% OK rep-cpu  97.8%
+14:30:49     search      76.6 kpps -> tx      76.9 rx    2974.0 kfps fanout 38.695/39.0 deliv  99.217% LOSS rep-cpu 100.0%
+14:31:11    NDR 75.2 kpps in (sent 75.5) = 6.5 meetings, 2.943 Mfps out, confirm 3/3
+Program terminated.
+14:31:40 == P 40 sfu-hi-bcast: 819 meetings in the map (32760 streams), single-stream estimate 6.0 meetings
+Running command: sudo /home/vladimiro/XDP_CLONE/scallop/bpf/sfuctl enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/scallop/bpf/big/sfu_bcast.bpf.o -c results/day-2026-11-26/meet-part2/conf/sfu-hi-bcast-40/streams.conf -s 192.168.101.1:3000 -d 12 
+Program ready
+14:31:42    up in 2 s
+14:31:50    calibration: 39.0027 frames per packet measured, 39.0000 expected -> OK
+14:31:57     search      34.6 kpps -> tx      34.8 rx    1355.3 kfps fanout 39.000/39.0 deliv 100.000% OK rep-cpu  48.0%
+14:32:04     search      69.3 kpps -> tx      69.5 rx    2709.9 kfps fanout 38.998/39.0 deliv  99.995% OK rep-cpu 100.0%
+14:32:11     search     138.6 kpps -> tx     139.0 rx    2662.6 kfps fanout 19.157/39.0 deliv  49.121% LOSS rep-cpu 100.0%
+14:32:18     search     103.9 kpps -> tx     104.2 rx    2623.7 kfps fanout 25.172/39.0 deliv  64.543% LOSS rep-cpu 100.0%
+14:32:26     search      86.6 kpps -> tx      86.9 rx    2638.5 kfps fanout 30.369/39.0 deliv  77.869% LOSS rep-cpu 100.0%
+14:32:33     search      78.0 kpps -> tx      78.2 rx    2600.7 kfps fanout 33.268/39.0 deliv  85.302% LOSS rep-cpu 100.0%
+14:32:40     search      73.6 kpps -> tx      73.8 rx    2518.5 kfps fanout 34.107/39.0 deliv  87.453% LOSS rep-cpu 100.0%
+14:32:47     search      71.5 kpps -> tx      71.7 rx    2508.5 kfps fanout 35.006/39.0 deliv  89.758% LOSS rep-cpu 100.0%
+14:32:54     search      70.4 kpps -> tx      70.6 rx    2418.7 kfps fanout 34.272/39.0 deliv  87.876% LOSS rep-cpu 100.0%
+14:33:16    NDR 69.3 kpps in (sent 69.5) = 6.0 meetings, 2.711 Mfps out, confirm 0/3
+Program terminated.
+14:33:45 == P 40 ms: 3 meetings in the map (120 streams), single-stream estimate 0.7 meetings
+Running command: env SFU_LISTEN=192.168.101.1 SFU_PORT=3000 SFU_MEETINGS=results/day-2026-11-26/meet-part2/conf/ms-40/meetings.json taskset -c 6 node /home/vladimiro/XDP_CLONE/scallop/mediasoup/sfu.js 
+Program ready
+14:33:48    up in 3 s
+14:33:56    calibration: 31.9291 frames per packet measured, 39.0000 expected -> MISMATCH
+14:33:56    ERROR at P 40 ms: RuntimeError('fan-out 31.9291 vs expected 39.0000')
+Program terminated.
+14:33:57    RTCP dropped on the way out: ip saddr 192.168.101.1 meta l4proto udp @th,72,8 0xc8-0xcf counter packets 179 bytes 161720 drop
+14:33:57 == P 66 sfu-hi-gather: 496 meetings in the map (32736 streams), single-stream estimate 8.0 meetings
+Running command: sudo /home/vladimiro/XDP_CLONE/scallop/bpf/sfuctl enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/scallop/bpf/big/sfu_gather.bpf.o -c results/day-2026-11-26/meet-part2/conf/sfu-hi-gather-66/streams.conf -s 192.168.101.1:3000 -d 12 
+Program ready
+14:34:00    up in 3 s
+14:34:08    calibration: 65.0130 frames per packet measured, 65.0000 expected -> MISMATCH
+14:34:08    ERROR at P 66 sfu-hi-gather: RuntimeError('fan-out 65.0130 vs expected 65.0000')
+Program terminated.
+14:34:09 == P 66 sfu-hi-inline: 496 meetings in the map (32736 streams), single-stream estimate 8.0 meetings
+Running command: sudo /home/vladimiro/XDP_CLONE/scallop/bpf/sfuctl enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/scallop/bpf/big/sfu_inline.bpf.o -c results/day-2026-11-26/meet-part2/conf/sfu-hi-inline-66/streams.conf -s 192.168.101.1:3000 -d 12 
+Program ready
+14:34:11    up in 3 s
+14:34:19    calibration: 65.0000 frames per packet measured, 65.0000 expected -> OK
+14:34:27     search      77.0 kpps -> tx      77.2 rx    5018.3 kfps fanout 65.007/65.0 deliv 100.011% OK rep-cpu  68.8%
+14:34:34     search     154.0 kpps -> tx     154.4 rx    7262.6 kfps fanout 47.044/65.0 deliv  72.376% LOSS rep-cpu 100.0%
+14:34:41     search     115.5 kpps -> tx     115.8 rx    7369.9 kfps fanout 63.634/65.0 deliv  97.899% LOSS rep-cpu 100.0%
+14:34:48     search      96.2 kpps -> tx      96.5 rx    6272.3 kfps fanout 65.005/65.0 deliv 100.008% OK rep-cpu  86.0%
+14:34:55     search     105.9 kpps -> tx     106.1 rx    6900.4 kfps fanout 65.009/65.0 deliv 100.013% OK rep-cpu  94.5%
+14:35:02     search     110.7 kpps -> tx     111.0 rx    7213.1 kfps fanout 65.009/65.0 deliv 100.014% OK rep-cpu  98.0%
+14:35:09     search     113.1 kpps -> tx     113.4 rx    7324.0 kfps fanout 64.592/65.0 deliv  99.373% LOSS rep-cpu 100.0%
+14:35:31    NDR 110.7 kpps in (sent 111.0) = 5.8 meetings, 7.212 Mfps out, confirm 3/3
+Program terminated.
+14:36:00 == P 66 sfu-hi: 496 meetings in the map (32736 streams), single-stream estimate 2.4 meetings
+Running command: sudo /home/vladimiro/XDP_CLONE/scallop/bpf/sfuctl enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/scallop/bpf/big/sfu.bpf.o -c results/day-2026-11-26/meet-part2/conf/sfu-hi-66/streams.conf -s 192.168.101.1:3000 -d 12 
+Program ready
+14:36:02    up in 3 s
+14:36:11    calibration: 65.0000 frames per packet measured, 65.0000 expected -> OK
+14:36:18     search      23.3 kpps -> tx      23.4 rx    1519.5 kfps fanout 65.003/65.0 deliv 100.004% OK rep-cpu  42.3%
+14:36:25     search      46.6 kpps -> tx      46.8 rx    2696.5 kfps fanout 57.677/65.0 deliv  88.734% LOSS rep-cpu 100.0%
+14:36:32     search      35.0 kpps -> tx      35.1 rx    2279.7 kfps fanout 65.016/65.0 deliv 100.025% OK rep-cpu  80.5%
+14:36:39     search      40.8 kpps -> tx      40.9 rx    2663.8 kfps fanout 65.118/65.0 deliv 100.182% OK rep-cpu 100.0%
+14:36:46     search      43.7 kpps -> tx      43.8 rx    2664.0 kfps fanout 60.780/65.0 deliv  93.508% LOSS rep-cpu 100.0%
+14:36:53     search      42.2 kpps -> tx      42.4 rx    2654.1 kfps fanout 62.642/65.0 deliv  96.373% LOSS rep-cpu 100.0%
+14:37:00     search      41.5 kpps -> tx      41.6 rx    2656.3 kfps fanout 63.794/65.0 deliv  98.145% LOSS rep-cpu 100.0%
+14:37:22    NDR 40.8 kpps in (sent 40.9) = 2.1 meetings, 2.659 Mfps out, confirm 1/3
+Program terminated.
+14:37:51 == P 66 sfu-hi-bcast: 496 meetings in the map (32736 streams), single-stream estimate 2.1 meetings
+Running command: sudo /home/vladimiro/XDP_CLONE/scallop/bpf/sfuctl enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/scallop/bpf/big/sfu_bcast.bpf.o -c results/day-2026-11-26/meet-part2/conf/sfu-hi-bcast-66/streams.conf -s 192.168.101.1:3000 -d 12 
+Program ready
+14:37:54    up in 3 s
+14:38:02    calibration: 65.0000 frames per packet measured, 65.0000 expected -> OK
+14:38:09     search      20.1 kpps -> tx      20.2 rx    1313.9 kfps fanout 65.016/65.0 deliv 100.025% OK rep-cpu  46.3%
+14:38:16     search      40.3 kpps -> tx      40.4 rx    2238.9 kfps fanout 55.392/65.0 deliv  85.219% LOSS rep-cpu 100.0%
+14:38:23     search      30.2 kpps -> tx      30.3 rx    1970.8 kfps fanout 65.016/65.0 deliv 100.025% OK rep-cpu  81.0%
+14:38:30     search      35.3 kpps -> tx      35.4 rx    2204.7 kfps fanout 62.355/65.0 deliv  95.931% LOSS rep-cpu 100.0%
+14:38:37     search      32.7 kpps -> tx      32.8 rx    2135.1 kfps fanout 65.016/65.0 deliv 100.024% OK rep-cpu  86.8%
+14:38:44     search      34.0 kpps -> tx      34.1 rx    2205.1 kfps fanout 64.662/65.0 deliv  99.480% LOSS rep-cpu  89.8%
+14:38:52     search      33.4 kpps -> tx      33.5 rx    2179.3 kfps fanout 65.109/65.0 deliv 100.167% OK rep-cpu 100.0%
+14:39:13    NDR 33.4 kpps in (sent 33.5) = 1.7 meetings, 2.176 Mfps out, confirm 3/3
+Program terminated.
+14:39:42 == P 66 ms: 2 meetings in the map (132 streams), single-stream estimate 0.3 meetings
+Running command: env SFU_LISTEN=192.168.101.1 SFU_PORT=3000 SFU_MEETINGS=results/day-2026-11-26/meet-part2/conf/ms-66/meetings.json taskset -c 6 node /home/vladimiro/XDP_CLONE/scallop/mediasoup/sfu.js 
+Program ready
+14:39:46    up in 4 s
+14:39:54    calibration: 27.2429 frames per packet measured, 65.0000 expected -> MISMATCH
+14:39:54    ERROR at P 66 ms: RuntimeError('fan-out 27.2429 vs expected 65.0000')
+Program terminated.
+14:39:56    RTCP dropped on the way out: ip saddr 192.168.101.1 meta l4proto udp @th,72,8 0xc8-0xcf counter packets 327 bytes 299776 drop
+governor schedutil: set on 32 cores
+14:39:57 NIC restored
+14:39:57 done

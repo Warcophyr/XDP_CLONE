@@ -1,0 +1,73 @@
+xdp: give a copy's page back to the pool when it is not transmitted
+
+page_pool_unref_page() only drops the count; when it reaches zero the caller
+has to hand the page back (mlx5e_page_release_fragmented() does it with
+page_pool_put_unrefed_page()). The clone paths released their copy pages with
+page_pool_unref_page(page, 1) alone, so every copy that was dropped, passed up
+or aborted instead of transmitted leaked a page, and the pool keeps counting it
+as in flight. Copies sent with XDP_TX are returned by the TX completion and
+were not affected.
+
+Found on 24-11-2026: an XDP SFU whose copies return XDP_DROP for rate-adapted
+receivers (repbench sfubench, sfu-ra) took maestrale from 111 GB free to 1.4 GB
+in a few minutes, ~0.7 M dropped copies/s. XuDP's copies (XDP_PASS, and the
+extra copy the linear broadcast discards) go through the same release.
+
+Applies to the mellanox-clone-xdp submodule (mellanox-out-of-tree-clone/).
+Compiled (en_rx.o) against 6.8.0-60-generic; not loaded, not tested on traffic.
+--- a/mlx5/core/en_rx.c
++++ b/mlx5/core/en_rx.c
+@@ -1981,7 +1981,7 @@
+           rq->stats->xdp_drop++;
+           /* Release the copies allocated so far, or they leak. */
+           while (--i >= 0)
+-            page_pool_unref_page(page[i], 1);
++            page_pool_put_full_page(rq->page_pool, page[i], true);
+           return NULL;
+         }
+         own[i] = true;
+@@ -2101,7 +2101,7 @@
+          * back too; the hand-off cases cleared own[i] above.
+          */
+         if (own[i]) {
+-          page_pool_unref_page(page[i], 1);
++          page_pool_put_full_page(rq->page_pool, page[i], true);
+           own[i] = false;
+         }
+ 
+@@ -2112,7 +2112,7 @@
+            */
+           while (++i < num_copy)
+             if (own[i]) {
+-              page_pool_unref_page(page[i], 1);
++              page_pool_put_full_page(rq->page_pool, page[i], true);
+               own[i] = false;
+             }
+           goto xdp_clone_pass_exit;
+@@ -2258,7 +2258,7 @@
+         if (unlikely(!page[i])) {
+           int j;
+           for (j = 0; j < i; j++)
+-            page_pool_unref_page(page[j], 1);
++            page_pool_put_full_page(rq->page_pool, page[j], true);
+           trace_xdp_exception(rq->netdev, prog, XDP_ABORTED);
+           rq->stats->xdp_drop++;
+           goto xdp_clone_tx_exit;
+@@ -2415,7 +2415,7 @@
+          * had just given back.
+          */
+         if (own[i]) {
+-          page_pool_unref_page(page[i], 1);
++          page_pool_put_full_page(rq->page_pool, page[i], true);
+           own[i] = false;
+         }
+ 
+@@ -2425,7 +2425,7 @@
+            */
+           while (++i < num_copy)
+             if (own[i]) {
+-              page_pool_unref_page(page[i], 1);
++              page_pool_put_full_page(rq->page_pool, page[i], true);
+               own[i] = false;
+             }
+           goto xdp_clone_tx_exit;

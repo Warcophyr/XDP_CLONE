@@ -1,0 +1,3078 @@
+/trex/v3.08/external_libs/scapy-2.4.3/scapy/layers/ipsec.py:469: CryptographyDeprecationWarning: Blowfish has been deprecated
+  cipher=algorithms.Blowfish,
+/trex/v3.08/external_libs/scapy-2.4.3/scapy/layers/ipsec.py:483: CryptographyDeprecationWarning: CAST5 has been deprecated
+  cipher=algorithms.CAST5,
+[preflight] enp52s0f1np1: rx_striding_rq=off, xdp_tx_mpwqe=off
+[preflight] TX ring 32768, load=ndr
+[preflight] TSC 3.105 GHz
+governor performance: set on 32 cores
+[harness] pinned to CPUs [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]
+[cores] 1 combined channels on CPUs 0-0, RSS equal 1, TX ring 32768
+
+=== 1 cores | xdp-clone | copies=1 ===
+Running command: sudo /home/vladimiro/XDP_CLONE-conext/microbenchmark/apps/xdp-clone/xdp_clone enp52s0f1np1 1
+Program ready
+--- 64 B at 4.397 Mpps in
+
+[ZipfProfile PPS] Configurazione:
+  • Numero flussi: 1,000
+  • Skew Zipf: 0.6
+  ✅ Creati 1,000 stream (PPS mode)
+
+  📊 Top 10 flussi (distribuzione Zipf):
+     # 1: 23.92.14.107    → 10.1.181.174     (2.65%)
+     # 2: 91.20.102.122   → 23.107.187.57    (1.75%)
+     # 3: 192.168.214.75  → 23.151.216.36    (1.37%)
+     # 4: 192.168.87.117  → 91.157.151.108   (1.16%)
+     # 5: 23.103.151.131  → 172.16.157.86    (1.01%)
+     # 6: 91.1.87.236     → 23.134.162.183   (0.91%)
+     # 7: 172.16.191.188  → 23.13.119.138    (0.83%)
+     # 8: 91.160.203.58   → 172.16.216.205   (0.76%)
+     # 9: 91.235.88.49    → 23.72.44.228     (0.71%)
+     #10: 192.168.58.170  → 192.168.83.82    (0.67%)
+
+  📈 Concentrazione traffico:
+     Top 10 flussi:  11.8%
+     Top 100 flussi: 36.8%
+  tx=4.453 rx=8.718 Mpps delivered=97.9%  queue cores busy mean=100% min=100% max=100%  other cores 109% total
+--- 1400 B at 3.436 Mpps in
+
+[ZipfProfile PPS] Configurazione:
+  • Numero flussi: 1,000
+  • Skew Zipf: 0.6
+  ✅ Creati 1,000 stream (PPS mode)
+
+  📊 Top 10 flussi (distribuzione Zipf):
+     # 1: 23.92.14.107    → 10.1.181.174     (2.65%)
+     # 2: 91.20.102.122   → 23.107.187.57    (1.75%)
+     # 3: 192.168.214.75  → 23.151.216.36    (1.37%)
+     # 4: 192.168.87.117  → 91.157.151.108   (1.16%)
+     # 5: 23.103.151.131  → 172.16.157.86    (1.01%)
+     # 6: 91.1.87.236     → 23.134.162.183   (0.91%)
+     # 7: 172.16.191.188  → 23.13.119.138    (0.83%)
+     # 8: 91.160.203.58   → 172.16.216.205   (0.76%)
+     # 9: 91.235.88.49    → 23.72.44.228     (0.71%)
+     #10: 192.168.58.170  → 192.168.83.82    (0.67%)
+
+  📈 Concentrazione traffico:
+     Top 10 flussi:  11.8%
+     Top 100 flussi: 36.8%
+  tx=3.483 rx=6.801 Mpps delivered=97.6%  queue cores busy mean=100% min=100% max=100%  other cores 112% total
+Program terminated.
+
+=== 1 cores | xdp-clone | copies=4 ===
+Running command: sudo /home/vladimiro/XDP_CLONE-conext/microbenchmark/apps/xdp-clone/xdp_clone enp52s0f1np1 4
+Program ready
+--- 64 B at 1.995 Mpps in
+
+[ZipfProfile PPS] Configurazione:
+  • Numero flussi: 1,000
+  • Skew Zipf: 0.6
+  ✅ Creati 1,000 stream (PPS mode)
+
+  📊 Top 10 flussi (distribuzione Zipf):
+     # 1: 23.92.14.107    → 10.1.181.174     (2.65%)
+     # 2: 91.20.102.122   → 23.107.187.57    (1.75%)
+     # 3: 192.168.214.75  → 23.151.216.36    (1.37%)
+     # 4: 192.168.87.117  → 91.157.151.108   (1.16%)
+     # 5: 23.103.151.131  → 172.16.157.86    (1.01%)
+     # 6: 91.1.87.236     → 23.134.162.183   (0.91%)
+     # 7: 172.16.191.188  → 23.13.119.138    (0.83%)
+     # 8: 91.160.203.58   → 172.16.216.205   (0.76%)
+     # 9: 91.235.88.49    → 23.72.44.228     (0.71%)
+     #10: 192.168.58.170  → 192.168.83.82    (0.67%)
+
+  📈 Concentrazione traffico:
+     Top 10 flussi:  11.8%
+     Top 100 flussi: 36.8%
+  tx=2.016 rx=10.022 Mpps delivered=99.4%  queue cores busy mean=100% min=100% max=100%  other cores 114% total
+--- 1400 B at 1.319 Mpps in
+
+[ZipfProfile PPS] Configurazione:
+  • Numero flussi: 1,000
+  • Skew Zipf: 0.6
+  ✅ Creati 1,000 stream (PPS mode)
+
+  📊 Top 10 flussi (distribuzione Zipf):
+     # 1: 23.92.14.107    → 10.1.181.174     (2.65%)
+     # 2: 91.20.102.122   → 23.107.187.57    (1.75%)
+     # 3: 192.168.214.75  → 23.151.216.36    (1.37%)
+     # 4: 192.168.87.117  → 91.157.151.108   (1.16%)
+     # 5: 23.103.151.131  → 172.16.157.86    (1.01%)
+     # 6: 91.1.87.236     → 23.134.162.183   (0.91%)
+     # 7: 172.16.191.188  → 23.13.119.138    (0.83%)
+     # 8: 91.160.203.58   → 172.16.216.205   (0.76%)
+     # 9: 91.235.88.49    → 23.72.44.228     (0.71%)
+     #10: 192.168.58.170  → 192.168.83.82    (0.67%)
+
+  📈 Concentrazione traffico:
+     Top 10 flussi:  11.8%
+     Top 100 flussi: 36.8%
+  tx=1.334 rx=6.443 Mpps delivered=96.6%  queue cores busy mean=100% min=100% max=100%  other cores 110% total
+Program terminated.
+
+=== 1 cores | xdp-clone | copies=16 ===
+Running command: sudo /home/vladimiro/XDP_CLONE-conext/microbenchmark/apps/xdp-clone/xdp_clone enp52s0f1np1 16
+Program ready
+--- 64 B at 0.317 Mpps in
+
+[ZipfProfile PPS] Configurazione:
+  • Numero flussi: 1,000
+  • Skew Zipf: 0.6
+  ✅ Creati 1,000 stream (PPS mode)
+
+  📊 Top 10 flussi (distribuzione Zipf):
+     # 1: 23.92.14.107    → 10.1.181.174     (2.65%)
+     # 2: 91.20.102.122   → 23.107.187.57    (1.75%)
+     # 3: 192.168.214.75  → 23.151.216.36    (1.37%)
+     # 4: 192.168.87.117  → 91.157.151.108   (1.16%)
+     # 5: 23.103.151.131  → 172.16.157.86    (1.01%)
+     # 6: 91.1.87.236     → 23.134.162.183   (0.91%)
+     # 7: 172.16.191.188  → 23.13.119.138    (0.83%)
+     # 8: 91.160.203.58   → 172.16.216.205   (0.76%)
+     # 9: 91.235.88.49    → 23.72.44.228     (0.71%)
+     #10: 192.168.58.170  → 192.168.83.82    (0.67%)
+
+  📈 Concentrazione traffico:
+     Top 10 flussi:  11.8%
+     Top 100 flussi: 36.8%
+  tx=0.320 rx=5.385 Mpps delivered=99.0%  queue cores busy mean=100% min=100% max=100%  other cores 111% total
+--- 1400 B at 0.364 Mpps in
+
+[ZipfProfile PPS] Configurazione:
+  • Numero flussi: 1,000
+  • Skew Zipf: 0.6
+  ✅ Creati 1,000 stream (PPS mode)
+
+  📊 Top 10 flussi (distribuzione Zipf):
+     # 1: 23.92.14.107    → 10.1.181.174     (2.65%)
+     # 2: 91.20.102.122   → 23.107.187.57    (1.75%)
+     # 3: 192.168.214.75  → 23.151.216.36    (1.37%)
+     # 4: 192.168.87.117  → 91.157.151.108   (1.16%)
+     # 5: 23.103.151.131  → 172.16.157.86    (1.01%)
+     # 6: 91.1.87.236     → 23.134.162.183   (0.91%)
+     # 7: 172.16.191.188  → 23.13.119.138    (0.83%)
+     # 8: 91.160.203.58   → 172.16.216.205   (0.76%)
+     # 9: 91.235.88.49    → 23.72.44.228     (0.71%)
+     #10: 192.168.58.170  → 192.168.83.82    (0.67%)
+
+  📈 Concentrazione traffico:
+     Top 10 flussi:  11.8%
+     Top 100 flussi: 36.8%
+  tx=0.368 rx=6.176 Mpps delivered=98.7%  queue cores busy mean=100% min=100% max=100%  other cores 105% total
+Program terminated.
+
+=== 1 cores | gather-xdp-clone | copies=1 ===
+Running command: sudo /home/vladimiro/XDP_CLONE-conext/microbenchmark/apps/gather-xdp-clone/gather_xdp_clone enp52s0f1np1 1
+Program ready
+--- 64 B at 6.203 Mpps in
+
+[ZipfProfile PPS] Configurazione:
+  • Numero flussi: 1,000
+  • Skew Zipf: 0.6
+  ✅ Creati 1,000 stream (PPS mode)
+
+  📊 Top 10 flussi (distribuzione Zipf):
+     # 1: 23.92.14.107    → 10.1.181.174     (2.65%)
+     # 2: 91.20.102.122   → 23.107.187.57    (1.75%)
+     # 3: 192.168.214.75  → 23.151.216.36    (1.37%)
+     # 4: 192.168.87.117  → 91.157.151.108   (1.16%)
+     # 5: 23.103.151.131  → 172.16.157.86    (1.01%)
+     # 6: 91.1.87.236     → 23.134.162.183   (0.91%)
+     # 7: 172.16.191.188  → 23.13.119.138    (0.83%)
+     # 8: 91.160.203.58   → 172.16.216.205   (0.76%)
+     # 9: 91.235.88.49    → 23.72.44.228     (0.71%)
+     #10: 192.168.58.170  → 192.168.83.82    (0.67%)
+
+  📈 Concentrazione traffico:
+     Top 10 flussi:  11.8%
+     Top 100 flussi: 36.8%
+  tx=6.272 rx=12.138 Mpps delivered=96.8%  queue cores busy mean=100% min=100% max=100%  other cores 105% total
+--- 1400 B at 4.447 Mpps in
+
+[ZipfProfile PPS] Configurazione:
+  • Numero flussi: 1,000
+  • Skew Zipf: 0.6
+  ✅ Creati 1,000 stream (PPS mode)
+
+  📊 Top 10 flussi (distribuzione Zipf):
+     # 1: 23.92.14.107    → 10.1.181.174     (2.65%)
+     # 2: 91.20.102.122   → 23.107.187.57    (1.75%)
+     # 3: 192.168.214.75  → 23.151.216.36    (1.37%)
+     # 4: 192.168.87.117  → 91.157.151.108   (1.16%)
+     # 5: 23.103.151.131  → 172.16.157.86    (1.01%)
+     # 6: 91.1.87.236     → 23.134.162.183   (0.91%)
+     # 7: 172.16.191.188  → 23.13.119.138    (0.83%)
+     # 8: 91.160.203.58   → 172.16.216.205   (0.76%)
+     # 9: 91.235.88.49    → 23.72.44.228     (0.71%)
+     #10: 192.168.58.170  → 192.168.83.82    (0.67%)
+
+  📈 Concentrazione traffico:
+     Top 10 flussi:  11.8%
+     Top 100 flussi: 36.8%
+  tx=4.492 rx=8.794 Mpps delivered=97.9%  queue cores busy mean=100% min=100% max=100%  other cores 104% total
+Program terminated.
+
+=== 1 cores | gather-xdp-clone | copies=4 ===
+Running command: sudo /home/vladimiro/XDP_CLONE-conext/microbenchmark/apps/gather-xdp-clone/gather_xdp_clone enp52s0f1np1 4
+Program ready
+--- 64 B at 3.212 Mpps in
+
+[ZipfProfile PPS] Configurazione:
+  • Numero flussi: 1,000
+  • Skew Zipf: 0.6
+  ✅ Creati 1,000 stream (PPS mode)
+
+  📊 Top 10 flussi (distribuzione Zipf):
+     # 1: 23.92.14.107    → 10.1.181.174     (2.65%)
+     # 2: 91.20.102.122   → 23.107.187.57    (1.75%)
+     # 3: 192.168.214.75  → 23.151.216.36    (1.37%)
+     # 4: 192.168.87.117  → 91.157.151.108   (1.16%)
+     # 5: 23.103.151.131  → 172.16.157.86    (1.01%)
+     # 6: 91.1.87.236     → 23.134.162.183   (0.91%)
+     # 7: 172.16.191.188  → 23.13.119.138    (0.83%)
+     # 8: 91.160.203.58   → 172.16.216.205   (0.76%)
+     # 9: 91.235.88.49    → 23.72.44.228     (0.71%)
+     #10: 192.168.58.170  → 192.168.83.82    (0.67%)
+
+  📈 Concentrazione traffico:
+     Top 10 flussi:  11.8%
+     Top 100 flussi: 36.8%
+  tx=3.246 rx=15.944 Mpps delivered=98.2%  queue cores busy mean=100% min=100% max=100%  other cores 108% total
+--- 1400 B at 1.776 Mpps in
+
+[ZipfProfile PPS] Configurazione:
+  • Numero flussi: 1,000
+  • Skew Zipf: 0.6
+  ✅ Creati 1,000 stream (PPS mode)
+
+  📊 Top 10 flussi (distribuzione Zipf):
+     # 1: 23.92.14.107    → 10.1.181.174     (2.65%)
+     # 2: 91.20.102.122   → 23.107.187.57    (1.75%)
+     # 3: 192.168.214.75  → 23.151.216.36    (1.37%)
+     # 4: 192.168.87.117  → 91.157.151.108   (1.16%)
+     # 5: 23.103.151.131  → 172.16.157.86    (1.01%)
+     # 6: 91.1.87.236     → 23.134.162.183   (0.91%)
+     # 7: 172.16.191.188  → 23.13.119.138    (0.83%)
+     # 8: 91.160.203.58   → 172.16.216.205   (0.76%)
+     # 9: 91.235.88.49    → 23.72.44.228     (0.71%)
+     #10: 192.168.58.170  → 192.168.83.82    (0.67%)
+
+  📈 Concentrazione traffico:
+     Top 10 flussi:  11.8%
+     Top 100 flussi: 36.8%
+  tx=1.796 rx=8.807 Mpps delivered=98.1%  queue cores busy mean=77% min=77% max=77%  other cores 107% total
+Program terminated.
+
+=== 1 cores | gather-xdp-clone | copies=16 ===
+Running command: sudo /home/vladimiro/XDP_CLONE-conext/microbenchmark/apps/gather-xdp-clone/gather_xdp_clone enp52s0f1np1 16
+Program ready
+--- 64 B at 1.091 Mpps in
+
+[ZipfProfile PPS] Configurazione:
+  • Numero flussi: 1,000
+  • Skew Zipf: 0.6
+  ✅ Creati 1,000 stream (PPS mode)
+
+  📊 Top 10 flussi (distribuzione Zipf):
+     # 1: 23.92.14.107    → 10.1.181.174     (2.65%)
+     # 2: 91.20.102.122   → 23.107.187.57    (1.75%)
+     # 3: 192.168.214.75  → 23.151.216.36    (1.37%)
+     # 4: 192.168.87.117  → 91.157.151.108   (1.16%)
+     # 5: 23.103.151.131  → 172.16.157.86    (1.01%)
+     # 6: 91.1.87.236     → 23.134.162.183   (0.91%)
+     # 7: 172.16.191.188  → 23.13.119.138    (0.83%)
+     # 8: 91.160.203.58   → 172.16.216.205   (0.76%)
+     # 9: 91.235.88.49    → 23.72.44.228     (0.71%)
+     #10: 192.168.58.170  → 192.168.83.82    (0.67%)
+
+  📈 Concentrazione traffico:
+     Top 10 flussi:  11.8%
+     Top 100 flussi: 36.8%
+  tx=1.102 rx=18.385 Mpps delivered=98.1%  queue cores busy mean=100% min=100% max=100%  other cores 110% total
+--- 1400 B at 0.523 Mpps in
+
+[ZipfProfile PPS] Configurazione:
+  • Numero flussi: 1,000
+  • Skew Zipf: 0.6
+  ✅ Creati 1,000 stream (PPS mode)
+
+  📊 Top 10 flussi (distribuzione Zipf):
+     # 1: 23.92.14.107    → 10.1.181.174     (2.65%)
+     # 2: 91.20.102.122   → 23.107.187.57    (1.75%)
+     # 3: 192.168.214.75  → 23.151.216.36    (1.37%)
+     # 4: 192.168.87.117  → 91.157.151.108   (1.16%)
+     # 5: 23.103.151.131  → 172.16.157.86    (1.01%)
+     # 6: 91.1.87.236     → 23.134.162.183   (0.91%)
+     # 7: 172.16.191.188  → 23.13.119.138    (0.83%)
+     # 8: 91.160.203.58   → 172.16.216.205   (0.76%)
+     # 9: 91.235.88.49    → 23.72.44.228     (0.71%)
+     #10: 192.168.58.170  → 192.168.83.82    (0.67%)
+
+  📈 Concentrazione traffico:
+     Top 10 flussi:  11.8%
+     Top 100 flussi: 36.8%
+  tx=0.529 rx=8.800 Mpps delivered=97.9%  queue cores busy mean=53% min=53% max=53%  other cores 106% total
+Program terminated.
+
+=== 1 cores | xdp-bpf-f-broadcast | copies=1 ===
+Running command: sudo /home/vladimiro/XDP_CLONE-conext/microbenchmark/apps/xdp-bpf-f-broadcast/xdp_bpf_f_broadcast enp52s0f1np1 1
+Program ready
+--- 64 B at 2.678 Mpps in
+
+[ZipfProfile PPS] Configurazione:
+  • Numero flussi: 1,000
+  • Skew Zipf: 0.6
+  ✅ Creati 1,000 stream (PPS mode)
+
+  📊 Top 10 flussi (distribuzione Zipf):
+     # 1: 23.92.14.107    → 10.1.181.174     (2.65%)
+     # 2: 91.20.102.122   → 23.107.187.57    (1.75%)
+     # 3: 192.168.214.75  → 23.151.216.36    (1.37%)
+     # 4: 192.168.87.117  → 91.157.151.108   (1.16%)
+     # 5: 23.103.151.131  → 172.16.157.86    (1.01%)
+     # 6: 91.1.87.236     → 23.134.162.183   (0.91%)
+     # 7: 172.16.191.188  → 23.13.119.138    (0.83%)
+     # 8: 91.160.203.58   → 172.16.216.205   (0.76%)
+     # 9: 91.235.88.49    → 23.72.44.228     (0.71%)
+     #10: 192.168.58.170  → 192.168.83.82    (0.67%)
+
+  📈 Concentrazione traffico:
+     Top 10 flussi:  11.8%
+     Top 100 flussi: 36.8%
+  tx=2.697 rx=5.305 Mpps delivered=98.3%  queue cores busy mean=100% min=100% max=100%  other cores 4% total
+--- 1400 B at 2.252 Mpps in
+
+[ZipfProfile PPS] Configurazione:
+  • Numero flussi: 1,000
+  • Skew Zipf: 0.6
+  ✅ Creati 1,000 stream (PPS mode)
+
+  📊 Top 10 flussi (distribuzione Zipf):
+     # 1: 23.92.14.107    → 10.1.181.174     (2.65%)
+     # 2: 91.20.102.122   → 23.107.187.57    (1.75%)
+     # 3: 192.168.214.75  → 23.151.216.36    (1.37%)
+     # 4: 192.168.87.117  → 91.157.151.108   (1.16%)
+     # 5: 23.103.151.131  → 172.16.157.86    (1.01%)
+     # 6: 91.1.87.236     → 23.134.162.183   (0.91%)
+     # 7: 172.16.191.188  → 23.13.119.138    (0.83%)
+     # 8: 91.160.203.58   → 172.16.216.205   (0.76%)
+     # 9: 91.235.88.49    → 23.72.44.228     (0.71%)
+     #10: 192.168.58.170  → 192.168.83.82    (0.67%)
+
+  📈 Concentrazione traffico:
+     Top 10 flussi:  11.8%
+     Top 100 flussi: 36.8%
+  tx=2.285 rx=4.482 Mpps delivered=98.1%  queue cores busy mean=100% min=100% max=100%  other cores 8% total
+Program terminated.
+
+=== 1 cores | xdp-bpf-f-broadcast | copies=4 ===
+Running command: sudo /home/vladimiro/XDP_CLONE-conext/microbenchmark/apps/xdp-bpf-f-broadcast/xdp_bpf_f_broadcast enp52s0f1np1 4
+Program ready
+--- 64 B at 0.882 Mpps in
+
+[ZipfProfile PPS] Configurazione:
+  • Numero flussi: 1,000
+  • Skew Zipf: 0.6
+  ✅ Creati 1,000 stream (PPS mode)
+
+  📊 Top 10 flussi (distribuzione Zipf):
+     # 1: 23.92.14.107    → 10.1.181.174     (2.65%)
+     # 2: 91.20.102.122   → 23.107.187.57    (1.75%)
+     # 3: 192.168.214.75  → 23.151.216.36    (1.37%)
+     # 4: 192.168.87.117  → 91.157.151.108   (1.16%)
+     # 5: 23.103.151.131  → 172.16.157.86    (1.01%)
+     # 6: 91.1.87.236     → 23.134.162.183   (0.91%)
+     # 7: 172.16.191.188  → 23.13.119.138    (0.83%)
+     # 8: 91.160.203.58   → 172.16.216.205   (0.76%)
+     # 9: 91.235.88.49    → 23.72.44.228     (0.71%)
+     #10: 192.168.58.170  → 192.168.83.82    (0.67%)
+
+  📈 Concentrazione traffico:
+     Top 10 flussi:  11.8%
+     Top 100 flussi: 36.8%
+  tx=0.888 rx=4.382 Mpps delivered=98.7%  queue cores busy mean=100% min=100% max=100%  other cores 3% total
+--- 1400 B at 0.764 Mpps in
+
+[ZipfProfile PPS] Configurazione:
+  • Numero flussi: 1,000
+  • Skew Zipf: 0.6
+  ✅ Creati 1,000 stream (PPS mode)
+
+  📊 Top 10 flussi (distribuzione Zipf):
+     # 1: 23.92.14.107    → 10.1.181.174     (2.65%)
+     # 2: 91.20.102.122   → 23.107.187.57    (1.75%)
+     # 3: 192.168.214.75  → 23.151.216.36    (1.37%)
+     # 4: 192.168.87.117  → 91.157.151.108   (1.16%)
+     # 5: 23.103.151.131  → 172.16.157.86    (1.01%)
+     # 6: 91.1.87.236     → 23.134.162.183   (0.91%)
+     # 7: 172.16.191.188  → 23.13.119.138    (0.83%)
+     # 8: 91.160.203.58   → 172.16.216.205   (0.76%)
+     # 9: 91.235.88.49    → 23.72.44.228     (0.71%)
+     #10: 192.168.58.170  → 192.168.83.82    (0.67%)
+
+  📈 Concentrazione traffico:
+     Top 10 flussi:  11.8%
+     Top 100 flussi: 36.8%
+  tx=0.769 rx=3.760 Mpps delivered=97.7%  queue cores busy mean=100% min=100% max=100%  other cores 5% total
+Program terminated.
+
+=== 1 cores | xdp-bpf-f-broadcast | copies=16 ===
+Running command: sudo /home/vladimiro/XDP_CLONE-conext/microbenchmark/apps/xdp-bpf-f-broadcast/xdp_bpf_f_broadcast enp52s0f1np1 16
+Program ready
+--- 64 B at 0.181 Mpps in
+
+[ZipfProfile PPS] Configurazione:
+  • Numero flussi: 1,000
+  • Skew Zipf: 0.6
+  ✅ Creati 1,000 stream (PPS mode)
+
+  📊 Top 10 flussi (distribuzione Zipf):
+     # 1: 23.92.14.107    → 10.1.181.174     (2.65%)
+     # 2: 91.20.102.122   → 23.107.187.57    (1.75%)
+     # 3: 192.168.214.75  → 23.151.216.36    (1.37%)
+     # 4: 192.168.87.117  → 91.157.151.108   (1.16%)
+     # 5: 23.103.151.131  → 172.16.157.86    (1.01%)
+     # 6: 91.1.87.236     → 23.134.162.183   (0.91%)
+     # 7: 172.16.191.188  → 23.13.119.138    (0.83%)
+     # 8: 91.160.203.58   → 172.16.216.205   (0.76%)
+     # 9: 91.235.88.49    → 23.72.44.228     (0.71%)
+     #10: 192.168.58.170  → 192.168.83.82    (0.67%)
+
+  📈 Concentrazione traffico:
+     Top 10 flussi:  11.8%
+     Top 100 flussi: 36.8%
+  tx=0.183 rx=3.103 Mpps delivered=100.0%  queue cores busy mean=88% min=88% max=88%  other cores 9% total
+--- 1400 B at 0.174 Mpps in
+
+[ZipfProfile PPS] Configurazione:
+  • Numero flussi: 1,000
+  • Skew Zipf: 0.6
+  ✅ Creati 1,000 stream (PPS mode)
+
+  📊 Top 10 flussi (distribuzione Zipf):
+     # 1: 23.92.14.107    → 10.1.181.174     (2.65%)
+     # 2: 91.20.102.122   → 23.107.187.57    (1.75%)
+     # 3: 192.168.214.75  → 23.151.216.36    (1.37%)
+     # 4: 192.168.87.117  → 91.157.151.108   (1.16%)
+     # 5: 23.103.151.131  → 172.16.157.86    (1.01%)
+     # 6: 91.1.87.236     → 23.134.162.183   (0.91%)
+     # 7: 172.16.191.188  → 23.13.119.138    (0.83%)
+     # 8: 91.160.203.58   → 172.16.216.205   (0.76%)
+     # 9: 91.235.88.49    → 23.72.44.228     (0.71%)
+     #10: 192.168.58.170  → 192.168.83.82    (0.67%)
+
+  📈 Concentrazione traffico:
+     Top 10 flussi:  11.8%
+     Top 100 flussi: 36.8%
+  tx=0.175 rx=2.975 Mpps delivered=100.0%  queue cores busy mean=96% min=96% max=96%  other cores 8% total
+Program terminated.
+
+=== 1 cores | inline-xdp-clone | copies=1 ===
+Running command: sudo /home/vladimiro/XDP_CLONE-conext/microbenchmark/apps/inline-xdp-clone/inline_xdp_clone enp52s0f1np1 1
+Program ready
+--- 64 B at 7.222 Mpps in
+
+[ZipfProfile PPS] Configurazione:
+  • Numero flussi: 1,000
+  • Skew Zipf: 0.6
+  ✅ Creati 1,000 stream (PPS mode)
+
+  📊 Top 10 flussi (distribuzione Zipf):
+     # 1: 23.92.14.107    → 10.1.181.174     (2.65%)
+     # 2: 91.20.102.122   → 23.107.187.57    (1.75%)
+     # 3: 192.168.214.75  → 23.151.216.36    (1.37%)
+     # 4: 192.168.87.117  → 91.157.151.108   (1.16%)
+     # 5: 23.103.151.131  → 172.16.157.86    (1.01%)
+     # 6: 91.1.87.236     → 23.134.162.183   (0.91%)
+     # 7: 172.16.191.188  → 23.13.119.138    (0.83%)
+     # 8: 91.160.203.58   → 172.16.216.205   (0.76%)
+     # 9: 91.235.88.49    → 23.72.44.228     (0.71%)
+     #10: 192.168.58.170  → 192.168.83.82    (0.67%)
+
+  📈 Concentrazione traffico:
+     Top 10 flussi:  11.8%
+     Top 100 flussi: 36.8%
+  tx=7.300 rx=14.275 Mpps delivered=97.8%  queue cores busy mean=100% min=100% max=100%  other cores 108% total
+--- 1400 B at 4.451 Mpps in
+
+[ZipfProfile PPS] Configurazione:
+  • Numero flussi: 1,000
+  • Skew Zipf: 0.6
+  ✅ Creati 1,000 stream (PPS mode)
+
+  📊 Top 10 flussi (distribuzione Zipf):
+     # 1: 23.92.14.107    → 10.1.181.174     (2.65%)
+     # 2: 91.20.102.122   → 23.107.187.57    (1.75%)
+     # 3: 192.168.214.75  → 23.151.216.36    (1.37%)
+     # 4: 192.168.87.117  → 91.157.151.108   (1.16%)
+     # 5: 23.103.151.131  → 172.16.157.86    (1.01%)
+     # 6: 91.1.87.236     → 23.134.162.183   (0.91%)
+     # 7: 172.16.191.188  → 23.13.119.138    (0.83%)
+     # 8: 91.160.203.58   → 172.16.216.205   (0.76%)
+     # 9: 91.235.88.49    → 23.72.44.228     (0.71%)
+     #10: 192.168.58.170  → 192.168.83.82    (0.67%)
+
+  📈 Concentrazione traffico:
+     Top 10 flussi:  11.8%
+     Top 100 flussi: 36.8%
+  tx=4.498 rx=8.874 Mpps delivered=98.6%  queue cores busy mean=96% min=96% max=96%  other cores 105% total
+Program terminated.
+
+=== 1 cores | inline-xdp-clone | copies=4 ===
+Running command: sudo /home/vladimiro/XDP_CLONE-conext/microbenchmark/apps/inline-xdp-clone/inline_xdp_clone enp52s0f1np1 4
+Program ready
+--- 64 B at 4.035 Mpps in
+
+[ZipfProfile PPS] Configurazione:
+  • Numero flussi: 1,000
+  • Skew Zipf: 0.6
+  ✅ Creati 1,000 stream (PPS mode)
+
+  📊 Top 10 flussi (distribuzione Zipf):
+     # 1: 23.92.14.107    → 10.1.181.174     (2.65%)
+     # 2: 91.20.102.122   → 23.107.187.57    (1.75%)
+     # 3: 192.168.214.75  → 23.151.216.36    (1.37%)
+     # 4: 192.168.87.117  → 91.157.151.108   (1.16%)
+     # 5: 23.103.151.131  → 172.16.157.86    (1.01%)
+     # 6: 91.1.87.236     → 23.134.162.183   (0.91%)
+     # 7: 172.16.191.188  → 23.13.119.138    (0.83%)
+     # 8: 91.160.203.58   → 172.16.216.205   (0.76%)
+     # 9: 91.235.88.49    → 23.72.44.228     (0.71%)
+     #10: 192.168.58.170  → 192.168.83.82    (0.67%)
+
+  📈 Concentrazione traffico:
+     Top 10 flussi:  11.8%
+     Top 100 flussi: 36.8%
+  tx=4.075 rx=19.795 Mpps delivered=97.2%  queue cores busy mean=100% min=100% max=100%  other cores 104% total
+--- 1400 B at 1.777 Mpps in
+
+[ZipfProfile PPS] Configurazione:
+  • Numero flussi: 1,000
+  • Skew Zipf: 0.6
+  ✅ Creati 1,000 stream (PPS mode)
+
+  📊 Top 10 flussi (distribuzione Zipf):
+     # 1: 23.92.14.107    → 10.1.181.174     (2.65%)
+     # 2: 91.20.102.122   → 23.107.187.57    (1.75%)
+     # 3: 192.168.214.75  → 23.151.216.36    (1.37%)
+     # 4: 192.168.87.117  → 91.157.151.108   (1.16%)
+     # 5: 23.103.151.131  → 172.16.157.86    (1.01%)
+     # 6: 91.1.87.236     → 23.134.162.183   (0.91%)
+     # 7: 172.16.191.188  → 23.13.119.138    (0.83%)
+     # 8: 91.160.203.58   → 172.16.216.205   (0.76%)
+     # 9: 91.235.88.49    → 23.72.44.228     (0.71%)
+     #10: 192.168.58.170  → 192.168.83.82    (0.67%)
+
+  📈 Concentrazione traffico:
+     Top 10 flussi:  11.8%
+     Top 100 flussi: 36.8%
+  tx=1.794 rx=8.869 Mpps delivered=98.8%  queue cores busy mean=67% min=67% max=67%  other cores 103% total
+Program terminated.
+
+=== 1 cores | inline-xdp-clone | copies=16 ===
+Running command: sudo /home/vladimiro/XDP_CLONE-conext/microbenchmark/apps/inline-xdp-clone/inline_xdp_clone enp52s0f1np1 16
+Program ready
+--- 64 B at 1.387 Mpps in
+
+[ZipfProfile PPS] Configurazione:
+  • Numero flussi: 1,000
+  • Skew Zipf: 0.6
+  ✅ Creati 1,000 stream (PPS mode)
+
+  📊 Top 10 flussi (distribuzione Zipf):
+     # 1: 23.92.14.107    → 10.1.181.174     (2.65%)
+     # 2: 91.20.102.122   → 23.107.187.57    (1.75%)
+     # 3: 192.168.214.75  → 23.151.216.36    (1.37%)
+     # 4: 192.168.87.117  → 91.157.151.108   (1.16%)
+     # 5: 23.103.151.131  → 172.16.157.86    (1.01%)
+     # 6: 91.1.87.236     → 23.134.162.183   (0.91%)
+     # 7: 172.16.191.188  → 23.13.119.138    (0.83%)
+     # 8: 91.160.203.58   → 172.16.216.205   (0.76%)
+     # 9: 91.235.88.49    → 23.72.44.228     (0.71%)
+     #10: 192.168.58.170  → 192.168.83.82    (0.67%)
+
+  📈 Concentrazione traffico:
+     Top 10 flussi:  11.8%
+     Top 100 flussi: 36.8%
+  tx=1.403 rx=23.559 Mpps delivered=98.8%  queue cores busy mean=100% min=100% max=100%  other cores 105% total
+--- 1400 B at 0.523 Mpps in
+
+[ZipfProfile PPS] Configurazione:
+  • Numero flussi: 1,000
+  • Skew Zipf: 0.6
+  ✅ Creati 1,000 stream (PPS mode)
+
+  📊 Top 10 flussi (distribuzione Zipf):
+     # 1: 23.92.14.107    → 10.1.181.174     (2.65%)
+     # 2: 91.20.102.122   → 23.107.187.57    (1.75%)
+     # 3: 192.168.214.75  → 23.151.216.36    (1.37%)
+     # 4: 192.168.87.117  → 91.157.151.108   (1.16%)
+     # 5: 23.103.151.131  → 172.16.157.86    (1.01%)
+     # 6: 91.1.87.236     → 23.134.162.183   (0.91%)
+     # 7: 172.16.191.188  → 23.13.119.138    (0.83%)
+     # 8: 91.160.203.58   → 172.16.216.205   (0.76%)
+     # 9: 91.235.88.49    → 23.72.44.228     (0.71%)
+     #10: 192.168.58.170  → 192.168.83.82    (0.67%)
+
+  📈 Concentrazione traffico:
+     Top 10 flussi:  11.8%
+     Top 100 flussi: 36.8%
+  tx=0.528 rx=8.870 Mpps delivered=98.8%  queue cores busy mean=49% min=49% max=49%  other cores 105% total
+Program terminated.
+
+=== 1 cores | tc-clone | copies=1 ===
+Running command: sudo /home/vladimiro/XDP_CLONE-conext/microbenchmark/apps/tc-clone/tc_clone enp52s0f1np1 1
+Program ready
+--- 64 B at 1.173 Mpps in
+
+[ZipfProfile PPS] Configurazione:
+  • Numero flussi: 1,000
+  • Skew Zipf: 0.6
+  ✅ Creati 1,000 stream (PPS mode)
+
+  📊 Top 10 flussi (distribuzione Zipf):
+     # 1: 23.92.14.107    → 10.1.181.174     (2.65%)
+     # 2: 91.20.102.122   → 23.107.187.57    (1.75%)
+     # 3: 192.168.214.75  → 23.151.216.36    (1.37%)
+     # 4: 192.168.87.117  → 91.157.151.108   (1.16%)
+     # 5: 23.103.151.131  → 172.16.157.86    (1.01%)
+     # 6: 91.1.87.236     → 23.134.162.183   (0.91%)
+     # 7: 172.16.191.188  → 23.13.119.138    (0.83%)
+     # 8: 91.160.203.58   → 172.16.216.205   (0.76%)
+     # 9: 91.235.88.49    → 23.72.44.228     (0.71%)
+     #10: 192.168.58.170  → 192.168.83.82    (0.67%)
+
+  📈 Concentrazione traffico:
+     Top 10 flussi:  11.8%
+     Top 100 flussi: 36.8%
+  tx=1.182 rx=2.339 Mpps delivered=98.9%  queue cores busy mean=100% min=100% max=100%  other cores 9% total
+--- 1400 B at 1.055 Mpps in
+
+[ZipfProfile PPS] Configurazione:
+  • Numero flussi: 1,000
+  • Skew Zipf: 0.6
+  ✅ Creati 1,000 stream (PPS mode)
+
+  📊 Top 10 flussi (distribuzione Zipf):
+     # 1: 23.92.14.107    → 10.1.181.174     (2.65%)
+     # 2: 91.20.102.122   → 23.107.187.57    (1.75%)
+     # 3: 192.168.214.75  → 23.151.216.36    (1.37%)
+     # 4: 192.168.87.117  → 91.157.151.108   (1.16%)
+     # 5: 23.103.151.131  → 172.16.157.86    (1.01%)
+     # 6: 91.1.87.236     → 23.134.162.183   (0.91%)
+     # 7: 172.16.191.188  → 23.13.119.138    (0.83%)
+     # 8: 91.160.203.58   → 172.16.216.205   (0.76%)
+     # 9: 91.235.88.49    → 23.72.44.228     (0.71%)
+     #10: 192.168.58.170  → 192.168.83.82    (0.67%)
+
+  📈 Concentrazione traffico:
+     Top 10 flussi:  11.8%
+     Top 100 flussi: 36.8%
+  tx=1.062 rx=2.095 Mpps delivered=98.6%  queue cores busy mean=100% min=100% max=100%  other cores 8% total
+Program terminated.
+
+=== 1 cores | tc-clone | copies=4 ===
+Running command: sudo /home/vladimiro/XDP_CLONE-conext/microbenchmark/apps/tc-clone/tc_clone enp52s0f1np1 4
+Program ready
+--- 64 B at 0.433 Mpps in
+
+[ZipfProfile PPS] Configurazione:
+  • Numero flussi: 1,000
+  • Skew Zipf: 0.6
+  ✅ Creati 1,000 stream (PPS mode)
+
+  📊 Top 10 flussi (distribuzione Zipf):
+     # 1: 23.92.14.107    → 10.1.181.174     (2.65%)
+     # 2: 91.20.102.122   → 23.107.187.57    (1.75%)
+     # 3: 192.168.214.75  → 23.151.216.36    (1.37%)
+     # 4: 192.168.87.117  → 91.157.151.108   (1.16%)
+     # 5: 23.103.151.131  → 172.16.157.86    (1.01%)
+     # 6: 91.1.87.236     → 23.134.162.183   (0.91%)
+     # 7: 172.16.191.188  → 23.13.119.138    (0.83%)
+     # 8: 91.160.203.58   → 172.16.216.205   (0.76%)
+     # 9: 91.235.88.49    → 23.72.44.228     (0.71%)
+     #10: 192.168.58.170  → 192.168.83.82    (0.67%)
+
+  📈 Concentrazione traffico:
+     Top 10 flussi:  11.8%
+     Top 100 flussi: 36.8%
+  tx=0.436 rx=1.833 Mpps delivered=84.1%  queue cores busy mean=100% min=100% max=100%  other cores 8% total
+--- 1400 B at 0.315 Mpps in
+
+[ZipfProfile PPS] Configurazione:
+  • Numero flussi: 1,000
+  • Skew Zipf: 0.6
+  ✅ Creati 1,000 stream (PPS mode)
+
+  📊 Top 10 flussi (distribuzione Zipf):
+     # 1: 23.92.14.107    → 10.1.181.174     (2.65%)
+     # 2: 91.20.102.122   → 23.107.187.57    (1.75%)
+     # 3: 192.168.214.75  → 23.151.216.36    (1.37%)
+     # 4: 192.168.87.117  → 91.157.151.108   (1.16%)
+     # 5: 23.103.151.131  → 172.16.157.86    (1.01%)
+     # 6: 91.1.87.236     → 23.134.162.183   (0.91%)
+     # 7: 172.16.191.188  → 23.13.119.138    (0.83%)
+     # 8: 91.160.203.58   → 172.16.216.205   (0.76%)
+     # 9: 91.235.88.49    → 23.72.44.228     (0.71%)
+     #10: 192.168.58.170  → 192.168.83.82    (0.67%)
+
+  📈 Concentrazione traffico:
+     Top 10 flussi:  11.8%
+     Top 100 flussi: 36.8%
+  tx=0.317 rx=1.587 Mpps delivered=100.0%  queue cores busy mean=81% min=81% max=81%  other cores 4% total
+Program terminated.
+
+=== 1 cores | tc-clone | copies=16 ===
+Running command: sudo /home/vladimiro/XDP_CLONE-conext/microbenchmark/apps/tc-clone/tc_clone enp52s0f1np1 16
+Program ready
+--- 64 B at 0.126 Mpps in
+
+[ZipfProfile PPS] Configurazione:
+  • Numero flussi: 1,000
+  • Skew Zipf: 0.6
+  ✅ Creati 1,000 stream (PPS mode)
+
+  📊 Top 10 flussi (distribuzione Zipf):
+     # 1: 23.92.14.107    → 10.1.181.174     (2.65%)
+     # 2: 91.20.102.122   → 23.107.187.57    (1.75%)
+     # 3: 192.168.214.75  → 23.151.216.36    (1.37%)
+     # 4: 192.168.87.117  → 91.157.151.108   (1.16%)
+     # 5: 23.103.151.131  → 172.16.157.86    (1.01%)
+     # 6: 91.1.87.236     → 23.134.162.183   (0.91%)
+     # 7: 172.16.191.188  → 23.13.119.138    (0.83%)
+     # 8: 91.160.203.58   → 172.16.216.205   (0.76%)
+     # 9: 91.235.88.49    → 23.72.44.228     (0.71%)
+     #10: 192.168.58.170  → 192.168.83.82    (0.67%)
+
+  📈 Concentrazione traffico:
+     Top 10 flussi:  11.8%
+     Top 100 flussi: 36.8%
+  tx=0.127 rx=0.587 Mpps delivered=27.2%  queue cores busy mean=99% min=99% max=99%  other cores 4% total
+--- 1400 B at 0.079 Mpps in
+
+[ZipfProfile PPS] Configurazione:
+  • Numero flussi: 1,000
+  • Skew Zipf: 0.6
+  ✅ Creati 1,000 stream (PPS mode)
+
+  📊 Top 10 flussi (distribuzione Zipf):
+     # 1: 23.92.14.107    → 10.1.181.174     (2.65%)
+     # 2: 91.20.102.122   → 23.107.187.57    (1.75%)
+     # 3: 192.168.214.75  → 23.151.216.36    (1.37%)
+     # 4: 192.168.87.117  → 91.157.151.108   (1.16%)
+     # 5: 23.103.151.131  → 172.16.157.86    (1.01%)
+     # 6: 91.1.87.236     → 23.134.162.183   (0.91%)
+     # 7: 172.16.191.188  → 23.13.119.138    (0.83%)
+     # 8: 91.160.203.58   → 172.16.216.205   (0.76%)
+     # 9: 91.235.88.49    → 23.72.44.228     (0.71%)
+     #10: 192.168.58.170  → 192.168.83.82    (0.67%)
+
+  📈 Concentrazione traffico:
+     Top 10 flussi:  11.8%
+     Top 100 flussi: 36.8%
+  tx=0.079 rx=1.348 Mpps delivered=100.0%  queue cores busy mean=68% min=68% max=68%  other cores 3% total
+Program terminated.
+[harness] pinned to CPUs [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]
+[cores] 4 combined channels on CPUs 0-3, RSS equal 4, TX ring 32768
+
+=== 4 cores | xdp-clone | copies=1 ===
+Running command: sudo /home/vladimiro/XDP_CLONE-conext/microbenchmark/apps/xdp-clone/xdp_clone enp52s0f1np1 1
+Program ready
+--- 64 B at 16.944 Mpps in
+
+[ZipfProfile PPS] Configurazione:
+  • Numero flussi: 1,000
+  • Skew Zipf: 0.6
+  ✅ Creati 1,000 stream (PPS mode)
+
+  📊 Top 10 flussi (distribuzione Zipf):
+     # 1: 23.92.14.107    → 10.1.181.174     (2.65%)
+     # 2: 91.20.102.122   → 23.107.187.57    (1.75%)
+     # 3: 192.168.214.75  → 23.151.216.36    (1.37%)
+     # 4: 192.168.87.117  → 91.157.151.108   (1.16%)
+     # 5: 23.103.151.131  → 172.16.157.86    (1.01%)
+     # 6: 91.1.87.236     → 23.134.162.183   (0.91%)
+     # 7: 172.16.191.188  → 23.13.119.138    (0.83%)
+     # 8: 91.160.203.58   → 172.16.216.205   (0.76%)
+     # 9: 91.235.88.49    → 23.72.44.228     (0.71%)
+     #10: 192.168.58.170  → 192.168.83.82    (0.67%)
+
+  📈 Concentrazione traffico:
+     Top 10 flussi:  11.8%
+     Top 100 flussi: 36.8%
+  tx=17.150 rx=33.776 Mpps delivered=98.5%  queue cores busy mean=97% min=91% max=100%  other cores 106% total
+--- 1400 B at 4.340 Mpps in
+
+[ZipfProfile PPS] Configurazione:
+  • Numero flussi: 1,000
+  • Skew Zipf: 0.6
+  ✅ Creati 1,000 stream (PPS mode)
+
+  📊 Top 10 flussi (distribuzione Zipf):
+     # 1: 23.92.14.107    → 10.1.181.174     (2.65%)
+     # 2: 91.20.102.122   → 23.107.187.57    (1.75%)
+     # 3: 192.168.214.75  → 23.151.216.36    (1.37%)
+     # 4: 192.168.87.117  → 91.157.151.108   (1.16%)
+     # 5: 23.103.151.131  → 172.16.157.86    (1.01%)
+     # 6: 91.1.87.236     → 23.134.162.183   (0.91%)
+     # 7: 172.16.191.188  → 23.13.119.138    (0.83%)
+     # 8: 91.160.203.58   → 172.16.216.205   (0.76%)
+     # 9: 91.235.88.49    → 23.72.44.228     (0.71%)
+     #10: 192.168.58.170  → 192.168.83.82    (0.67%)
+
+  📈 Concentrazione traffico:
+     Top 10 flussi:  11.8%
+     Top 100 flussi: 36.8%
+  tx=4.389 rx=8.596 Mpps delivered=97.9%  queue cores busy mean=69% min=52% max=84%  other cores 105% total
+Program terminated.
+
+=== 4 cores | xdp-clone | copies=4 ===
+Running command: sudo /home/vladimiro/XDP_CLONE-conext/microbenchmark/apps/xdp-clone/xdp_clone enp52s0f1np1 4
+Program ready
+--- 64 B at 7.258 Mpps in
+
+[ZipfProfile PPS] Configurazione:
+  • Numero flussi: 1,000
+  • Skew Zipf: 0.6
+  ✅ Creati 1,000 stream (PPS mode)
+
+  📊 Top 10 flussi (distribuzione Zipf):
+     # 1: 23.92.14.107    → 10.1.181.174     (2.65%)
+     # 2: 91.20.102.122   → 23.107.187.57    (1.75%)
+     # 3: 192.168.214.75  → 23.151.216.36    (1.37%)
+     # 4: 192.168.87.117  → 91.157.151.108   (1.16%)
+     # 5: 23.103.151.131  → 172.16.157.86    (1.01%)
+     # 6: 91.1.87.236     → 23.134.162.183   (0.91%)
+     # 7: 172.16.191.188  → 23.13.119.138    (0.83%)
+     # 8: 91.160.203.58   → 172.16.216.205   (0.76%)
+     # 9: 91.235.88.49    → 23.72.44.228     (0.71%)
+     #10: 192.168.58.170  → 192.168.83.82    (0.67%)
+
+  📈 Concentrazione traffico:
+     Top 10 flussi:  11.8%
+     Top 100 flussi: 36.8%
+  tx=7.344 rx=36.689 Mpps delivered=99.9%  queue cores busy mean=96% min=89% max=100%  other cores 103% total
+--- 1400 B at 1.777 Mpps in
+
+[ZipfProfile PPS] Configurazione:
+  • Numero flussi: 1,000
+  • Skew Zipf: 0.6
+  ✅ Creati 1,000 stream (PPS mode)
+
+  📊 Top 10 flussi (distribuzione Zipf):
+     # 1: 23.92.14.107    → 10.1.181.174     (2.65%)
+     # 2: 91.20.102.122   → 23.107.187.57    (1.75%)
+     # 3: 192.168.214.75  → 23.151.216.36    (1.37%)
+     # 4: 192.168.87.117  → 91.157.151.108   (1.16%)
+     # 5: 23.103.151.131  → 172.16.157.86    (1.01%)
+     # 6: 91.1.87.236     → 23.134.162.183   (0.91%)
+     # 7: 172.16.191.188  → 23.13.119.138    (0.83%)
+     # 8: 91.160.203.58   → 172.16.216.205   (0.76%)
+     # 9: 91.235.88.49    → 23.72.44.228     (0.71%)
+     #10: 192.168.58.170  → 192.168.83.82    (0.67%)
+
+  📈 Concentrazione traffico:
+     Top 10 flussi:  11.8%
+     Top 100 flussi: 36.8%
+  tx=1.795 rx=8.789 Mpps delivered=97.9%  queue cores busy mean=73% min=56% max=88%  other cores 105% total
+Program terminated.
+
+=== 4 cores | xdp-clone | copies=16 ===
+Running command: sudo /home/vladimiro/XDP_CLONE-conext/microbenchmark/apps/xdp-clone/xdp_clone enp52s0f1np1 16
+Program ready
+--- 64 B at 1.279 Mpps in
+
+[ZipfProfile PPS] Configurazione:
+  • Numero flussi: 1,000
+  • Skew Zipf: 0.6
+  ✅ Creati 1,000 stream (PPS mode)
+
+  📊 Top 10 flussi (distribuzione Zipf):
+     # 1: 23.92.14.107    → 10.1.181.174     (2.65%)
+     # 2: 91.20.102.122   → 23.107.187.57    (1.75%)
+     # 3: 192.168.214.75  → 23.151.216.36    (1.37%)
+     # 4: 192.168.87.117  → 91.157.151.108   (1.16%)
+     # 5: 23.103.151.131  → 172.16.157.86    (1.01%)
+     # 6: 91.1.87.236     → 23.134.162.183   (0.91%)
+     # 7: 172.16.191.188  → 23.13.119.138    (0.83%)
+     # 8: 91.160.203.58   → 172.16.216.205   (0.76%)
+     # 9: 91.235.88.49    → 23.72.44.228     (0.71%)
+     #10: 192.168.58.170  → 192.168.83.82    (0.67%)
+
+  📈 Concentrazione traffico:
+     Top 10 flussi:  11.8%
+     Top 100 flussi: 36.8%
+  tx=1.295 rx=21.980 Mpps delivered=99.9%  queue cores busy mean=88% min=67% max=97%  other cores 109% total
+--- 1400 B at 0.524 Mpps in
+
+[ZipfProfile PPS] Configurazione:
+  • Numero flussi: 1,000
+  • Skew Zipf: 0.6
+  ✅ Creati 1,000 stream (PPS mode)
+
+  📊 Top 10 flussi (distribuzione Zipf):
+     # 1: 23.92.14.107    → 10.1.181.174     (2.65%)
+     # 2: 91.20.102.122   → 23.107.187.57    (1.75%)
+     # 3: 192.168.214.75  → 23.151.216.36    (1.37%)
+     # 4: 192.168.87.117  → 91.157.151.108   (1.16%)
+     # 5: 23.103.151.131  → 172.16.157.86    (1.01%)
+     # 6: 91.1.87.236     → 23.134.162.183   (0.91%)
+     # 7: 172.16.191.188  → 23.13.119.138    (0.83%)
+     # 8: 91.160.203.58   → 172.16.216.205   (0.76%)
+     # 9: 91.235.88.49    → 23.72.44.228     (0.71%)
+     #10: 192.168.58.170  → 192.168.83.82    (0.67%)
+
+  📈 Concentrazione traffico:
+     Top 10 flussi:  11.8%
+     Top 100 flussi: 36.8%
+  tx=0.531 rx=8.826 Mpps delivered=97.9%  queue cores busy mean=71% min=46% max=93%  other cores 109% total
+Program terminated.
+
+=== 4 cores | gather-xdp-clone | copies=1 ===
+Running command: sudo /home/vladimiro/XDP_CLONE-conext/microbenchmark/apps/gather-xdp-clone/gather_xdp_clone enp52s0f1np1 1
+Program ready
+--- 64 B at 23.689 Mpps in
+
+[ZipfProfile PPS] Configurazione:
+  • Numero flussi: 1,000
+  • Skew Zipf: 0.6
+  ✅ Creati 1,000 stream (PPS mode)
+
+  📊 Top 10 flussi (distribuzione Zipf):
+     # 1: 23.92.14.107    → 10.1.181.174     (2.65%)
+     # 2: 91.20.102.122   → 23.107.187.57    (1.75%)
+     # 3: 192.168.214.75  → 23.151.216.36    (1.37%)
+     # 4: 192.168.87.117  → 91.157.151.108   (1.16%)
+     # 5: 23.103.151.131  → 172.16.157.86    (1.01%)
+     # 6: 91.1.87.236     → 23.134.162.183   (0.91%)
+     # 7: 172.16.191.188  → 23.13.119.138    (0.83%)
+     # 8: 91.160.203.58   → 172.16.216.205   (0.76%)
+     # 9: 91.235.88.49    → 23.72.44.228     (0.71%)
+     #10: 192.168.58.170  → 192.168.83.82    (0.67%)
+
+  📈 Concentrazione traffico:
+     Top 10 flussi:  11.8%
+     Top 100 flussi: 36.8%
+  tx=23.994 rx=46.650 Mpps delivered=97.2%  queue cores busy mean=98% min=92% max=100%  other cores 110% total
+--- 1400 B at 4.446 Mpps in
+
+[ZipfProfile PPS] Configurazione:
+  • Numero flussi: 1,000
+  • Skew Zipf: 0.6
+  ✅ Creati 1,000 stream (PPS mode)
+
+  📊 Top 10 flussi (distribuzione Zipf):
+     # 1: 23.92.14.107    → 10.1.181.174     (2.65%)
+     # 2: 91.20.102.122   → 23.107.187.57    (1.75%)
+     # 3: 192.168.214.75  → 23.151.216.36    (1.37%)
+     # 4: 192.168.87.117  → 91.157.151.108   (1.16%)
+     # 5: 23.103.151.131  → 172.16.157.86    (1.01%)
+     # 6: 91.1.87.236     → 23.134.162.183   (0.91%)
+     # 7: 172.16.191.188  → 23.13.119.138    (0.83%)
+     # 8: 91.160.203.58   → 172.16.216.205   (0.76%)
+     # 9: 91.235.88.49    → 23.72.44.228     (0.71%)
+     #10: 192.168.58.170  → 192.168.83.82    (0.67%)
+
+  📈 Concentrazione traffico:
+     Top 10 flussi:  11.8%
+     Top 100 flussi: 36.8%
+  tx=4.492 rx=8.801 Mpps delivered=98.0%  queue cores busy mean=40% min=35% max=44%  other cores 106% total
+Program terminated.
+
+=== 4 cores | gather-xdp-clone | copies=4 ===
+Running command: sudo /home/vladimiro/XDP_CLONE-conext/microbenchmark/apps/gather-xdp-clone/gather_xdp_clone enp52s0f1np1 4
+Program ready
+--- 64 B at 11.073 Mpps in
+
+[ZipfProfile PPS] Configurazione:
+  • Numero flussi: 1,000
+  • Skew Zipf: 0.6
+  ✅ Creati 1,000 stream (PPS mode)
+
+  📊 Top 10 flussi (distribuzione Zipf):
+     # 1: 23.92.14.107    → 10.1.181.174     (2.65%)
+     # 2: 91.20.102.122   → 23.107.187.57    (1.75%)
+     # 3: 192.168.214.75  → 23.151.216.36    (1.37%)
+     # 4: 192.168.87.117  → 91.157.151.108   (1.16%)
+     # 5: 23.103.151.131  → 172.16.157.86    (1.01%)
+     # 6: 91.1.87.236     → 23.134.162.183   (0.91%)
+     # 7: 172.16.191.188  → 23.13.119.138    (0.83%)
+     # 8: 91.160.203.58   → 172.16.216.205   (0.76%)
+     # 9: 91.235.88.49    → 23.72.44.228     (0.71%)
+     #10: 192.168.58.170  → 192.168.83.82    (0.67%)
+
+  📈 Concentrazione traffico:
+     Top 10 flussi:  11.8%
+     Top 100 flussi: 36.8%
+  tx=11.208 rx=51.184 Mpps delivered=91.3%  queue cores busy mean=97% min=89% max=100%  other cores 104% total
+--- 1400 B at 1.781 Mpps in
+
+[ZipfProfile PPS] Configurazione:
+  • Numero flussi: 1,000
+  • Skew Zipf: 0.6
+  ✅ Creati 1,000 stream (PPS mode)
+
+  📊 Top 10 flussi (distribuzione Zipf):
+     # 1: 23.92.14.107    → 10.1.181.174     (2.65%)
+     # 2: 91.20.102.122   → 23.107.187.57    (1.75%)
+     # 3: 192.168.214.75  → 23.151.216.36    (1.37%)
+     # 4: 192.168.87.117  → 91.157.151.108   (1.16%)
+     # 5: 23.103.151.131  → 172.16.157.86    (1.01%)
+     # 6: 91.1.87.236     → 23.134.162.183   (0.91%)
+     # 7: 172.16.191.188  → 23.13.119.138    (0.83%)
+     # 8: 91.160.203.58   → 172.16.216.205   (0.76%)
+     # 9: 91.235.88.49    → 23.72.44.228     (0.71%)
+     #10: 192.168.58.170  → 192.168.83.82    (0.67%)
+
+  📈 Concentrazione traffico:
+     Top 10 flussi:  11.8%
+     Top 100 flussi: 36.8%
+  tx=1.800 rx=8.806 Mpps delivered=97.9%  queue cores busy mean=40% min=38% max=42%  other cores 103% total
+Program terminated.
+
+=== 4 cores | gather-xdp-clone | copies=16 ===
+Running command: sudo /home/vladimiro/XDP_CLONE-conext/microbenchmark/apps/gather-xdp-clone/gather_xdp_clone enp52s0f1np1 16
+Program ready
+--- 64 B at 2.596 Mpps in
+
+[ZipfProfile PPS] Configurazione:
+  • Numero flussi: 1,000
+  • Skew Zipf: 0.6
+  ✅ Creati 1,000 stream (PPS mode)
+
+  📊 Top 10 flussi (distribuzione Zipf):
+     # 1: 23.92.14.107    → 10.1.181.174     (2.65%)
+     # 2: 91.20.102.122   → 23.107.187.57    (1.75%)
+     # 3: 192.168.214.75  → 23.151.216.36    (1.37%)
+     # 4: 192.168.87.117  → 91.157.151.108   (1.16%)
+     # 5: 23.103.151.131  → 172.16.157.86    (1.01%)
+     # 6: 91.1.87.236     → 23.134.162.183   (0.91%)
+     # 7: 172.16.191.188  → 23.13.119.138    (0.83%)
+     # 8: 91.160.203.58   → 172.16.216.205   (0.76%)
+     # 9: 91.235.88.49    → 23.72.44.228     (0.71%)
+     #10: 192.168.58.170  → 192.168.83.82    (0.67%)
+
+  📈 Concentrazione traffico:
+     Top 10 flussi:  11.8%
+     Top 100 flussi: 36.8%
+  tx=2.625 rx=44.629 Mpps delivered=100.0%  queue cores busy mean=76% min=72% max=79%  other cores 105% total
+--- 1400 B at 0.523 Mpps in
+
+[ZipfProfile PPS] Configurazione:
+  • Numero flussi: 1,000
+  • Skew Zipf: 0.6
+  ✅ Creati 1,000 stream (PPS mode)
+
+  📊 Top 10 flussi (distribuzione Zipf):
+     # 1: 23.92.14.107    → 10.1.181.174     (2.65%)
+     # 2: 91.20.102.122   → 23.107.187.57    (1.75%)
+     # 3: 192.168.214.75  → 23.151.216.36    (1.37%)
+     # 4: 192.168.87.117  → 91.157.151.108   (1.16%)
+     # 5: 23.103.151.131  → 172.16.157.86    (1.01%)
+     # 6: 91.1.87.236     → 23.134.162.183   (0.91%)
+     # 7: 172.16.191.188  → 23.13.119.138    (0.83%)
+     # 8: 91.160.203.58   → 172.16.216.205   (0.76%)
+     # 9: 91.235.88.49    → 23.72.44.228     (0.71%)
+     #10: 192.168.58.170  → 192.168.83.82    (0.67%)
+
+  📈 Concentrazione traffico:
+     Top 10 flussi:  11.8%
+     Top 100 flussi: 36.8%
+  tx=0.528 rx=8.805 Mpps delivered=98.1%  queue cores busy mean=28% min=27% max=29%  other cores 104% total
+Program terminated.
+
+=== 4 cores | xdp-bpf-f-broadcast | copies=1 ===
+Running command: sudo /home/vladimiro/XDP_CLONE-conext/microbenchmark/apps/xdp-bpf-f-broadcast/xdp_bpf_f_broadcast enp52s0f1np1 1
+Program ready
+--- 64 B at 10.224 Mpps in
+
+[ZipfProfile PPS] Configurazione:
+  • Numero flussi: 1,000
+  • Skew Zipf: 0.6
+  ✅ Creati 1,000 stream (PPS mode)
+
+  📊 Top 10 flussi (distribuzione Zipf):
+     # 1: 23.92.14.107    → 10.1.181.174     (2.65%)
+     # 2: 91.20.102.122   → 23.107.187.57    (1.75%)
+     # 3: 192.168.214.75  → 23.151.216.36    (1.37%)
+     # 4: 192.168.87.117  → 91.157.151.108   (1.16%)
+     # 5: 23.103.151.131  → 172.16.157.86    (1.01%)
+     # 6: 91.1.87.236     → 23.134.162.183   (0.91%)
+     # 7: 172.16.191.188  → 23.13.119.138    (0.83%)
+     # 8: 91.160.203.58   → 172.16.216.205   (0.76%)
+     # 9: 91.235.88.49    → 23.72.44.228     (0.71%)
+     #10: 192.168.58.170  → 192.168.83.82    (0.67%)
+
+  📈 Concentrazione traffico:
+     Top 10 flussi:  11.8%
+     Top 100 flussi: 36.8%
+  tx=10.326 rx=20.314 Mpps delivered=98.4%  queue cores busy mean=99% min=98% max=100%  other cores 14% total
+--- 1400 B at 4.379 Mpps in
+
+[ZipfProfile PPS] Configurazione:
+  • Numero flussi: 1,000
+  • Skew Zipf: 0.6
+  ✅ Creati 1,000 stream (PPS mode)
+
+  📊 Top 10 flussi (distribuzione Zipf):
+     # 1: 23.92.14.107    → 10.1.181.174     (2.65%)
+     # 2: 91.20.102.122   → 23.107.187.57    (1.75%)
+     # 3: 192.168.214.75  → 23.151.216.36    (1.37%)
+     # 4: 192.168.87.117  → 91.157.151.108   (1.16%)
+     # 5: 23.103.151.131  → 172.16.157.86    (1.01%)
+     # 6: 91.1.87.236     → 23.134.162.183   (0.91%)
+     # 7: 172.16.191.188  → 23.13.119.138    (0.83%)
+     # 8: 91.160.203.58   → 172.16.216.205   (0.76%)
+     # 9: 91.235.88.49    → 23.72.44.228     (0.71%)
+     #10: 192.168.58.170  → 192.168.83.82    (0.67%)
+
+  📈 Concentrazione traffico:
+     Top 10 flussi:  11.8%
+     Top 100 flussi: 36.8%
+  tx=4.416 rx=8.661 Mpps delivered=98.1%  queue cores busy mean=86% min=70% max=100%  other cores 9% total
+Program terminated.
+
+=== 4 cores | xdp-bpf-f-broadcast | copies=4 ===
+Running command: sudo /home/vladimiro/XDP_CLONE-conext/microbenchmark/apps/xdp-bpf-f-broadcast/xdp_bpf_f_broadcast enp52s0f1np1 4
+Program ready
+--- 64 B at 3.383 Mpps in
+
+[ZipfProfile PPS] Configurazione:
+  • Numero flussi: 1,000
+  • Skew Zipf: 0.6
+  ✅ Creati 1,000 stream (PPS mode)
+
+  📊 Top 10 flussi (distribuzione Zipf):
+     # 1: 23.92.14.107    → 10.1.181.174     (2.65%)
+     # 2: 91.20.102.122   → 23.107.187.57    (1.75%)
+     # 3: 192.168.214.75  → 23.151.216.36    (1.37%)
+     # 4: 192.168.87.117  → 91.157.151.108   (1.16%)
+     # 5: 23.103.151.131  → 172.16.157.86    (1.01%)
+     # 6: 91.1.87.236     → 23.134.162.183   (0.91%)
+     # 7: 172.16.191.188  → 23.13.119.138    (0.83%)
+     # 8: 91.160.203.58   → 172.16.216.205   (0.76%)
+     # 9: 91.235.88.49    → 23.72.44.228     (0.71%)
+     #10: 192.168.58.170  → 192.168.83.82    (0.67%)
+
+  📈 Concentrazione traffico:
+     Top 10 flussi:  11.8%
+     Top 100 flussi: 36.8%
+  tx=3.414 rx=16.856 Mpps delivered=98.7%  queue cores busy mean=98% min=94% max=100%  other cores 7% total
+--- 1400 B at 1.775 Mpps in
+
+[ZipfProfile PPS] Configurazione:
+  • Numero flussi: 1,000
+  • Skew Zipf: 0.6
+  ✅ Creati 1,000 stream (PPS mode)
+
+  📊 Top 10 flussi (distribuzione Zipf):
+     # 1: 23.92.14.107    → 10.1.181.174     (2.65%)
+     # 2: 91.20.102.122   → 23.107.187.57    (1.75%)
+     # 3: 192.168.214.75  → 23.151.216.36    (1.37%)
+     # 4: 192.168.87.117  → 91.157.151.108   (1.16%)
+     # 5: 23.103.151.131  → 172.16.157.86    (1.01%)
+     # 6: 91.1.87.236     → 23.134.162.183   (0.91%)
+     # 7: 172.16.191.188  → 23.13.119.138    (0.83%)
+     # 8: 91.160.203.58   → 172.16.216.205   (0.76%)
+     # 9: 91.235.88.49    → 23.72.44.228     (0.71%)
+     #10: 192.168.58.170  → 192.168.83.82    (0.67%)
+
+  📈 Concentrazione traffico:
+     Top 10 flussi:  11.8%
+     Top 100 flussi: 36.8%
+  tx=1.790 rx=8.822 Mpps delivered=98.6%  queue cores busy mean=87% min=71% max=100%  other cores 8% total
+Program terminated.
+
+=== 4 cores | xdp-bpf-f-broadcast | copies=16 ===
+Running command: sudo /home/vladimiro/XDP_CLONE-conext/microbenchmark/apps/xdp-bpf-f-broadcast/xdp_bpf_f_broadcast enp52s0f1np1 16
+Program ready
+--- 64 B at 0.695 Mpps in
+
+[ZipfProfile PPS] Configurazione:
+  • Numero flussi: 1,000
+  • Skew Zipf: 0.6
+  ✅ Creati 1,000 stream (PPS mode)
+
+  📊 Top 10 flussi (distribuzione Zipf):
+     # 1: 23.92.14.107    → 10.1.181.174     (2.65%)
+     # 2: 91.20.102.122   → 23.107.187.57    (1.75%)
+     # 3: 192.168.214.75  → 23.151.216.36    (1.37%)
+     # 4: 192.168.87.117  → 91.157.151.108   (1.16%)
+     # 5: 23.103.151.131  → 172.16.157.86    (1.01%)
+     # 6: 91.1.87.236     → 23.134.162.183   (0.91%)
+     # 7: 172.16.191.188  → 23.13.119.138    (0.83%)
+     # 8: 91.160.203.58   → 172.16.216.205   (0.76%)
+     # 9: 91.235.88.49    → 23.72.44.228     (0.71%)
+     #10: 192.168.58.170  → 192.168.83.82    (0.67%)
+
+  📈 Concentrazione traffico:
+     Top 10 flussi:  11.8%
+     Top 100 flussi: 36.8%
+  tx=0.701 rx=11.924 Mpps delivered=100.0%  queue cores busy mean=80% min=71% max=87%  other cores 9% total
+--- 1400 B at 0.523 Mpps in
+
+[ZipfProfile PPS] Configurazione:
+  • Numero flussi: 1,000
+  • Skew Zipf: 0.6
+  ✅ Creati 1,000 stream (PPS mode)
+
+  📊 Top 10 flussi (distribuzione Zipf):
+     # 1: 23.92.14.107    → 10.1.181.174     (2.65%)
+     # 2: 91.20.102.122   → 23.107.187.57    (1.75%)
+     # 3: 192.168.214.75  → 23.151.216.36    (1.37%)
+     # 4: 192.168.87.117  → 91.157.151.108   (1.16%)
+     # 5: 23.103.151.131  → 172.16.157.86    (1.01%)
+     # 6: 91.1.87.236     → 23.134.162.183   (0.91%)
+     # 7: 172.16.191.188  → 23.13.119.138    (0.83%)
+     # 8: 91.160.203.58   → 172.16.216.205   (0.76%)
+     # 9: 91.235.88.49    → 23.72.44.228     (0.71%)
+     #10: 192.168.58.170  → 192.168.83.82    (0.67%)
+
+  📈 Concentrazione traffico:
+     Top 10 flussi:  11.8%
+     Top 100 flussi: 36.8%
+  tx=0.529 rx=8.879 Mpps delivered=98.8%  queue cores busy mean=91% min=74% max=100%  other cores 5% total
+Program terminated.
+
+=== 4 cores | inline-xdp-clone | copies=1 ===
+Running command: sudo /home/vladimiro/XDP_CLONE-conext/microbenchmark/apps/inline-xdp-clone/inline_xdp_clone enp52s0f1np1 1
+Program ready
+--- 64 B at 26.970 Mpps in
+
+[ZipfProfile PPS] Configurazione:
+  • Numero flussi: 1,000
+  • Skew Zipf: 0.6
+  ✅ Creati 1,000 stream (PPS mode)
+
+  📊 Top 10 flussi (distribuzione Zipf):
+     # 1: 23.92.14.107    → 10.1.181.174     (2.65%)
+     # 2: 91.20.102.122   → 23.107.187.57    (1.75%)
+     # 3: 192.168.214.75  → 23.151.216.36    (1.37%)
+     # 4: 192.168.87.117  → 91.157.151.108   (1.16%)
+     # 5: 23.103.151.131  → 172.16.157.86    (1.01%)
+     # 6: 91.1.87.236     → 23.134.162.183   (0.91%)
+     # 7: 172.16.191.188  → 23.13.119.138    (0.83%)
+     # 8: 91.160.203.58   → 172.16.216.205   (0.76%)
+     # 9: 91.235.88.49    → 23.72.44.228     (0.71%)
+     #10: 192.168.58.170  → 192.168.83.82    (0.67%)
+
+  📈 Concentrazione traffico:
+     Top 10 flussi:  11.8%
+     Top 100 flussi: 36.8%
+  tx=27.300 rx=53.882 Mpps delivered=98.7%  queue cores busy mean=98% min=92% max=100%  other cores 104% total
+--- 1400 B at 4.439 Mpps in
+
+[ZipfProfile PPS] Configurazione:
+  • Numero flussi: 1,000
+  • Skew Zipf: 0.6
+  ✅ Creati 1,000 stream (PPS mode)
+
+  📊 Top 10 flussi (distribuzione Zipf):
+     # 1: 23.92.14.107    → 10.1.181.174     (2.65%)
+     # 2: 91.20.102.122   → 23.107.187.57    (1.75%)
+     # 3: 192.168.214.75  → 23.151.216.36    (1.37%)
+     # 4: 192.168.87.117  → 91.157.151.108   (1.16%)
+     # 5: 23.103.151.131  → 172.16.157.86    (1.01%)
+     # 6: 91.1.87.236     → 23.134.162.183   (0.91%)
+     # 7: 172.16.191.188  → 23.13.119.138    (0.83%)
+     # 8: 91.160.203.58   → 172.16.216.205   (0.76%)
+     # 9: 91.235.88.49    → 23.72.44.228     (0.71%)
+     #10: 192.168.58.170  → 192.168.83.82    (0.67%)
+
+  📈 Concentrazione traffico:
+     Top 10 flussi:  11.8%
+     Top 100 flussi: 36.8%
+  tx=4.486 rx=8.881 Mpps delivered=99.0%  queue cores busy mean=38% min=33% max=42%  other cores 104% total
+Program terminated.
+
+=== 4 cores | inline-xdp-clone | copies=4 ===
+Running command: sudo /home/vladimiro/XDP_CLONE-conext/microbenchmark/apps/inline-xdp-clone/inline_xdp_clone enp52s0f1np1 4
+Program ready
+--- 64 B at 10.002 Mpps in
+
+[ZipfProfile PPS] Configurazione:
+  • Numero flussi: 1,000
+  • Skew Zipf: 0.6
+  ✅ Creati 1,000 stream (PPS mode)
+
+  📊 Top 10 flussi (distribuzione Zipf):
+     # 1: 23.92.14.107    → 10.1.181.174     (2.65%)
+     # 2: 91.20.102.122   → 23.107.187.57    (1.75%)
+     # 3: 192.168.214.75  → 23.151.216.36    (1.37%)
+     # 4: 192.168.87.117  → 91.157.151.108   (1.16%)
+     # 5: 23.103.151.131  → 172.16.157.86    (1.01%)
+     # 6: 91.1.87.236     → 23.134.162.183   (0.91%)
+     # 7: 172.16.191.188  → 23.13.119.138    (0.83%)
+     # 8: 91.160.203.58   → 172.16.216.205   (0.76%)
+     # 9: 91.235.88.49    → 23.72.44.228     (0.71%)
+     #10: 192.168.58.170  → 192.168.83.82    (0.67%)
+
+  📈 Concentrazione traffico:
+     Top 10 flussi:  11.8%
+     Top 100 flussi: 36.8%
+  tx=10.102 rx=50.510 Mpps delivered=100.0%  queue cores busy mean=73% min=66% max=77%  other cores 106% total
+--- 1400 B at 1.779 Mpps in
+
+[ZipfProfile PPS] Configurazione:
+  • Numero flussi: 1,000
+  • Skew Zipf: 0.6
+  ✅ Creati 1,000 stream (PPS mode)
+
+  📊 Top 10 flussi (distribuzione Zipf):
+     # 1: 23.92.14.107    → 10.1.181.174     (2.65%)
+     # 2: 91.20.102.122   → 23.107.187.57    (1.75%)
+     # 3: 192.168.214.75  → 23.151.216.36    (1.37%)
+     # 4: 192.168.87.117  → 91.157.151.108   (1.16%)
+     # 5: 23.103.151.131  → 172.16.157.86    (1.01%)
+     # 6: 91.1.87.236     → 23.134.162.183   (0.91%)
+     # 7: 172.16.191.188  → 23.13.119.138    (0.83%)
+     # 8: 91.160.203.58   → 172.16.216.205   (0.76%)
+     # 9: 91.235.88.49    → 23.72.44.228     (0.71%)
+     #10: 192.168.58.170  → 192.168.83.82    (0.67%)
+
+  📈 Concentrazione traffico:
+     Top 10 flussi:  11.8%
+     Top 100 flussi: 36.8%
+  tx=1.796 rx=8.874 Mpps delivered=98.8%  queue cores busy mean=40% min=38% max=42%  other cores 107% total
+Program terminated.
+
+=== 4 cores | inline-xdp-clone | copies=16 ===
+Running command: sudo /home/vladimiro/XDP_CLONE-conext/microbenchmark/apps/inline-xdp-clone/inline_xdp_clone enp52s0f1np1 16
+Program ready
+--- 64 B at 2.615 Mpps in
+
+[ZipfProfile PPS] Configurazione:
+  • Numero flussi: 1,000
+  • Skew Zipf: 0.6
+  ✅ Creati 1,000 stream (PPS mode)
+
+  📊 Top 10 flussi (distribuzione Zipf):
+     # 1: 23.92.14.107    → 10.1.181.174     (2.65%)
+     # 2: 91.20.102.122   → 23.107.187.57    (1.75%)
+     # 3: 192.168.214.75  → 23.151.216.36    (1.37%)
+     # 4: 192.168.87.117  → 91.157.151.108   (1.16%)
+     # 5: 23.103.151.131  → 172.16.157.86    (1.01%)
+     # 6: 91.1.87.236     → 23.134.162.183   (0.91%)
+     # 7: 172.16.191.188  → 23.13.119.138    (0.83%)
+     # 8: 91.160.203.58   → 172.16.216.205   (0.76%)
+     # 9: 91.235.88.49    → 23.72.44.228     (0.71%)
+     #10: 192.168.58.170  → 192.168.83.82    (0.67%)
+
+  📈 Concentrazione traffico:
+     Top 10 flussi:  11.8%
+     Top 100 flussi: 36.8%
+  tx=2.646 rx=44.406 Mpps delivered=98.7%  queue cores busy mean=69% min=66% max=72%  other cores 109% total
+--- 1400 B at 0.524 Mpps in
+
+[ZipfProfile PPS] Configurazione:
+  • Numero flussi: 1,000
+  • Skew Zipf: 0.6
+  ✅ Creati 1,000 stream (PPS mode)
+
+  📊 Top 10 flussi (distribuzione Zipf):
+     # 1: 23.92.14.107    → 10.1.181.174     (2.65%)
+     # 2: 91.20.102.122   → 23.107.187.57    (1.75%)
+     # 3: 192.168.214.75  → 23.151.216.36    (1.37%)
+     # 4: 192.168.87.117  → 91.157.151.108   (1.16%)
+     # 5: 23.103.151.131  → 172.16.157.86    (1.01%)
+     # 6: 91.1.87.236     → 23.134.162.183   (0.91%)
+     # 7: 172.16.191.188  → 23.13.119.138    (0.83%)
+     # 8: 91.160.203.58   → 172.16.216.205   (0.76%)
+     # 9: 91.235.88.49    → 23.72.44.228     (0.71%)
+     #10: 192.168.58.170  → 192.168.83.82    (0.67%)
+
+  📈 Concentrazione traffico:
+     Top 10 flussi:  11.8%
+     Top 100 flussi: 36.8%
+  tx=0.529 rx=8.870 Mpps delivered=98.6%  queue cores busy mean=25% min=24% max=26%  other cores 107% total
+Program terminated.
+
+=== 4 cores | tc-clone | copies=1 ===
+Running command: sudo /home/vladimiro/XDP_CLONE-conext/microbenchmark/apps/tc-clone/tc_clone enp52s0f1np1 1
+Program ready
+--- 64 B at 3.833 Mpps in
+
+[ZipfProfile PPS] Configurazione:
+  • Numero flussi: 1,000
+  • Skew Zipf: 0.6
+  ✅ Creati 1,000 stream (PPS mode)
+
+  📊 Top 10 flussi (distribuzione Zipf):
+     # 1: 23.92.14.107    → 10.1.181.174     (2.65%)
+     # 2: 91.20.102.122   → 23.107.187.57    (1.75%)
+     # 3: 192.168.214.75  → 23.151.216.36    (1.37%)
+     # 4: 192.168.87.117  → 91.157.151.108   (1.16%)
+     # 5: 23.103.151.131  → 172.16.157.86    (1.01%)
+     # 6: 91.1.87.236     → 23.134.162.183   (0.91%)
+     # 7: 172.16.191.188  → 23.13.119.138    (0.83%)
+     # 8: 91.160.203.58   → 172.16.216.205   (0.76%)
+     # 9: 91.235.88.49    → 23.72.44.228     (0.71%)
+     #10: 192.168.58.170  → 192.168.83.82    (0.67%)
+
+  📈 Concentrazione traffico:
+     Top 10 flussi:  11.8%
+     Top 100 flussi: 36.8%
+  tx=3.873 rx=7.596 Mpps delivered=98.0%  queue cores busy mean=95% min=87% max=100%  other cores 4% total
+--- 1400 B at 3.534 Mpps in
+
+[ZipfProfile PPS] Configurazione:
+  • Numero flussi: 1,000
+  • Skew Zipf: 0.6
+  ✅ Creati 1,000 stream (PPS mode)
+
+  📊 Top 10 flussi (distribuzione Zipf):
+     # 1: 23.92.14.107    → 10.1.181.174     (2.65%)
+     # 2: 91.20.102.122   → 23.107.187.57    (1.75%)
+     # 3: 192.168.214.75  → 23.151.216.36    (1.37%)
+     # 4: 192.168.87.117  → 91.157.151.108   (1.16%)
+     # 5: 23.103.151.131  → 172.16.157.86    (1.01%)
+     # 6: 91.1.87.236     → 23.134.162.183   (0.91%)
+     # 7: 172.16.191.188  → 23.13.119.138    (0.83%)
+     # 8: 91.160.203.58   → 172.16.216.205   (0.76%)
+     # 9: 91.235.88.49    → 23.72.44.228     (0.71%)
+     #10: 192.168.58.170  → 192.168.83.82    (0.67%)
+
+  📈 Concentrazione traffico:
+     Top 10 flussi:  11.8%
+     Top 100 flussi: 36.8%
+  tx=3.560 rx=6.713 Mpps delivered=94.3%  queue cores busy mean=96% min=85% max=100%  other cores 4% total
+Program terminated.
+
+=== 4 cores | tc-clone | copies=4 ===
+Running command: sudo /home/vladimiro/XDP_CLONE-conext/microbenchmark/apps/tc-clone/tc_clone enp52s0f1np1 4
+Program ready
+--- 64 B at 1.183 Mpps in
+
+[ZipfProfile PPS] Configurazione:
+  • Numero flussi: 1,000
+  • Skew Zipf: 0.6
+  ✅ Creati 1,000 stream (PPS mode)
+
+  📊 Top 10 flussi (distribuzione Zipf):
+     # 1: 23.92.14.107    → 10.1.181.174     (2.65%)
+     # 2: 91.20.102.122   → 23.107.187.57    (1.75%)
+     # 3: 192.168.214.75  → 23.151.216.36    (1.37%)
+     # 4: 192.168.87.117  → 91.157.151.108   (1.16%)
+     # 5: 23.103.151.131  → 172.16.157.86    (1.01%)
+     # 6: 91.1.87.236     → 23.134.162.183   (0.91%)
+     # 7: 172.16.191.188  → 23.13.119.138    (0.83%)
+     # 8: 91.160.203.58   → 172.16.216.205   (0.76%)
+     # 9: 91.235.88.49    → 23.72.44.228     (0.71%)
+     #10: 192.168.58.170  → 192.168.83.82    (0.67%)
+
+  📈 Concentrazione traffico:
+     Top 10 flussi:  11.8%
+     Top 100 flussi: 36.8%
+  tx=1.192 rx=5.959 Mpps delivered=100.0%  queue cores busy mean=77% min=68% max=82%  other cores 4% total
+--- 1400 B at 0.883 Mpps in
+
+[ZipfProfile PPS] Configurazione:
+  • Numero flussi: 1,000
+  • Skew Zipf: 0.6
+  ✅ Creati 1,000 stream (PPS mode)
+
+  📊 Top 10 flussi (distribuzione Zipf):
+     # 1: 23.92.14.107    → 10.1.181.174     (2.65%)
+     # 2: 91.20.102.122   → 23.107.187.57    (1.75%)
+     # 3: 192.168.214.75  → 23.151.216.36    (1.37%)
+     # 4: 192.168.87.117  → 91.157.151.108   (1.16%)
+     # 5: 23.103.151.131  → 172.16.157.86    (1.01%)
+     # 6: 91.1.87.236     → 23.134.162.183   (0.91%)
+     # 7: 172.16.191.188  → 23.13.119.138    (0.83%)
+     # 8: 91.160.203.58   → 172.16.216.205   (0.76%)
+     # 9: 91.235.88.49    → 23.72.44.228     (0.71%)
+     #10: 192.168.58.170  → 192.168.83.82    (0.67%)
+
+  📈 Concentrazione traffico:
+     Top 10 flussi:  11.8%
+     Top 100 flussi: 36.8%
+  tx=0.889 rx=4.447 Mpps delivered=100.0%  queue cores busy mean=73% min=65% max=77%  other cores 4% total
+Program terminated.
+
+=== 4 cores | tc-clone | copies=16 ===
+Running command: sudo /home/vladimiro/XDP_CLONE-conext/microbenchmark/apps/tc-clone/tc_clone enp52s0f1np1 16
+Program ready
+--- 64 B at 0.347 Mpps in
+
+[ZipfProfile PPS] Configurazione:
+  • Numero flussi: 1,000
+  • Skew Zipf: 0.6
+  ✅ Creati 1,000 stream (PPS mode)
+
+  📊 Top 10 flussi (distribuzione Zipf):
+     # 1: 23.92.14.107    → 10.1.181.174     (2.65%)
+     # 2: 91.20.102.122   → 23.107.187.57    (1.75%)
+     # 3: 192.168.214.75  → 23.151.216.36    (1.37%)
+     # 4: 192.168.87.117  → 91.157.151.108   (1.16%)
+     # 5: 23.103.151.131  → 172.16.157.86    (1.01%)
+     # 6: 91.1.87.236     → 23.134.162.183   (0.91%)
+     # 7: 172.16.191.188  → 23.13.119.138    (0.83%)
+     # 8: 91.160.203.58   → 172.16.216.205   (0.76%)
+     # 9: 91.235.88.49    → 23.72.44.228     (0.71%)
+     #10: 192.168.58.170  → 192.168.83.82    (0.67%)
+
+  📈 Concentrazione traffico:
+     Top 10 flussi:  11.8%
+     Top 100 flussi: 36.8%
+  tx=0.349 rx=5.941 Mpps delivered=100.0%  queue cores busy mean=75% min=67% max=80%  other cores 8% total
+--- 1400 B at 0.229 Mpps in
+
+[ZipfProfile PPS] Configurazione:
+  • Numero flussi: 1,000
+  • Skew Zipf: 0.6
+  ✅ Creati 1,000 stream (PPS mode)
+
+  📊 Top 10 flussi (distribuzione Zipf):
+     # 1: 23.92.14.107    → 10.1.181.174     (2.65%)
+     # 2: 91.20.102.122   → 23.107.187.57    (1.75%)
+     # 3: 192.168.214.75  → 23.151.216.36    (1.37%)
+     # 4: 192.168.87.117  → 91.157.151.108   (1.16%)
+     # 5: 23.103.151.131  → 172.16.157.86    (1.01%)
+     # 6: 91.1.87.236     → 23.134.162.183   (0.91%)
+     # 7: 172.16.191.188  → 23.13.119.138    (0.83%)
+     # 8: 91.160.203.58   → 172.16.216.205   (0.76%)
+     # 9: 91.235.88.49    → 23.72.44.228     (0.71%)
+     #10: 192.168.58.170  → 192.168.83.82    (0.67%)
+
+  📈 Concentrazione traffico:
+     Top 10 flussi:  11.8%
+     Top 100 flussi: 36.8%
+  tx=0.230 rx=3.915 Mpps delivered=100.0%  queue cores busy mean=65% min=58% max=69%  other cores 8% total
+Program terminated.
+[harness] pinned to CPUs [8, 9, 10, 11, 12, 13, 14, 15, 24, 25, 26, 27, 28, 29, 30, 31]
+[cores] 8 combined channels on CPUs 0-7, RSS equal 8, TX ring 32768
+
+=== 8 cores | xdp-clone | copies=1 ===
+Running command: sudo /home/vladimiro/XDP_CLONE-conext/microbenchmark/apps/xdp-clone/xdp_clone enp52s0f1np1 1
+Program ready
+--- 64 B at 24.348 Mpps in
+
+[ZipfProfile PPS] Configurazione:
+  • Numero flussi: 1,000
+  • Skew Zipf: 0.6
+  ✅ Creati 1,000 stream (PPS mode)
+
+  📊 Top 10 flussi (distribuzione Zipf):
+     # 1: 23.92.14.107    → 10.1.181.174     (2.65%)
+     # 2: 91.20.102.122   → 23.107.187.57    (1.75%)
+     # 3: 192.168.214.75  → 23.151.216.36    (1.37%)
+     # 4: 192.168.87.117  → 91.157.151.108   (1.16%)
+     # 5: 23.103.151.131  → 172.16.157.86    (1.01%)
+     # 6: 91.1.87.236     → 23.134.162.183   (0.91%)
+     # 7: 172.16.191.188  → 23.13.119.138    (0.83%)
+     # 8: 91.160.203.58   → 172.16.216.205   (0.76%)
+     # 9: 91.235.88.49    → 23.72.44.228     (0.71%)
+     #10: 192.168.58.170  → 192.168.83.82    (0.67%)
+
+  📈 Concentrazione traffico:
+     Top 10 flussi:  11.8%
+     Top 100 flussi: 36.8%
+  tx=24.626 rx=48.716 Mpps delivered=98.9%  queue cores busy mean=82% min=69% max=100%  other cores 105% total
+--- 1400 B at 4.400 Mpps in
+
+[ZipfProfile PPS] Configurazione:
+  • Numero flussi: 1,000
+  • Skew Zipf: 0.6
+  ✅ Creati 1,000 stream (PPS mode)
+
+  📊 Top 10 flussi (distribuzione Zipf):
+     # 1: 23.92.14.107    → 10.1.181.174     (2.65%)
+     # 2: 91.20.102.122   → 23.107.187.57    (1.75%)
+     # 3: 192.168.214.75  → 23.151.216.36    (1.37%)
+     # 4: 192.168.87.117  → 91.157.151.108   (1.16%)
+     # 5: 23.103.151.131  → 172.16.157.86    (1.01%)
+     # 6: 91.1.87.236     → 23.134.162.183   (0.91%)
+     # 7: 172.16.191.188  → 23.13.119.138    (0.83%)
+     # 8: 91.160.203.58   → 172.16.216.205   (0.76%)
+     # 9: 91.235.88.49    → 23.72.44.228     (0.71%)
+     #10: 192.168.58.170  → 192.168.83.82    (0.67%)
+
+  📈 Concentrazione traffico:
+     Top 10 flussi:  11.8%
+     Top 100 flussi: 36.8%
+  tx=4.455 rx=8.749 Mpps delivered=98.2%  queue cores busy mean=43% min=39% max=60%  other cores 113% total
+Program terminated.
+
+=== 8 cores | xdp-clone | copies=4 ===
+Running command: sudo /home/vladimiro/XDP_CLONE-conext/microbenchmark/apps/xdp-clone/xdp_clone enp52s0f1np1 4
+Program ready
+--- 64 B at 9.880 Mpps in
+
+[ZipfProfile PPS] Configurazione:
+  • Numero flussi: 1,000
+  • Skew Zipf: 0.6
+  ✅ Creati 1,000 stream (PPS mode)
+
+  📊 Top 10 flussi (distribuzione Zipf):
+     # 1: 23.92.14.107    → 10.1.181.174     (2.65%)
+     # 2: 91.20.102.122   → 23.107.187.57    (1.75%)
+     # 3: 192.168.214.75  → 23.151.216.36    (1.37%)
+     # 4: 192.168.87.117  → 91.157.151.108   (1.16%)
+     # 5: 23.103.151.131  → 172.16.157.86    (1.01%)
+     # 6: 91.1.87.236     → 23.134.162.183   (0.91%)
+     # 7: 172.16.191.188  → 23.13.119.138    (0.83%)
+     # 8: 91.160.203.58   → 172.16.216.205   (0.76%)
+     # 9: 91.235.88.49    → 23.72.44.228     (0.71%)
+     #10: 192.168.58.170  → 192.168.83.82    (0.67%)
+
+  📈 Concentrazione traffico:
+     Top 10 flussi:  11.8%
+     Top 100 flussi: 36.8%
+  tx=9.988 rx=49.232 Mpps delivered=98.6%  queue cores busy mean=80% min=67% max=100%  other cores 109% total
+--- 1400 B at 1.709 Mpps in
+
+[ZipfProfile PPS] Configurazione:
+  • Numero flussi: 1,000
+  • Skew Zipf: 0.6
+  ✅ Creati 1,000 stream (PPS mode)
+
+  📊 Top 10 flussi (distribuzione Zipf):
+     # 1: 23.92.14.107    → 10.1.181.174     (2.65%)
+     # 2: 91.20.102.122   → 23.107.187.57    (1.75%)
+     # 3: 192.168.214.75  → 23.151.216.36    (1.37%)
+     # 4: 192.168.87.117  → 91.157.151.108   (1.16%)
+     # 5: 23.103.151.131  → 172.16.157.86    (1.01%)
+     # 6: 91.1.87.236     → 23.134.162.183   (0.91%)
+     # 7: 172.16.191.188  → 23.13.119.138    (0.83%)
+     # 8: 91.160.203.58   → 172.16.216.205   (0.76%)
+     # 9: 91.235.88.49    → 23.72.44.228     (0.71%)
+     #10: 192.168.58.170  → 192.168.83.82    (0.67%)
+
+  📈 Concentrazione traffico:
+     Top 10 flussi:  11.8%
+     Top 100 flussi: 36.8%
+  tx=1.728 rx=8.505 Mpps delivered=98.4%  queue cores busy mean=45% min=39% max=62%  other cores 108% total
+Program terminated.
+
+=== 8 cores | xdp-clone | copies=16 ===
+Running command: sudo /home/vladimiro/XDP_CLONE-conext/microbenchmark/apps/xdp-clone/xdp_clone enp52s0f1np1 16
+Program ready
+--- 64 B at 2.751 Mpps in
+
+[ZipfProfile PPS] Configurazione:
+  • Numero flussi: 1,000
+  • Skew Zipf: 0.6
+  ✅ Creati 1,000 stream (PPS mode)
+
+  📊 Top 10 flussi (distribuzione Zipf):
+     # 1: 23.92.14.107    → 10.1.181.174     (2.65%)
+     # 2: 91.20.102.122   → 23.107.187.57    (1.75%)
+     # 3: 192.168.214.75  → 23.151.216.36    (1.37%)
+     # 4: 192.168.87.117  → 91.157.151.108   (1.16%)
+     # 5: 23.103.151.131  → 172.16.157.86    (1.01%)
+     # 6: 91.1.87.236     → 23.134.162.183   (0.91%)
+     # 7: 172.16.191.188  → 23.13.119.138    (0.83%)
+     # 8: 91.160.203.58   → 172.16.216.205   (0.76%)
+     # 9: 91.235.88.49    → 23.72.44.228     (0.71%)
+     #10: 192.168.58.170  → 192.168.83.82    (0.67%)
+
+  📈 Concentrazione traffico:
+     Top 10 flussi:  11.8%
+     Top 100 flussi: 36.8%
+  tx=2.822 rx=47.697 Mpps delivered=99.4%  queue cores busy mean=91% min=71% max=100%  other cores 109% total
+--- 1400 B at 0.515 Mpps in
+
+[ZipfProfile PPS] Configurazione:
+  • Numero flussi: 1,000
+  • Skew Zipf: 0.6
+  ✅ Creati 1,000 stream (PPS mode)
+
+  📊 Top 10 flussi (distribuzione Zipf):
+     # 1: 23.92.14.107    → 10.1.181.174     (2.65%)
+     # 2: 91.20.102.122   → 23.107.187.57    (1.75%)
+     # 3: 192.168.214.75  → 23.151.216.36    (1.37%)
+     # 4: 192.168.87.117  → 91.157.151.108   (1.16%)
+     # 5: 23.103.151.131  → 172.16.157.86    (1.01%)
+     # 6: 91.1.87.236     → 23.134.162.183   (0.91%)
+     # 7: 172.16.191.188  → 23.13.119.138    (0.83%)
+     # 8: 91.160.203.58   → 172.16.216.205   (0.76%)
+     # 9: 91.235.88.49    → 23.72.44.228     (0.71%)
+     #10: 192.168.58.170  → 192.168.83.82    (0.67%)
+
+  📈 Concentrazione traffico:
+     Top 10 flussi:  11.8%
+     Top 100 flussi: 36.8%
+  tx=0.521 rx=8.691 Mpps delivered=98.1%  queue cores busy mean=37% min=28% max=55%  other cores 104% total
+Program terminated.
+
+=== 8 cores | gather-xdp-clone | copies=1 ===
+Running command: sudo /home/vladimiro/XDP_CLONE-conext/microbenchmark/apps/gather-xdp-clone/gather_xdp_clone enp52s0f1np1 1
+Program ready
+--- 64 B at 23.447 Mpps in
+
+[ZipfProfile PPS] Configurazione:
+  • Numero flussi: 1,000
+  • Skew Zipf: 0.6
+  ✅ Creati 1,000 stream (PPS mode)
+
+  📊 Top 10 flussi (distribuzione Zipf):
+     # 1: 23.92.14.107    → 10.1.181.174     (2.65%)
+     # 2: 91.20.102.122   → 23.107.187.57    (1.75%)
+     # 3: 192.168.214.75  → 23.151.216.36    (1.37%)
+     # 4: 192.168.87.117  → 91.157.151.108   (1.16%)
+     # 5: 23.103.151.131  → 172.16.157.86    (1.01%)
+     # 6: 91.1.87.236     → 23.134.162.183   (0.91%)
+     # 7: 172.16.191.188  → 23.13.119.138    (0.83%)
+     # 8: 91.160.203.58   → 172.16.216.205   (0.76%)
+     # 9: 91.235.88.49    → 23.72.44.228     (0.71%)
+     #10: 192.168.58.170  → 192.168.83.82    (0.67%)
+
+  📈 Concentrazione traffico:
+     Top 10 flussi:  11.8%
+     Top 100 flussi: 36.8%
+  tx=23.723 rx=46.530 Mpps delivered=98.1%  queue cores busy mean=72% min=56% max=100%  other cores 106% total
+--- 1400 B at 4.451 Mpps in
+
+[ZipfProfile PPS] Configurazione:
+  • Numero flussi: 1,000
+  • Skew Zipf: 0.6
+  ✅ Creati 1,000 stream (PPS mode)
+
+  📊 Top 10 flussi (distribuzione Zipf):
+     # 1: 23.92.14.107    → 10.1.181.174     (2.65%)
+     # 2: 91.20.102.122   → 23.107.187.57    (1.75%)
+     # 3: 192.168.214.75  → 23.151.216.36    (1.37%)
+     # 4: 192.168.87.117  → 91.157.151.108   (1.16%)
+     # 5: 23.103.151.131  → 172.16.157.86    (1.01%)
+     # 6: 91.1.87.236     → 23.134.162.183   (0.91%)
+     # 7: 172.16.191.188  → 23.13.119.138    (0.83%)
+     # 8: 91.160.203.58   → 172.16.216.205   (0.76%)
+     # 9: 91.235.88.49    → 23.72.44.228     (0.71%)
+     #10: 192.168.58.170  → 192.168.83.82    (0.67%)
+
+  📈 Concentrazione traffico:
+     Top 10 flussi:  11.8%
+     Top 100 flussi: 36.8%
+  tx=4.498 rx=8.793 Mpps delivered=97.7%  queue cores busy mean=33% min=32% max=36%  other cores 104% total
+Program terminated.
+
+=== 8 cores | gather-xdp-clone | copies=4 ===
+Running command: sudo /home/vladimiro/XDP_CLONE-conext/microbenchmark/apps/gather-xdp-clone/gather_xdp_clone enp52s0f1np1 4
+Program ready
+--- 64 B at 9.193 Mpps in
+
+[ZipfProfile PPS] Configurazione:
+  • Numero flussi: 1,000
+  • Skew Zipf: 0.6
+  ✅ Creati 1,000 stream (PPS mode)
+
+  📊 Top 10 flussi (distribuzione Zipf):
+     # 1: 23.92.14.107    → 10.1.181.174     (2.65%)
+     # 2: 91.20.102.122   → 23.107.187.57    (1.75%)
+     # 3: 192.168.214.75  → 23.151.216.36    (1.37%)
+     # 4: 192.168.87.117  → 91.157.151.108   (1.16%)
+     # 5: 23.103.151.131  → 172.16.157.86    (1.01%)
+     # 6: 91.1.87.236     → 23.134.162.183   (0.91%)
+     # 7: 172.16.191.188  → 23.13.119.138    (0.83%)
+     # 8: 91.160.203.58   → 172.16.216.205   (0.76%)
+     # 9: 91.235.88.49    → 23.72.44.228     (0.71%)
+     #10: 192.168.58.170  → 192.168.83.82    (0.67%)
+
+  📈 Concentrazione traffico:
+     Top 10 flussi:  11.8%
+     Top 100 flussi: 36.8%
+  tx=9.286 rx=45.662 Mpps delivered=98.4%  queue cores busy mean=52% min=44% max=66%  other cores 105% total
+--- 1400 B at 1.779 Mpps in
+
+[ZipfProfile PPS] Configurazione:
+  • Numero flussi: 1,000
+  • Skew Zipf: 0.6
+  ✅ Creati 1,000 stream (PPS mode)
+
+  📊 Top 10 flussi (distribuzione Zipf):
+     # 1: 23.92.14.107    → 10.1.181.174     (2.65%)
+     # 2: 91.20.102.122   → 23.107.187.57    (1.75%)
+     # 3: 192.168.214.75  → 23.151.216.36    (1.37%)
+     # 4: 192.168.87.117  → 91.157.151.108   (1.16%)
+     # 5: 23.103.151.131  → 172.16.157.86    (1.01%)
+     # 6: 91.1.87.236     → 23.134.162.183   (0.91%)
+     # 7: 172.16.191.188  → 23.13.119.138    (0.83%)
+     # 8: 91.160.203.58   → 172.16.216.205   (0.76%)
+     # 9: 91.235.88.49    → 23.72.44.228     (0.71%)
+     #10: 192.168.58.170  → 192.168.83.82    (0.67%)
+
+  📈 Concentrazione traffico:
+     Top 10 flussi:  11.8%
+     Top 100 flussi: 36.8%
+  tx=1.796 rx=8.786 Mpps delivered=97.8%  queue cores busy mean=36% min=35% max=38%  other cores 109% total
+Program terminated.
+
+=== 8 cores | gather-xdp-clone | copies=16 ===
+Running command: sudo /home/vladimiro/XDP_CLONE-conext/microbenchmark/apps/gather-xdp-clone/gather_xdp_clone enp52s0f1np1 16
+Program ready
+--- 64 B at 2.662 Mpps in
+
+[ZipfProfile PPS] Configurazione:
+  • Numero flussi: 1,000
+  • Skew Zipf: 0.6
+  ✅ Creati 1,000 stream (PPS mode)
+
+  📊 Top 10 flussi (distribuzione Zipf):
+     # 1: 23.92.14.107    → 10.1.181.174     (2.65%)
+     # 2: 91.20.102.122   → 23.107.187.57    (1.75%)
+     # 3: 192.168.214.75  → 23.151.216.36    (1.37%)
+     # 4: 192.168.87.117  → 91.157.151.108   (1.16%)
+     # 5: 23.103.151.131  → 172.16.157.86    (1.01%)
+     # 6: 91.1.87.236     → 23.134.162.183   (0.91%)
+     # 7: 172.16.191.188  → 23.13.119.138    (0.83%)
+     # 8: 91.160.203.58   → 172.16.216.205   (0.76%)
+     # 9: 91.235.88.49    → 23.72.44.228     (0.71%)
+     #10: 192.168.58.170  → 192.168.83.82    (0.67%)
+
+  📈 Concentrazione traffico:
+     Top 10 flussi:  11.8%
+     Top 100 flussi: 36.8%
+  tx=2.689 rx=44.973 Mpps delivered=98.4%  queue cores busy mean=57% min=53% max=62%  other cores 111% total
+--- 1400 B at 0.524 Mpps in
+
+[ZipfProfile PPS] Configurazione:
+  • Numero flussi: 1,000
+  • Skew Zipf: 0.6
+  ✅ Creati 1,000 stream (PPS mode)
+
+  📊 Top 10 flussi (distribuzione Zipf):
+     # 1: 23.92.14.107    → 10.1.181.174     (2.65%)
+     # 2: 91.20.102.122   → 23.107.187.57    (1.75%)
+     # 3: 192.168.214.75  → 23.151.216.36    (1.37%)
+     # 4: 192.168.87.117  → 91.157.151.108   (1.16%)
+     # 5: 23.103.151.131  → 172.16.157.86    (1.01%)
+     # 6: 91.1.87.236     → 23.134.162.183   (0.91%)
+     # 7: 172.16.191.188  → 23.13.119.138    (0.83%)
+     # 8: 91.160.203.58   → 172.16.216.205   (0.76%)
+     # 9: 91.235.88.49    → 23.72.44.228     (0.71%)
+     #10: 192.168.58.170  → 192.168.83.82    (0.67%)
+
+  📈 Concentrazione traffico:
+     Top 10 flussi:  11.8%
+     Top 100 flussi: 36.8%
+  tx=0.529 rx=8.809 Mpps delivered=97.9%  queue cores busy mean=21% min=19% max=23%  other cores 108% total
+Program terminated.
+
+=== 8 cores | xdp-bpf-f-broadcast | copies=1 ===
+Running command: sudo /home/vladimiro/XDP_CLONE-conext/microbenchmark/apps/xdp-bpf-f-broadcast/xdp_bpf_f_broadcast enp52s0f1np1 1
+Program ready
+--- 64 B at 16.304 Mpps in
+
+[ZipfProfile PPS] Configurazione:
+  • Numero flussi: 1,000
+  • Skew Zipf: 0.6
+  ✅ Creati 1,000 stream (PPS mode)
+
+  📊 Top 10 flussi (distribuzione Zipf):
+     # 1: 23.92.14.107    → 10.1.181.174     (2.65%)
+     # 2: 91.20.102.122   → 23.107.187.57    (1.75%)
+     # 3: 192.168.214.75  → 23.151.216.36    (1.37%)
+     # 4: 192.168.87.117  → 91.157.151.108   (1.16%)
+     # 5: 23.103.151.131  → 172.16.157.86    (1.01%)
+     # 6: 91.1.87.236     → 23.134.162.183   (0.91%)
+     # 7: 172.16.191.188  → 23.13.119.138    (0.83%)
+     # 8: 91.160.203.58   → 172.16.216.205   (0.76%)
+     # 9: 91.235.88.49    → 23.72.44.228     (0.71%)
+     #10: 192.168.58.170  → 192.168.83.82    (0.67%)
+
+  📈 Concentrazione traffico:
+     Top 10 flussi:  11.8%
+     Top 100 flussi: 36.8%
+  tx=16.480 rx=32.806 Mpps delivered=99.5%  queue cores busy mean=96% min=92% max=100%  other cores 9% total
+--- 1400 B at 4.375 Mpps in
+
+[ZipfProfile PPS] Configurazione:
+  • Numero flussi: 1,000
+  • Skew Zipf: 0.6
+  ✅ Creati 1,000 stream (PPS mode)
+
+  📊 Top 10 flussi (distribuzione Zipf):
+     # 1: 23.92.14.107    → 10.1.181.174     (2.65%)
+     # 2: 91.20.102.122   → 23.107.187.57    (1.75%)
+     # 3: 192.168.214.75  → 23.151.216.36    (1.37%)
+     # 4: 192.168.87.117  → 91.157.151.108   (1.16%)
+     # 5: 23.103.151.131  → 172.16.157.86    (1.01%)
+     # 6: 91.1.87.236     → 23.134.162.183   (0.91%)
+     # 7: 172.16.191.188  → 23.13.119.138    (0.83%)
+     # 8: 91.160.203.58   → 172.16.216.205   (0.76%)
+     # 9: 91.235.88.49    → 23.72.44.228     (0.71%)
+     #10: 192.168.58.170  → 192.168.83.82    (0.67%)
+
+  📈 Concentrazione traffico:
+     Top 10 flussi:  11.8%
+     Top 100 flussi: 36.8%
+  tx=4.408 rx=8.677 Mpps delivered=98.4%  queue cores busy mean=66% min=62% max=85%  other cores 5% total
+Program terminated.
+
+=== 8 cores | xdp-bpf-f-broadcast | copies=4 ===
+Running command: sudo /home/vladimiro/XDP_CLONE-conext/microbenchmark/apps/xdp-bpf-f-broadcast/xdp_bpf_f_broadcast enp52s0f1np1 4
+Program ready
+--- 64 B at 5.525 Mpps in
+
+[ZipfProfile PPS] Configurazione:
+  • Numero flussi: 1,000
+  • Skew Zipf: 0.6
+  ✅ Creati 1,000 stream (PPS mode)
+
+  📊 Top 10 flussi (distribuzione Zipf):
+     # 1: 23.92.14.107    → 10.1.181.174     (2.65%)
+     # 2: 91.20.102.122   → 23.107.187.57    (1.75%)
+     # 3: 192.168.214.75  → 23.151.216.36    (1.37%)
+     # 4: 192.168.87.117  → 91.157.151.108   (1.16%)
+     # 5: 23.103.151.131  → 172.16.157.86    (1.01%)
+     # 6: 91.1.87.236     → 23.134.162.183   (0.91%)
+     # 7: 172.16.191.188  → 23.13.119.138    (0.83%)
+     # 8: 91.160.203.58   → 172.16.216.205   (0.76%)
+     # 9: 91.235.88.49    → 23.72.44.228     (0.71%)
+     #10: 192.168.58.170  → 192.168.83.82    (0.67%)
+
+  📈 Concentrazione traffico:
+     Top 10 flussi:  11.8%
+     Top 100 flussi: 36.8%
+  tx=5.580 rx=27.582 Mpps delivered=98.9%  queue cores busy mean=92% min=88% max=100%  other cores 5% total
+--- 1400 B at 1.748 Mpps in
+
+[ZipfProfile PPS] Configurazione:
+  • Numero flussi: 1,000
+  • Skew Zipf: 0.6
+  ✅ Creati 1,000 stream (PPS mode)
+
+  📊 Top 10 flussi (distribuzione Zipf):
+     # 1: 23.92.14.107    → 10.1.181.174     (2.65%)
+     # 2: 91.20.102.122   → 23.107.187.57    (1.75%)
+     # 3: 192.168.214.75  → 23.151.216.36    (1.37%)
+     # 4: 192.168.87.117  → 91.157.151.108   (1.16%)
+     # 5: 23.103.151.131  → 172.16.157.86    (1.01%)
+     # 6: 91.1.87.236     → 23.134.162.183   (0.91%)
+     # 7: 172.16.191.188  → 23.13.119.138    (0.83%)
+     # 8: 91.160.203.58   → 172.16.216.205   (0.76%)
+     # 9: 91.235.88.49    → 23.72.44.228     (0.71%)
+     #10: 192.168.58.170  → 192.168.83.82    (0.67%)
+
+  📈 Concentrazione traffico:
+     Top 10 flussi:  11.8%
+     Top 100 flussi: 36.8%
+  tx=1.762 rx=8.654 Mpps delivered=98.2%  queue cores busy mean=63% min=56% max=92%  other cores 5% total
+Program terminated.
+
+=== 8 cores | xdp-bpf-f-broadcast | copies=16 ===
+Running command: sudo /home/vladimiro/XDP_CLONE-conext/microbenchmark/apps/xdp-bpf-f-broadcast/xdp_bpf_f_broadcast enp52s0f1np1 16
+Program ready
+--- 64 B at 1.115 Mpps in
+
+[ZipfProfile PPS] Configurazione:
+  • Numero flussi: 1,000
+  • Skew Zipf: 0.6
+  ✅ Creati 1,000 stream (PPS mode)
+
+  📊 Top 10 flussi (distribuzione Zipf):
+     # 1: 23.92.14.107    → 10.1.181.174     (2.65%)
+     # 2: 91.20.102.122   → 23.107.187.57    (1.75%)
+     # 3: 192.168.214.75  → 23.151.216.36    (1.37%)
+     # 4: 192.168.87.117  → 91.157.151.108   (1.16%)
+     # 5: 23.103.151.131  → 172.16.157.86    (1.01%)
+     # 6: 91.1.87.236     → 23.134.162.183   (0.91%)
+     # 7: 172.16.191.188  → 23.13.119.138    (0.83%)
+     # 8: 91.160.203.58   → 172.16.216.205   (0.76%)
+     # 9: 91.235.88.49    → 23.72.44.228     (0.71%)
+     #10: 192.168.58.170  → 192.168.83.82    (0.67%)
+
+  📈 Concentrazione traffico:
+     Top 10 flussi:  11.8%
+     Top 100 flussi: 36.8%
+  tx=1.126 rx=18.978 Mpps delivered=99.1%  queue cores busy mean=76% min=63% max=100%  other cores 6% total
+--- 1400 B at 0.513 Mpps in
+
+[ZipfProfile PPS] Configurazione:
+  • Numero flussi: 1,000
+  • Skew Zipf: 0.6
+  ✅ Creati 1,000 stream (PPS mode)
+
+  📊 Top 10 flussi (distribuzione Zipf):
+     # 1: 23.92.14.107    → 10.1.181.174     (2.65%)
+     # 2: 91.20.102.122   → 23.107.187.57    (1.75%)
+     # 3: 192.168.214.75  → 23.151.216.36    (1.37%)
+     # 4: 192.168.87.117  → 91.157.151.108   (1.16%)
+     # 5: 23.103.151.131  → 172.16.157.86    (1.01%)
+     # 6: 91.1.87.236     → 23.134.162.183   (0.91%)
+     # 7: 172.16.191.188  → 23.13.119.138    (0.83%)
+     # 8: 91.160.203.58   → 172.16.216.205   (0.76%)
+     # 9: 91.235.88.49    → 23.72.44.228     (0.71%)
+     #10: 192.168.58.170  → 192.168.83.82    (0.67%)
+
+  📈 Concentrazione traffico:
+     Top 10 flussi:  11.8%
+     Top 100 flussi: 36.8%
+  tx=0.517 rx=8.755 Mpps delivered=99.5%  queue cores busy mean=50% min=39% max=90%  other cores 6% total
+Program terminated.
+
+=== 8 cores | inline-xdp-clone | copies=1 ===
+Running command: sudo /home/vladimiro/XDP_CLONE-conext/microbenchmark/apps/inline-xdp-clone/inline_xdp_clone enp52s0f1np1 1
+Program ready
+--- 64 B at 24.210 Mpps in
+
+[ZipfProfile PPS] Configurazione:
+  • Numero flussi: 1,000
+  • Skew Zipf: 0.6
+  ✅ Creati 1,000 stream (PPS mode)
+
+  📊 Top 10 flussi (distribuzione Zipf):
+     # 1: 23.92.14.107    → 10.1.181.174     (2.65%)
+     # 2: 91.20.102.122   → 23.107.187.57    (1.75%)
+     # 3: 192.168.214.75  → 23.151.216.36    (1.37%)
+     # 4: 192.168.87.117  → 91.157.151.108   (1.16%)
+     # 5: 23.103.151.131  → 172.16.157.86    (1.01%)
+     # 6: 91.1.87.236     → 23.134.162.183   (0.91%)
+     # 7: 172.16.191.188  → 23.13.119.138    (0.83%)
+     # 8: 91.160.203.58   → 172.16.216.205   (0.76%)
+     # 9: 91.235.88.49    → 23.72.44.228     (0.71%)
+     #10: 192.168.58.170  → 192.168.83.82    (0.67%)
+
+  📈 Concentrazione traffico:
+     Top 10 flussi:  11.8%
+     Top 100 flussi: 36.8%
+  tx=24.494 rx=48.373 Mpps delivered=98.7%  queue cores busy mean=64% min=50% max=100%  other cores 108% total
+--- 1400 B at 4.450 Mpps in
+
+[ZipfProfile PPS] Configurazione:
+  • Numero flussi: 1,000
+  • Skew Zipf: 0.6
+  ✅ Creati 1,000 stream (PPS mode)
+
+  📊 Top 10 flussi (distribuzione Zipf):
+     # 1: 23.92.14.107    → 10.1.181.174     (2.65%)
+     # 2: 91.20.102.122   → 23.107.187.57    (1.75%)
+     # 3: 192.168.214.75  → 23.151.216.36    (1.37%)
+     # 4: 192.168.87.117  → 91.157.151.108   (1.16%)
+     # 5: 23.103.151.131  → 172.16.157.86    (1.01%)
+     # 6: 91.1.87.236     → 23.134.162.183   (0.91%)
+     # 7: 172.16.191.188  → 23.13.119.138    (0.83%)
+     # 8: 91.160.203.58   → 172.16.216.205   (0.76%)
+     # 9: 91.235.88.49    → 23.72.44.228     (0.71%)
+     #10: 192.168.58.170  → 192.168.83.82    (0.67%)
+
+  📈 Concentrazione traffico:
+     Top 10 flussi:  11.8%
+     Top 100 flussi: 36.8%
+  tx=4.499 rx=8.865 Mpps delivered=98.5%  queue cores busy mean=32% min=31% max=35%  other cores 105% total
+Program terminated.
+
+=== 8 cores | inline-xdp-clone | copies=4 ===
+Running command: sudo /home/vladimiro/XDP_CLONE-conext/microbenchmark/apps/inline-xdp-clone/inline_xdp_clone enp52s0f1np1 4
+Program ready
+--- 64 B at 9.693 Mpps in
+
+[ZipfProfile PPS] Configurazione:
+  • Numero flussi: 1,000
+  • Skew Zipf: 0.6
+  ✅ Creati 1,000 stream (PPS mode)
+
+  📊 Top 10 flussi (distribuzione Zipf):
+     # 1: 23.92.14.107    → 10.1.181.174     (2.65%)
+     # 2: 91.20.102.122   → 23.107.187.57    (1.75%)
+     # 3: 192.168.214.75  → 23.151.216.36    (1.37%)
+     # 4: 192.168.87.117  → 91.157.151.108   (1.16%)
+     # 5: 23.103.151.131  → 172.16.157.86    (1.01%)
+     # 6: 91.1.87.236     → 23.134.162.183   (0.91%)
+     # 7: 172.16.191.188  → 23.13.119.138    (0.83%)
+     # 8: 91.160.203.58   → 172.16.216.205   (0.76%)
+     # 9: 91.235.88.49    → 23.72.44.228     (0.71%)
+     #10: 192.168.58.170  → 192.168.83.82    (0.67%)
+
+  📈 Concentrazione traffico:
+     Top 10 flussi:  11.8%
+     Top 100 flussi: 36.8%
+  tx=9.800 rx=48.257 Mpps delivered=98.5%  queue cores busy mean=45% min=39% max=58%  other cores 107% total
+--- 1400 B at 1.778 Mpps in
+
+[ZipfProfile PPS] Configurazione:
+  • Numero flussi: 1,000
+  • Skew Zipf: 0.6
+  ✅ Creati 1,000 stream (PPS mode)
+
+  📊 Top 10 flussi (distribuzione Zipf):
+     # 1: 23.92.14.107    → 10.1.181.174     (2.65%)
+     # 2: 91.20.102.122   → 23.107.187.57    (1.75%)
+     # 3: 192.168.214.75  → 23.151.216.36    (1.37%)
+     # 4: 192.168.87.117  → 91.157.151.108   (1.16%)
+     # 5: 23.103.151.131  → 172.16.157.86    (1.01%)
+     # 6: 91.1.87.236     → 23.134.162.183   (0.91%)
+     # 7: 172.16.191.188  → 23.13.119.138    (0.83%)
+     # 8: 91.160.203.58   → 172.16.216.205   (0.76%)
+     # 9: 91.235.88.49    → 23.72.44.228     (0.71%)
+     #10: 192.168.58.170  → 192.168.83.82    (0.67%)
+
+  📈 Concentrazione traffico:
+     Top 10 flussi:  11.8%
+     Top 100 flussi: 36.8%
+  tx=1.798 rx=8.867 Mpps delivered=98.6%  queue cores busy mean=36% min=34% max=38%  other cores 103% total
+Program terminated.
+
+=== 8 cores | inline-xdp-clone | copies=16 ===
+Running command: sudo /home/vladimiro/XDP_CLONE-conext/microbenchmark/apps/inline-xdp-clone/inline_xdp_clone enp52s0f1np1 16
+Program ready
+--- 64 B at 2.707 Mpps in
+
+[ZipfProfile PPS] Configurazione:
+  • Numero flussi: 1,000
+  • Skew Zipf: 0.6
+  ✅ Creati 1,000 stream (PPS mode)
+
+  📊 Top 10 flussi (distribuzione Zipf):
+     # 1: 23.92.14.107    → 10.1.181.174     (2.65%)
+     # 2: 91.20.102.122   → 23.107.187.57    (1.75%)
+     # 3: 192.168.214.75  → 23.151.216.36    (1.37%)
+     # 4: 192.168.87.117  → 91.157.151.108   (1.16%)
+     # 5: 23.103.151.131  → 172.16.157.86    (1.01%)
+     # 6: 91.1.87.236     → 23.134.162.183   (0.91%)
+     # 7: 172.16.191.188  → 23.13.119.138    (0.83%)
+     # 8: 91.160.203.58   → 172.16.216.205   (0.76%)
+     # 9: 91.235.88.49    → 23.72.44.228     (0.71%)
+     #10: 192.168.58.170  → 192.168.83.82    (0.67%)
+
+  📈 Concentrazione traffico:
+     Top 10 flussi:  11.8%
+     Top 100 flussi: 36.8%
+  tx=2.734 rx=45.816 Mpps delivered=98.6%  queue cores busy mean=54% min=50% max=58%  other cores 104% total
+--- 1400 B at 0.523 Mpps in
+
+[ZipfProfile PPS] Configurazione:
+  • Numero flussi: 1,000
+  • Skew Zipf: 0.6
+  ✅ Creati 1,000 stream (PPS mode)
+
+  📊 Top 10 flussi (distribuzione Zipf):
+     # 1: 23.92.14.107    → 10.1.181.174     (2.65%)
+     # 2: 91.20.102.122   → 23.107.187.57    (1.75%)
+     # 3: 192.168.214.75  → 23.151.216.36    (1.37%)
+     # 4: 192.168.87.117  → 91.157.151.108   (1.16%)
+     # 5: 23.103.151.131  → 172.16.157.86    (1.01%)
+     # 6: 91.1.87.236     → 23.134.162.183   (0.91%)
+     # 7: 172.16.191.188  → 23.13.119.138    (0.83%)
+     # 8: 91.160.203.58   → 172.16.216.205   (0.76%)
+     # 9: 91.235.88.49    → 23.72.44.228     (0.71%)
+     #10: 192.168.58.170  → 192.168.83.82    (0.67%)
+
+  📈 Concentrazione traffico:
+     Top 10 flussi:  11.8%
+     Top 100 flussi: 36.8%
+  tx=0.529 rx=8.864 Mpps delivered=98.6%  queue cores busy mean=23% min=21% max=25%  other cores 104% total
+Program terminated.
+
+=== 8 cores | tc-clone | copies=1 ===
+Running command: sudo /home/vladimiro/XDP_CLONE-conext/microbenchmark/apps/tc-clone/tc_clone enp52s0f1np1 1
+Program ready
+--- 64 B at 4.705 Mpps in
+
+[ZipfProfile PPS] Configurazione:
+  • Numero flussi: 1,000
+  • Skew Zipf: 0.6
+  ✅ Creati 1,000 stream (PPS mode)
+
+  📊 Top 10 flussi (distribuzione Zipf):
+     # 1: 23.92.14.107    → 10.1.181.174     (2.65%)
+     # 2: 91.20.102.122   → 23.107.187.57    (1.75%)
+     # 3: 192.168.214.75  → 23.151.216.36    (1.37%)
+     # 4: 192.168.87.117  → 91.157.151.108   (1.16%)
+     # 5: 23.103.151.131  → 172.16.157.86    (1.01%)
+     # 6: 91.1.87.236     → 23.134.162.183   (0.91%)
+     # 7: 172.16.191.188  → 23.13.119.138    (0.83%)
+     # 8: 91.160.203.58   → 172.16.216.205   (0.76%)
+     # 9: 91.235.88.49    → 23.72.44.228     (0.71%)
+     #10: 192.168.58.170  → 192.168.83.82    (0.67%)
+
+  📈 Concentrazione traffico:
+     Top 10 flussi:  11.8%
+     Top 100 flussi: 36.8%
+  tx=4.750 rx=9.370 Mpps delivered=98.6%  queue cores busy mean=86% min=71% max=100%  other cores 4% total
+--- 1400 B at 4.268 Mpps in
+
+[ZipfProfile PPS] Configurazione:
+  • Numero flussi: 1,000
+  • Skew Zipf: 0.6
+  ✅ Creati 1,000 stream (PPS mode)
+
+  📊 Top 10 flussi (distribuzione Zipf):
+     # 1: 23.92.14.107    → 10.1.181.174     (2.65%)
+     # 2: 91.20.102.122   → 23.107.187.57    (1.75%)
+     # 3: 192.168.214.75  → 23.151.216.36    (1.37%)
+     # 4: 192.168.87.117  → 91.157.151.108   (1.16%)
+     # 5: 23.103.151.131  → 172.16.157.86    (1.01%)
+     # 6: 91.1.87.236     → 23.134.162.183   (0.91%)
+     # 7: 172.16.191.188  → 23.13.119.138    (0.83%)
+     # 8: 91.160.203.58   → 172.16.216.205   (0.76%)
+     # 9: 91.235.88.49    → 23.72.44.228     (0.71%)
+     #10: 192.168.58.170  → 192.168.83.82    (0.67%)
+
+  📈 Concentrazione traffico:
+     Top 10 flussi:  11.8%
+     Top 100 flussi: 36.8%
+  tx=4.310 rx=8.497 Mpps delivered=98.6%  queue cores busy mean=80% min=64% max=100%  other cores 7% total
+Program terminated.
+
+=== 8 cores | tc-clone | copies=4 ===
+Running command: sudo /home/vladimiro/XDP_CLONE-conext/microbenchmark/apps/tc-clone/tc_clone enp52s0f1np1 4
+Program ready
+--- 64 B at 1.601 Mpps in
+
+[ZipfProfile PPS] Configurazione:
+  • Numero flussi: 1,000
+  • Skew Zipf: 0.6
+  ✅ Creati 1,000 stream (PPS mode)
+
+  📊 Top 10 flussi (distribuzione Zipf):
+     # 1: 23.92.14.107    → 10.1.181.174     (2.65%)
+     # 2: 91.20.102.122   → 23.107.187.57    (1.75%)
+     # 3: 192.168.214.75  → 23.151.216.36    (1.37%)
+     # 4: 192.168.87.117  → 91.157.151.108   (1.16%)
+     # 5: 23.103.151.131  → 172.16.157.86    (1.01%)
+     # 6: 91.1.87.236     → 23.134.162.183   (0.91%)
+     # 7: 172.16.191.188  → 23.13.119.138    (0.83%)
+     # 8: 91.160.203.58   → 172.16.216.205   (0.76%)
+     # 9: 91.235.88.49    → 23.72.44.228     (0.71%)
+     #10: 192.168.58.170  → 192.168.83.82    (0.67%)
+
+  📈 Concentrazione traffico:
+     Top 10 flussi:  11.8%
+     Top 100 flussi: 36.8%
+  tx=1.615 rx=8.077 Mpps delivered=100.0%  queue cores busy mean=71% min=57% max=91%  other cores 9% total
+--- 1400 B at 1.310 Mpps in
+
+[ZipfProfile PPS] Configurazione:
+  • Numero flussi: 1,000
+  • Skew Zipf: 0.6
+  ✅ Creati 1,000 stream (PPS mode)
+
+  📊 Top 10 flussi (distribuzione Zipf):
+     # 1: 23.92.14.107    → 10.1.181.174     (2.65%)
+     # 2: 91.20.102.122   → 23.107.187.57    (1.75%)
+     # 3: 192.168.214.75  → 23.151.216.36    (1.37%)
+     # 4: 192.168.87.117  → 91.157.151.108   (1.16%)
+     # 5: 23.103.151.131  → 172.16.157.86    (1.01%)
+     # 6: 91.1.87.236     → 23.134.162.183   (0.91%)
+     # 7: 172.16.191.188  → 23.13.119.138    (0.83%)
+     # 8: 91.160.203.58   → 172.16.216.205   (0.76%)
+     # 9: 91.235.88.49    → 23.72.44.228     (0.71%)
+     #10: 192.168.58.170  → 192.168.83.82    (0.67%)
+
+  📈 Concentrazione traffico:
+     Top 10 flussi:  11.8%
+     Top 100 flussi: 36.8%
+  tx=1.323 rx=6.616 Mpps delivered=100.0%  queue cores busy mean=63% min=50% max=84%  other cores 9% total
+Program terminated.
+
+=== 8 cores | tc-clone | copies=16 ===
+Running command: sudo /home/vladimiro/XDP_CLONE-conext/microbenchmark/apps/tc-clone/tc_clone enp52s0f1np1 16
+Program ready
+--- 64 B at 0.505 Mpps in
+
+[ZipfProfile PPS] Configurazione:
+  • Numero flussi: 1,000
+  • Skew Zipf: 0.6
+  ✅ Creati 1,000 stream (PPS mode)
+
+  📊 Top 10 flussi (distribuzione Zipf):
+     # 1: 23.92.14.107    → 10.1.181.174     (2.65%)
+     # 2: 91.20.102.122   → 23.107.187.57    (1.75%)
+     # 3: 192.168.214.75  → 23.151.216.36    (1.37%)
+     # 4: 192.168.87.117  → 91.157.151.108   (1.16%)
+     # 5: 23.103.151.131  → 172.16.157.86    (1.01%)
+     # 6: 91.1.87.236     → 23.134.162.183   (0.91%)
+     # 7: 172.16.191.188  → 23.13.119.138    (0.83%)
+     # 8: 91.160.203.58   → 172.16.216.205   (0.76%)
+     # 9: 91.235.88.49    → 23.72.44.228     (0.71%)
+     #10: 192.168.58.170  → 192.168.83.82    (0.67%)
+
+  📈 Concentrazione traffico:
+     Top 10 flussi:  11.8%
+     Top 100 flussi: 36.8%
+  tx=0.511 rx=7.147 Mpps delivered=82.3%  queue cores busy mean=79% min=63% max=100%  other cores 7% total
+--- 1400 B at 0.356 Mpps in
+
+[ZipfProfile PPS] Configurazione:
+  • Numero flussi: 1,000
+  • Skew Zipf: 0.6
+  ✅ Creati 1,000 stream (PPS mode)
+
+  📊 Top 10 flussi (distribuzione Zipf):
+     # 1: 23.92.14.107    → 10.1.181.174     (2.65%)
+     # 2: 91.20.102.122   → 23.107.187.57    (1.75%)
+     # 3: 192.168.214.75  → 23.151.216.36    (1.37%)
+     # 4: 192.168.87.117  → 91.157.151.108   (1.16%)
+     # 5: 23.103.151.131  → 172.16.157.86    (1.01%)
+     # 6: 91.1.87.236     → 23.134.162.183   (0.91%)
+     # 7: 172.16.191.188  → 23.13.119.138    (0.83%)
+     # 8: 91.160.203.58   → 172.16.216.205   (0.76%)
+     # 9: 91.235.88.49    → 23.72.44.228     (0.71%)
+     #10: 192.168.58.170  → 192.168.83.82    (0.67%)
+
+  📈 Concentrazione traffico:
+     Top 10 flussi:  11.8%
+     Top 100 flussi: 36.8%
+  tx=0.358 rx=6.094 Mpps delivered=100.0%  queue cores busy mean=63% min=51% max=82%  other cores 5% total
+Program terminated.
+[harness] pinned to CPUs [28, 29, 30, 31]
+[cores] 16 combined channels on CPUs 0-15, RSS equal 16, TX ring 32768
+
+=== 16 cores | xdp-clone | copies=1 ===
+Running command: sudo /home/vladimiro/XDP_CLONE-conext/microbenchmark/apps/xdp-clone/xdp_clone enp52s0f1np1 1
+Program ready
+--- 64 B at 23.908 Mpps in
+
+[ZipfProfile PPS] Configurazione:
+  • Numero flussi: 1,000
+  • Skew Zipf: 0.6
+  ✅ Creati 1,000 stream (PPS mode)
+
+  📊 Top 10 flussi (distribuzione Zipf):
+     # 1: 23.92.14.107    → 10.1.181.174     (2.65%)
+     # 2: 91.20.102.122   → 23.107.187.57    (1.75%)
+     # 3: 192.168.214.75  → 23.151.216.36    (1.37%)
+     # 4: 192.168.87.117  → 91.157.151.108   (1.16%)
+     # 5: 23.103.151.131  → 172.16.157.86    (1.01%)
+     # 6: 91.1.87.236     → 23.134.162.183   (0.91%)
+     # 7: 172.16.191.188  → 23.13.119.138    (0.83%)
+     # 8: 91.160.203.58   → 172.16.216.205   (0.76%)
+     # 9: 91.235.88.49    → 23.72.44.228     (0.71%)
+     #10: 192.168.58.170  → 192.168.83.82    (0.67%)
+
+  📈 Concentrazione traffico:
+     Top 10 flussi:  11.8%
+     Top 100 flussi: 36.8%
+  tx=24.228 rx=45.597 Mpps delivered=94.1%  queue cores busy mean=68% min=51% max=89%  other cores 109% total
+--- 1400 B at 4.208 Mpps in
+
+[ZipfProfile PPS] Configurazione:
+  • Numero flussi: 1,000
+  • Skew Zipf: 0.6
+  ✅ Creati 1,000 stream (PPS mode)
+
+  📊 Top 10 flussi (distribuzione Zipf):
+     # 1: 23.92.14.107    → 10.1.181.174     (2.65%)
+     # 2: 91.20.102.122   → 23.107.187.57    (1.75%)
+     # 3: 192.168.214.75  → 23.151.216.36    (1.37%)
+     # 4: 192.168.87.117  → 91.157.151.108   (1.16%)
+     # 5: 23.103.151.131  → 172.16.157.86    (1.01%)
+     # 6: 91.1.87.236     → 23.134.162.183   (0.91%)
+     # 7: 172.16.191.188  → 23.13.119.138    (0.83%)
+     # 8: 91.160.203.58   → 172.16.216.205   (0.76%)
+     # 9: 91.235.88.49    → 23.72.44.228     (0.71%)
+     #10: 192.168.58.170  → 192.168.83.82    (0.67%)
+
+  📈 Concentrazione traffico:
+     Top 10 flussi:  11.8%
+     Top 100 flussi: 36.8%
+  tx=4.252 rx=8.323 Mpps delivered=97.9%  queue cores busy mean=42% min=36% max=50%  other cores 107% total
+Program terminated.
+
+=== 16 cores | xdp-clone | copies=4 ===
+Running command: sudo /home/vladimiro/XDP_CLONE-conext/microbenchmark/apps/xdp-clone/xdp_clone enp52s0f1np1 4
+Program ready
+--- 64 B at 9.198 Mpps in
+
+[ZipfProfile PPS] Configurazione:
+  • Numero flussi: 1,000
+  • Skew Zipf: 0.6
+  ✅ Creati 1,000 stream (PPS mode)
+
+  📊 Top 10 flussi (distribuzione Zipf):
+     # 1: 23.92.14.107    → 10.1.181.174     (2.65%)
+     # 2: 91.20.102.122   → 23.107.187.57    (1.75%)
+     # 3: 192.168.214.75  → 23.151.216.36    (1.37%)
+     # 4: 192.168.87.117  → 91.157.151.108   (1.16%)
+     # 5: 23.103.151.131  → 172.16.157.86    (1.01%)
+     # 6: 91.1.87.236     → 23.134.162.183   (0.91%)
+     # 7: 172.16.191.188  → 23.13.119.138    (0.83%)
+     # 8: 91.160.203.58   → 172.16.216.205   (0.76%)
+     # 9: 91.235.88.49    → 23.72.44.228     (0.71%)
+     #10: 192.168.58.170  → 192.168.83.82    (0.67%)
+
+  📈 Concentrazione traffico:
+     Top 10 flussi:  11.8%
+     Top 100 flussi: 36.8%
+  tx=9.307 rx=46.535 Mpps delivered=100.0%  queue cores busy mean=54% min=46% max=77%  other cores 106% total
+--- 1400 B at 1.623 Mpps in
+
+[ZipfProfile PPS] Configurazione:
+  • Numero flussi: 1,000
+  • Skew Zipf: 0.6
+  ✅ Creati 1,000 stream (PPS mode)
+
+  📊 Top 10 flussi (distribuzione Zipf):
+     # 1: 23.92.14.107    → 10.1.181.174     (2.65%)
+     # 2: 91.20.102.122   → 23.107.187.57    (1.75%)
+     # 3: 192.168.214.75  → 23.151.216.36    (1.37%)
+     # 4: 192.168.87.117  → 91.157.151.108   (1.16%)
+     # 5: 23.103.151.131  → 172.16.157.86    (1.01%)
+     # 6: 91.1.87.236     → 23.134.162.183   (0.91%)
+     # 7: 172.16.191.188  → 23.13.119.138    (0.83%)
+     # 8: 91.160.203.58   → 172.16.216.205   (0.76%)
+     # 9: 91.235.88.49    → 23.72.44.228     (0.71%)
+     #10: 192.168.58.170  → 192.168.83.82    (0.67%)
+
+  📈 Concentrazione traffico:
+     Top 10 flussi:  11.8%
+     Top 100 flussi: 36.8%
+  tx=1.641 rx=8.046 Mpps delivered=98.1%  queue cores busy mean=36% min=31% max=48%  other cores 104% total
+Program terminated.
+
+=== 16 cores | xdp-clone | copies=16 ===
+Running command: sudo /home/vladimiro/XDP_CLONE-conext/microbenchmark/apps/xdp-clone/xdp_clone enp52s0f1np1 16
+Program ready
+--- 64 B at 2.540 Mpps in
+
+[ZipfProfile PPS] Configurazione:
+  • Numero flussi: 1,000
+  • Skew Zipf: 0.6
+  ✅ Creati 1,000 stream (PPS mode)
+
+  📊 Top 10 flussi (distribuzione Zipf):
+     # 1: 23.92.14.107    → 10.1.181.174     (2.65%)
+     # 2: 91.20.102.122   → 23.107.187.57    (1.75%)
+     # 3: 192.168.214.75  → 23.151.216.36    (1.37%)
+     # 4: 192.168.87.117  → 91.157.151.108   (1.16%)
+     # 5: 23.103.151.131  → 172.16.157.86    (1.01%)
+     # 6: 91.1.87.236     → 23.134.162.183   (0.91%)
+     # 7: 172.16.191.188  → 23.13.119.138    (0.83%)
+     # 8: 91.160.203.58   → 172.16.216.205   (0.76%)
+     # 9: 91.235.88.49    → 23.72.44.228     (0.71%)
+     #10: 192.168.58.170  → 192.168.83.82    (0.67%)
+
+  📈 Concentrazione traffico:
+     Top 10 flussi:  11.8%
+     Top 100 flussi: 36.8%
+  tx=2.646 rx=40.273 Mpps delivered=89.5%  queue cores busy mean=71% min=47% max=100%  other cores 108% total
+--- 1400 B at 0.507 Mpps in
+
+[ZipfProfile PPS] Configurazione:
+  • Numero flussi: 1,000
+  • Skew Zipf: 0.6
+  ✅ Creati 1,000 stream (PPS mode)
+
+  📊 Top 10 flussi (distribuzione Zipf):
+     # 1: 23.92.14.107    → 10.1.181.174     (2.65%)
+     # 2: 91.20.102.122   → 23.107.187.57    (1.75%)
+     # 3: 192.168.214.75  → 23.151.216.36    (1.37%)
+     # 4: 192.168.87.117  → 91.157.151.108   (1.16%)
+     # 5: 23.103.151.131  → 172.16.157.86    (1.01%)
+     # 6: 91.1.87.236     → 23.134.162.183   (0.91%)
+     # 7: 172.16.191.188  → 23.13.119.138    (0.83%)
+     # 8: 91.160.203.58   → 172.16.216.205   (0.76%)
+     # 9: 91.235.88.49    → 23.72.44.228     (0.71%)
+     #10: 192.168.58.170  → 192.168.83.82    (0.67%)
+
+  📈 Concentrazione traffico:
+     Top 10 flussi:  11.8%
+     Top 100 flussi: 36.8%
+  tx=0.512 rx=8.555 Mpps delivered=98.3%  queue cores busy mean=22% min=17% max=37%  other cores 104% total
+Program terminated.
+
+=== 16 cores | gather-xdp-clone | copies=1 ===
+Running command: sudo /home/vladimiro/XDP_CLONE-conext/microbenchmark/apps/gather-xdp-clone/gather_xdp_clone enp52s0f1np1 1
+Program ready
+--- 64 B at 22.069 Mpps in
+
+[ZipfProfile PPS] Configurazione:
+  • Numero flussi: 1,000
+  • Skew Zipf: 0.6
+  ✅ Creati 1,000 stream (PPS mode)
+
+  📊 Top 10 flussi (distribuzione Zipf):
+     # 1: 23.92.14.107    → 10.1.181.174     (2.65%)
+     # 2: 91.20.102.122   → 23.107.187.57    (1.75%)
+     # 3: 192.168.214.75  → 23.151.216.36    (1.37%)
+     # 4: 192.168.87.117  → 91.157.151.108   (1.16%)
+     # 5: 23.103.151.131  → 172.16.157.86    (1.01%)
+     # 6: 91.1.87.236     → 23.134.162.183   (0.91%)
+     # 7: 172.16.191.188  → 23.13.119.138    (0.83%)
+     # 8: 91.160.203.58   → 172.16.216.205   (0.76%)
+     # 9: 91.235.88.49    → 23.72.44.228     (0.71%)
+     #10: 192.168.58.170  → 192.168.83.82    (0.67%)
+
+  📈 Concentrazione traffico:
+     Top 10 flussi:  11.8%
+     Top 100 flussi: 36.8%
+  tx=22.330 rx=43.447 Mpps delivered=97.3%  queue cores busy mean=40% min=30% max=75%  other cores 105% total
+--- 1400 B at 4.436 Mpps in
+
+[ZipfProfile PPS] Configurazione:
+  • Numero flussi: 1,000
+  • Skew Zipf: 0.6
+  ✅ Creati 1,000 stream (PPS mode)
+
+  📊 Top 10 flussi (distribuzione Zipf):
+     # 1: 23.92.14.107    → 10.1.181.174     (2.65%)
+     # 2: 91.20.102.122   → 23.107.187.57    (1.75%)
+     # 3: 192.168.214.75  → 23.151.216.36    (1.37%)
+     # 4: 192.168.87.117  → 91.157.151.108   (1.16%)
+     # 5: 23.103.151.131  → 172.16.157.86    (1.01%)
+     # 6: 91.1.87.236     → 23.134.162.183   (0.91%)
+     # 7: 172.16.191.188  → 23.13.119.138    (0.83%)
+     # 8: 91.160.203.58   → 172.16.216.205   (0.76%)
+     # 9: 91.235.88.49    → 23.72.44.228     (0.71%)
+     #10: 192.168.58.170  → 192.168.83.82    (0.67%)
+
+  📈 Concentrazione traffico:
+     Top 10 flussi:  11.8%
+     Top 100 flussi: 36.8%
+  tx=4.488 rx=8.773 Mpps delivered=97.7%  queue cores busy mean=38% min=34% max=39%  other cores 108% total
+Program terminated.
+
+=== 16 cores | gather-xdp-clone | copies=4 ===
+Running command: sudo /home/vladimiro/XDP_CLONE-conext/microbenchmark/apps/gather-xdp-clone/gather_xdp_clone enp52s0f1np1 4
+Program ready
+--- 64 B at 8.805 Mpps in
+
+[ZipfProfile PPS] Configurazione:
+  • Numero flussi: 1,000
+  • Skew Zipf: 0.6
+  ✅ Creati 1,000 stream (PPS mode)
+
+  📊 Top 10 flussi (distribuzione Zipf):
+     # 1: 23.92.14.107    → 10.1.181.174     (2.65%)
+     # 2: 91.20.102.122   → 23.107.187.57    (1.75%)
+     # 3: 192.168.214.75  → 23.151.216.36    (1.37%)
+     # 4: 192.168.87.117  → 91.157.151.108   (1.16%)
+     # 5: 23.103.151.131  → 172.16.157.86    (1.01%)
+     # 6: 91.1.87.236     → 23.134.162.183   (0.91%)
+     # 7: 172.16.191.188  → 23.13.119.138    (0.83%)
+     # 8: 91.160.203.58   → 172.16.216.205   (0.76%)
+     # 9: 91.235.88.49    → 23.72.44.228     (0.71%)
+     #10: 192.168.58.170  → 192.168.83.82    (0.67%)
+
+  📈 Concentrazione traffico:
+     Top 10 flussi:  11.8%
+     Top 100 flussi: 36.8%
+  tx=8.909 rx=43.438 Mpps delivered=97.5%  queue cores busy mean=42% min=39% max=53%  other cores 108% total
+--- 1400 B at 1.767 Mpps in
+
+[ZipfProfile PPS] Configurazione:
+  • Numero flussi: 1,000
+  • Skew Zipf: 0.6
+  ✅ Creati 1,000 stream (PPS mode)
+
+  📊 Top 10 flussi (distribuzione Zipf):
+     # 1: 23.92.14.107    → 10.1.181.174     (2.65%)
+     # 2: 91.20.102.122   → 23.107.187.57    (1.75%)
+     # 3: 192.168.214.75  → 23.151.216.36    (1.37%)
+     # 4: 192.168.87.117  → 91.157.151.108   (1.16%)
+     # 5: 23.103.151.131  → 172.16.157.86    (1.01%)
+     # 6: 91.1.87.236     → 23.134.162.183   (0.91%)
+     # 7: 172.16.191.188  → 23.13.119.138    (0.83%)
+     # 8: 91.160.203.58   → 172.16.216.205   (0.76%)
+     # 9: 91.235.88.49    → 23.72.44.228     (0.71%)
+     #10: 192.168.58.170  → 192.168.83.82    (0.67%)
+
+  📈 Concentrazione traffico:
+     Top 10 flussi:  11.8%
+     Top 100 flussi: 36.8%
+  tx=1.785 rx=8.732 Mpps delivered=97.8%  queue cores busy mean=35% min=33% max=41%  other cores 107% total
+Program terminated.
+
+=== 16 cores | gather-xdp-clone | copies=16 ===
+Running command: sudo /home/vladimiro/XDP_CLONE-conext/microbenchmark/apps/gather-xdp-clone/gather_xdp_clone enp52s0f1np1 16
+Program ready
+--- 64 B at 2.501 Mpps in
+
+[ZipfProfile PPS] Configurazione:
+  • Numero flussi: 1,000
+  • Skew Zipf: 0.6
+  ✅ Creati 1,000 stream (PPS mode)
+
+  📊 Top 10 flussi (distribuzione Zipf):
+     # 1: 23.92.14.107    → 10.1.181.174     (2.65%)
+     # 2: 91.20.102.122   → 23.107.187.57    (1.75%)
+     # 3: 192.168.214.75  → 23.151.216.36    (1.37%)
+     # 4: 192.168.87.117  → 91.157.151.108   (1.16%)
+     # 5: 23.103.151.131  → 172.16.157.86    (1.01%)
+     # 6: 91.1.87.236     → 23.134.162.183   (0.91%)
+     # 7: 172.16.191.188  → 23.13.119.138    (0.83%)
+     # 8: 91.160.203.58   → 172.16.216.205   (0.76%)
+     # 9: 91.235.88.49    → 23.72.44.228     (0.71%)
+     #10: 192.168.58.170  → 192.168.83.82    (0.67%)
+
+  📈 Concentrazione traffico:
+     Top 10 flussi:  11.8%
+     Top 100 flussi: 36.8%
+  tx=2.529 rx=41.880 Mpps delivered=97.4%  queue cores busy mean=47% min=43% max=53%  other cores 109% total
+--- 1400 B at 0.515 Mpps in
+
+[ZipfProfile PPS] Configurazione:
+  • Numero flussi: 1,000
+  • Skew Zipf: 0.6
+  ✅ Creati 1,000 stream (PPS mode)
+
+  📊 Top 10 flussi (distribuzione Zipf):
+     # 1: 23.92.14.107    → 10.1.181.174     (2.65%)
+     # 2: 91.20.102.122   → 23.107.187.57    (1.75%)
+     # 3: 192.168.214.75  → 23.151.216.36    (1.37%)
+     # 4: 192.168.87.117  → 91.157.151.108   (1.16%)
+     # 5: 23.103.151.131  → 172.16.157.86    (1.01%)
+     # 6: 91.1.87.236     → 23.134.162.183   (0.91%)
+     # 7: 172.16.191.188  → 23.13.119.138    (0.83%)
+     # 8: 91.160.203.58   → 172.16.216.205   (0.76%)
+     # 9: 91.235.88.49    → 23.72.44.228     (0.71%)
+     #10: 192.168.58.170  → 192.168.83.82    (0.67%)
+
+  📈 Concentrazione traffico:
+     Top 10 flussi:  11.8%
+     Top 100 flussi: 36.8%
+  tx=0.520 rx=8.762 Mpps delivered=99.1%  queue cores busy mean=18% min=15% max=23%  other cores 104% total
+Program terminated.
+
+=== 16 cores | xdp-bpf-f-broadcast | copies=1 ===
+Running command: sudo /home/vladimiro/XDP_CLONE-conext/microbenchmark/apps/xdp-bpf-f-broadcast/xdp_bpf_f_broadcast enp52s0f1np1 1
+Program ready
+--- 64 B at 24.134 Mpps in
+
+[ZipfProfile PPS] Configurazione:
+  • Numero flussi: 1,000
+  • Skew Zipf: 0.6
+  ✅ Creati 1,000 stream (PPS mode)
+
+  📊 Top 10 flussi (distribuzione Zipf):
+     # 1: 23.92.14.107    → 10.1.181.174     (2.65%)
+     # 2: 91.20.102.122   → 23.107.187.57    (1.75%)
+     # 3: 192.168.214.75  → 23.151.216.36    (1.37%)
+     # 4: 192.168.87.117  → 91.157.151.108   (1.16%)
+     # 5: 23.103.151.131  → 172.16.157.86    (1.01%)
+     # 6: 91.1.87.236     → 23.134.162.183   (0.91%)
+     # 7: 172.16.191.188  → 23.13.119.138    (0.83%)
+     # 8: 91.160.203.58   → 172.16.216.205   (0.76%)
+     # 9: 91.235.88.49    → 23.72.44.228     (0.71%)
+     #10: 192.168.58.170  → 192.168.83.82    (0.67%)
+
+  📈 Concentrazione traffico:
+     Top 10 flussi:  11.8%
+     Top 100 flussi: 36.8%
+  tx=24.434 rx=47.900 Mpps delivered=98.0%  queue cores busy mean=85% min=77% max=100%  other cores 6% total
+--- 1400 B at 4.094 Mpps in
+
+[ZipfProfile PPS] Configurazione:
+  • Numero flussi: 1,000
+  • Skew Zipf: 0.6
+  ✅ Creati 1,000 stream (PPS mode)
+
+  📊 Top 10 flussi (distribuzione Zipf):
+     # 1: 23.92.14.107    → 10.1.181.174     (2.65%)
+     # 2: 91.20.102.122   → 23.107.187.57    (1.75%)
+     # 3: 192.168.214.75  → 23.151.216.36    (1.37%)
+     # 4: 192.168.87.117  → 91.157.151.108   (1.16%)
+     # 5: 23.103.151.131  → 172.16.157.86    (1.01%)
+     # 6: 91.1.87.236     → 23.134.162.183   (0.91%)
+     # 7: 172.16.191.188  → 23.13.119.138    (0.83%)
+     # 8: 91.160.203.58   → 172.16.216.205   (0.76%)
+     # 9: 91.235.88.49    → 23.72.44.228     (0.71%)
+     #10: 192.168.58.170  → 192.168.83.82    (0.67%)
+
+  📈 Concentrazione traffico:
+     Top 10 flussi:  11.8%
+     Top 100 flussi: 36.8%
+  tx=4.132 rx=8.125 Mpps delivered=98.3%  queue cores busy mean=65% min=63% max=72%  other cores 5% total
+Program terminated.
+
+=== 16 cores | xdp-bpf-f-broadcast | copies=4 ===
+Running command: sudo /home/vladimiro/XDP_CLONE-conext/microbenchmark/apps/xdp-bpf-f-broadcast/xdp_bpf_f_broadcast enp52s0f1np1 4
+Program ready
+--- 64 B at 9.090 Mpps in
+
+[ZipfProfile PPS] Configurazione:
+  • Numero flussi: 1,000
+  • Skew Zipf: 0.6
+  ✅ Creati 1,000 stream (PPS mode)
+
+  📊 Top 10 flussi (distribuzione Zipf):
+     # 1: 23.92.14.107    → 10.1.181.174     (2.65%)
+     # 2: 91.20.102.122   → 23.107.187.57    (1.75%)
+     # 3: 192.168.214.75  → 23.151.216.36    (1.37%)
+     # 4: 192.168.87.117  → 91.157.151.108   (1.16%)
+     # 5: 23.103.151.131  → 172.16.157.86    (1.01%)
+     # 6: 91.1.87.236     → 23.134.162.183   (0.91%)
+     # 7: 172.16.191.188  → 23.13.119.138    (0.83%)
+     # 8: 91.160.203.58   → 172.16.216.205   (0.76%)
+     # 9: 91.235.88.49    → 23.72.44.228     (0.71%)
+     #10: 192.168.58.170  → 192.168.83.82    (0.67%)
+
+  📈 Concentrazione traffico:
+     Top 10 flussi:  11.8%
+     Top 100 flussi: 36.8%
+  tx=9.226 rx=45.490 Mpps delivered=98.6%  queue cores busy mean=86% min=83% max=100%  other cores 5% total
+--- 1400 B at 1.673 Mpps in
+
+[ZipfProfile PPS] Configurazione:
+  • Numero flussi: 1,000
+  • Skew Zipf: 0.6
+  ✅ Creati 1,000 stream (PPS mode)
+
+  📊 Top 10 flussi (distribuzione Zipf):
+     # 1: 23.92.14.107    → 10.1.181.174     (2.65%)
+     # 2: 91.20.102.122   → 23.107.187.57    (1.75%)
+     # 3: 192.168.214.75  → 23.151.216.36    (1.37%)
+     # 4: 192.168.87.117  → 91.157.151.108   (1.16%)
+     # 5: 23.103.151.131  → 172.16.157.86    (1.01%)
+     # 6: 91.1.87.236     → 23.134.162.183   (0.91%)
+     # 7: 172.16.191.188  → 23.13.119.138    (0.83%)
+     # 8: 91.160.203.58   → 172.16.216.205   (0.76%)
+     # 9: 91.235.88.49    → 23.72.44.228     (0.71%)
+     #10: 192.168.58.170  → 192.168.83.82    (0.67%)
+
+  📈 Concentrazione traffico:
+     Top 10 flussi:  11.8%
+     Top 100 flussi: 36.8%
+  tx=1.688 rx=8.276 Mpps delivered=98.1%  queue cores busy mean=53% min=47% max=70%  other cores 6% total
+Program terminated.
+
+=== 16 cores | xdp-bpf-f-broadcast | copies=16 ===
+Running command: sudo /home/vladimiro/XDP_CLONE-conext/microbenchmark/apps/xdp-bpf-f-broadcast/xdp_bpf_f_broadcast enp52s0f1np1 16
+Program ready
+--- 64 B at 1.525 Mpps in
+
+[ZipfProfile PPS] Configurazione:
+  • Numero flussi: 1,000
+  • Skew Zipf: 0.6
+  ✅ Creati 1,000 stream (PPS mode)
+
+  📊 Top 10 flussi (distribuzione Zipf):
+     # 1: 23.92.14.107    → 10.1.181.174     (2.65%)
+     # 2: 91.20.102.122   → 23.107.187.57    (1.75%)
+     # 3: 192.168.214.75  → 23.151.216.36    (1.37%)
+     # 4: 192.168.87.117  → 91.157.151.108   (1.16%)
+     # 5: 23.103.151.131  → 172.16.157.86    (1.01%)
+     # 6: 91.1.87.236     → 23.134.162.183   (0.91%)
+     # 7: 172.16.191.188  → 23.13.119.138    (0.83%)
+     # 8: 91.160.203.58   → 172.16.216.205   (0.76%)
+     # 9: 91.235.88.49    → 23.72.44.228     (0.71%)
+     #10: 192.168.58.170  → 192.168.83.82    (0.67%)
+
+  📈 Concentrazione traffico:
+     Top 10 flussi:  11.8%
+     Top 100 flussi: 36.8%
+  tx=1.614 rx=17.549 Mpps delivered=64.0%  queue cores busy mean=100% min=100% max=100%  other cores 17% total
+--- 1400 B at 0.505 Mpps in
+
+[ZipfProfile PPS] Configurazione:
+  • Numero flussi: 1,000
+  • Skew Zipf: 0.6
+  ✅ Creati 1,000 stream (PPS mode)
+
+  📊 Top 10 flussi (distribuzione Zipf):
+     # 1: 23.92.14.107    → 10.1.181.174     (2.65%)
+     # 2: 91.20.102.122   → 23.107.187.57    (1.75%)
+     # 3: 192.168.214.75  → 23.151.216.36    (1.37%)
+     # 4: 192.168.87.117  → 91.157.151.108   (1.16%)
+     # 5: 23.103.151.131  → 172.16.157.86    (1.01%)
+     # 6: 91.1.87.236     → 23.134.162.183   (0.91%)
+     # 7: 172.16.191.188  → 23.13.119.138    (0.83%)
+     # 8: 91.160.203.58   → 172.16.216.205   (0.76%)
+     # 9: 91.235.88.49    → 23.72.44.228     (0.71%)
+     #10: 192.168.58.170  → 192.168.83.82    (0.67%)
+
+  📈 Concentrazione traffico:
+     Top 10 flussi:  11.8%
+     Top 100 flussi: 36.8%
+  tx=0.509 rx=8.591 Mpps delivered=99.3%  queue cores busy mean=33% min=26% max=61%  other cores 9% total
+Program terminated.
+
+=== 16 cores | inline-xdp-clone | copies=1 ===
+Running command: sudo /home/vladimiro/XDP_CLONE-conext/microbenchmark/apps/inline-xdp-clone/inline_xdp_clone enp52s0f1np1 1
+Program ready
+--- 64 B at 22.932 Mpps in
+
+[ZipfProfile PPS] Configurazione:
+  • Numero flussi: 1,000
+  • Skew Zipf: 0.6
+  ✅ Creati 1,000 stream (PPS mode)
+
+  📊 Top 10 flussi (distribuzione Zipf):
+     # 1: 23.92.14.107    → 10.1.181.174     (2.65%)
+     # 2: 91.20.102.122   → 23.107.187.57    (1.75%)
+     # 3: 192.168.214.75  → 23.151.216.36    (1.37%)
+     # 4: 192.168.87.117  → 91.157.151.108   (1.16%)
+     # 5: 23.103.151.131  → 172.16.157.86    (1.01%)
+     # 6: 91.1.87.236     → 23.134.162.183   (0.91%)
+     # 7: 172.16.191.188  → 23.13.119.138    (0.83%)
+     # 8: 91.160.203.58   → 172.16.216.205   (0.76%)
+     # 9: 91.235.88.49    → 23.72.44.228     (0.71%)
+     #10: 192.168.58.170  → 192.168.83.82    (0.67%)
+
+  📈 Concentrazione traffico:
+     Top 10 flussi:  11.8%
+     Top 100 flussi: 36.8%
+  tx=23.199 rx=45.505 Mpps delivered=98.1%  queue cores busy mean=35% min=26% max=55%  other cores 108% total
+--- 1400 B at 4.450 Mpps in
+
+[ZipfProfile PPS] Configurazione:
+  • Numero flussi: 1,000
+  • Skew Zipf: 0.6
+  ✅ Creati 1,000 stream (PPS mode)
+
+  📊 Top 10 flussi (distribuzione Zipf):
+     # 1: 23.92.14.107    → 10.1.181.174     (2.65%)
+     # 2: 91.20.102.122   → 23.107.187.57    (1.75%)
+     # 3: 192.168.214.75  → 23.151.216.36    (1.37%)
+     # 4: 192.168.87.117  → 91.157.151.108   (1.16%)
+     # 5: 23.103.151.131  → 172.16.157.86    (1.01%)
+     # 6: 91.1.87.236     → 23.134.162.183   (0.91%)
+     # 7: 172.16.191.188  → 23.13.119.138    (0.83%)
+     # 8: 91.160.203.58   → 172.16.216.205   (0.76%)
+     # 9: 91.235.88.49    → 23.72.44.228     (0.71%)
+     #10: 192.168.58.170  → 192.168.83.82    (0.67%)
+
+  📈 Concentrazione traffico:
+     Top 10 flussi:  11.8%
+     Top 100 flussi: 36.8%
+  tx=4.498 rx=8.846 Mpps delivered=98.3%  queue cores busy mean=37% min=29% max=39%  other cores 107% total
+Program terminated.
+
+=== 16 cores | inline-xdp-clone | copies=4 ===
+Running command: sudo /home/vladimiro/XDP_CLONE-conext/microbenchmark/apps/inline-xdp-clone/inline_xdp_clone enp52s0f1np1 4
+Program ready
+--- 64 B at 9.246 Mpps in
+
+[ZipfProfile PPS] Configurazione:
+  • Numero flussi: 1,000
+  • Skew Zipf: 0.6
+  ✅ Creati 1,000 stream (PPS mode)
+
+  📊 Top 10 flussi (distribuzione Zipf):
+     # 1: 23.92.14.107    → 10.1.181.174     (2.65%)
+     # 2: 91.20.102.122   → 23.107.187.57    (1.75%)
+     # 3: 192.168.214.75  → 23.151.216.36    (1.37%)
+     # 4: 192.168.87.117  → 91.157.151.108   (1.16%)
+     # 5: 23.103.151.131  → 172.16.157.86    (1.01%)
+     # 6: 91.1.87.236     → 23.134.162.183   (0.91%)
+     # 7: 172.16.191.188  → 23.13.119.138    (0.83%)
+     # 8: 91.160.203.58   → 172.16.216.205   (0.76%)
+     # 9: 91.235.88.49    → 23.72.44.228     (0.71%)
+     #10: 192.168.58.170  → 192.168.83.82    (0.67%)
+
+  📈 Concentrazione traffico:
+     Top 10 flussi:  11.8%
+     Top 100 flussi: 36.8%
+  tx=9.348 rx=46.007 Mpps delivered=98.4%  queue cores busy mean=37% min=36% max=42%  other cores 106% total
+--- 1400 B at 1.778 Mpps in
+
+[ZipfProfile PPS] Configurazione:
+  • Numero flussi: 1,000
+  • Skew Zipf: 0.6
+  ✅ Creati 1,000 stream (PPS mode)
+
+  📊 Top 10 flussi (distribuzione Zipf):
+     # 1: 23.92.14.107    → 10.1.181.174     (2.65%)
+     # 2: 91.20.102.122   → 23.107.187.57    (1.75%)
+     # 3: 192.168.214.75  → 23.151.216.36    (1.37%)
+     # 4: 192.168.87.117  → 91.157.151.108   (1.16%)
+     # 5: 23.103.151.131  → 172.16.157.86    (1.01%)
+     # 6: 91.1.87.236     → 23.134.162.183   (0.91%)
+     # 7: 172.16.191.188  → 23.13.119.138    (0.83%)
+     # 8: 91.160.203.58   → 172.16.216.205   (0.76%)
+     # 9: 91.235.88.49    → 23.72.44.228     (0.71%)
+     #10: 192.168.58.170  → 192.168.83.82    (0.67%)
+
+  📈 Concentrazione traffico:
+     Top 10 flussi:  11.8%
+     Top 100 flussi: 36.8%
+  tx=1.799 rx=8.835 Mpps delivered=98.2%  queue cores busy mean=35% min=27% max=41%  other cores 104% total
+Program terminated.
+
+=== 16 cores | inline-xdp-clone | copies=16 ===
+Running command: sudo /home/vladimiro/XDP_CLONE-conext/microbenchmark/apps/inline-xdp-clone/inline_xdp_clone enp52s0f1np1 16
+Program ready
+--- 64 B at 2.650 Mpps in
+
+[ZipfProfile PPS] Configurazione:
+  • Numero flussi: 1,000
+  • Skew Zipf: 0.6
+  ✅ Creati 1,000 stream (PPS mode)
+
+  📊 Top 10 flussi (distribuzione Zipf):
+     # 1: 23.92.14.107    → 10.1.181.174     (2.65%)
+     # 2: 91.20.102.122   → 23.107.187.57    (1.75%)
+     # 3: 192.168.214.75  → 23.151.216.36    (1.37%)
+     # 4: 192.168.87.117  → 91.157.151.108   (1.16%)
+     # 5: 23.103.151.131  → 172.16.157.86    (1.01%)
+     # 6: 91.1.87.236     → 23.134.162.183   (0.91%)
+     # 7: 172.16.191.188  → 23.13.119.138    (0.83%)
+     # 8: 91.160.203.58   → 172.16.216.205   (0.76%)
+     # 9: 91.235.88.49    → 23.72.44.228     (0.71%)
+     #10: 192.168.58.170  → 192.168.83.82    (0.67%)
+
+  📈 Concentrazione traffico:
+     Top 10 flussi:  11.8%
+     Top 100 flussi: 36.8%
+  tx=2.679 rx=44.130 Mpps delivered=96.9%  queue cores busy mean=47% min=43% max=51%  other cores 103% total
+--- 1400 B at 0.523 Mpps in
+
+[ZipfProfile PPS] Configurazione:
+  • Numero flussi: 1,000
+  • Skew Zipf: 0.6
+  ✅ Creati 1,000 stream (PPS mode)
+
+  📊 Top 10 flussi (distribuzione Zipf):
+     # 1: 23.92.14.107    → 10.1.181.174     (2.65%)
+     # 2: 91.20.102.122   → 23.107.187.57    (1.75%)
+     # 3: 192.168.214.75  → 23.151.216.36    (1.37%)
+     # 4: 192.168.87.117  → 91.157.151.108   (1.16%)
+     # 5: 23.103.151.131  → 172.16.157.86    (1.01%)
+     # 6: 91.1.87.236     → 23.134.162.183   (0.91%)
+     # 7: 172.16.191.188  → 23.13.119.138    (0.83%)
+     # 8: 91.160.203.58   → 172.16.216.205   (0.76%)
+     # 9: 91.235.88.49    → 23.72.44.228     (0.71%)
+     #10: 192.168.58.170  → 192.168.83.82    (0.67%)
+
+  📈 Concentrazione traffico:
+     Top 10 flussi:  11.8%
+     Top 100 flussi: 36.8%
+  tx=0.529 rx=8.839 Mpps delivered=98.4%  queue cores busy mean=18% min=15% max=23%  other cores 104% total
+Program terminated.
+
+=== 16 cores | tc-clone | copies=1 ===
+Running command: sudo /home/vladimiro/XDP_CLONE-conext/microbenchmark/apps/tc-clone/tc_clone enp52s0f1np1 1
+Program ready
+--- 64 B at 4.546 Mpps in
+
+[ZipfProfile PPS] Configurazione:
+  • Numero flussi: 1,000
+  • Skew Zipf: 0.6
+  ✅ Creati 1,000 stream (PPS mode)
+
+  📊 Top 10 flussi (distribuzione Zipf):
+     # 1: 23.92.14.107    → 10.1.181.174     (2.65%)
+     # 2: 91.20.102.122   → 23.107.187.57    (1.75%)
+     # 3: 192.168.214.75  → 23.151.216.36    (1.37%)
+     # 4: 192.168.87.117  → 91.157.151.108   (1.16%)
+     # 5: 23.103.151.131  → 172.16.157.86    (1.01%)
+     # 6: 91.1.87.236     → 23.134.162.183   (0.91%)
+     # 7: 172.16.191.188  → 23.13.119.138    (0.83%)
+     # 8: 91.160.203.58   → 172.16.216.205   (0.76%)
+     # 9: 91.235.88.49    → 23.72.44.228     (0.71%)
+     #10: 192.168.58.170  → 192.168.83.82    (0.67%)
+
+  📈 Concentrazione traffico:
+     Top 10 flussi:  11.8%
+     Top 100 flussi: 36.8%
+  tx=4.618 rx=9.006 Mpps delivered=97.5%  queue cores busy mean=80% min=63% max=100%  other cores 7% total
+--- 1400 B at 4.433 Mpps in
+
+[ZipfProfile PPS] Configurazione:
+  • Numero flussi: 1,000
+  • Skew Zipf: 0.6
+  ✅ Creati 1,000 stream (PPS mode)
+
+  📊 Top 10 flussi (distribuzione Zipf):
+     # 1: 23.92.14.107    → 10.1.181.174     (2.65%)
+     # 2: 91.20.102.122   → 23.107.187.57    (1.75%)
+     # 3: 192.168.214.75  → 23.151.216.36    (1.37%)
+     # 4: 192.168.87.117  → 91.157.151.108   (1.16%)
+     # 5: 23.103.151.131  → 172.16.157.86    (1.01%)
+     # 6: 91.1.87.236     → 23.134.162.183   (0.91%)
+     # 7: 172.16.191.188  → 23.13.119.138    (0.83%)
+     # 8: 91.160.203.58   → 172.16.216.205   (0.76%)
+     # 9: 91.235.88.49    → 23.72.44.228     (0.71%)
+     #10: 192.168.58.170  → 192.168.83.82    (0.67%)
+
+  📈 Concentrazione traffico:
+     Top 10 flussi:  11.8%
+     Top 100 flussi: 36.8%
+  tx=4.492 rx=8.858 Mpps delivered=98.6%  queue cores busy mean=72% min=55% max=100%  other cores 9% total
+Program terminated.
+
+=== 16 cores | tc-clone | copies=4 ===
+Running command: sudo /home/vladimiro/XDP_CLONE-conext/microbenchmark/apps/tc-clone/tc_clone enp52s0f1np1 4
+Program ready
+--- 64 B at 1.923 Mpps in
+
+[ZipfProfile PPS] Configurazione:
+  • Numero flussi: 1,000
+  • Skew Zipf: 0.6
+  ✅ Creati 1,000 stream (PPS mode)
+
+  📊 Top 10 flussi (distribuzione Zipf):
+     # 1: 23.92.14.107    → 10.1.181.174     (2.65%)
+     # 2: 91.20.102.122   → 23.107.187.57    (1.75%)
+     # 3: 192.168.214.75  → 23.151.216.36    (1.37%)
+     # 4: 192.168.87.117  → 91.157.151.108   (1.16%)
+     # 5: 23.103.151.131  → 172.16.157.86    (1.01%)
+     # 6: 91.1.87.236     → 23.134.162.183   (0.91%)
+     # 7: 172.16.191.188  → 23.13.119.138    (0.83%)
+     # 8: 91.160.203.58   → 172.16.216.205   (0.76%)
+     # 9: 91.235.88.49    → 23.72.44.228     (0.71%)
+     #10: 192.168.58.170  → 192.168.83.82    (0.67%)
+
+  📈 Concentrazione traffico:
+     Top 10 flussi:  11.8%
+     Top 100 flussi: 36.8%
+  tx=1.951 rx=9.627 Mpps delivered=98.7%  queue cores busy mean=75% min=58% max=100%  other cores 10% total
+--- 1400 B at 1.760 Mpps in
+
+[ZipfProfile PPS] Configurazione:
+  • Numero flussi: 1,000
+  • Skew Zipf: 0.6
+  ✅ Creati 1,000 stream (PPS mode)
+
+  📊 Top 10 flussi (distribuzione Zipf):
+     # 1: 23.92.14.107    → 10.1.181.174     (2.65%)
+     # 2: 91.20.102.122   → 23.107.187.57    (1.75%)
+     # 3: 192.168.214.75  → 23.151.216.36    (1.37%)
+     # 4: 192.168.87.117  → 91.157.151.108   (1.16%)
+     # 5: 23.103.151.131  → 172.16.157.86    (1.01%)
+     # 6: 91.1.87.236     → 23.134.162.183   (0.91%)
+     # 7: 172.16.191.188  → 23.13.119.138    (0.83%)
+     # 8: 91.160.203.58   → 172.16.216.205   (0.76%)
+     # 9: 91.235.88.49    → 23.72.44.228     (0.71%)
+     #10: 192.168.58.170  → 192.168.83.82    (0.67%)
+
+  📈 Concentrazione traffico:
+     Top 10 flussi:  11.8%
+     Top 100 flussi: 36.8%
+  tx=1.781 rx=8.761 Mpps delivered=98.4%  queue cores busy mean=69% min=52% max=100%  other cores 10% total
+Program terminated.
+
+=== 16 cores | tc-clone | copies=16 ===
+Running command: sudo /home/vladimiro/XDP_CLONE-conext/microbenchmark/apps/tc-clone/tc_clone enp52s0f1np1 16
+Program ready
+--- 64 B at 0.565 Mpps in
+
+[ZipfProfile PPS] Configurazione:
+  • Numero flussi: 1,000
+  • Skew Zipf: 0.6
+  ✅ Creati 1,000 stream (PPS mode)
+
+  📊 Top 10 flussi (distribuzione Zipf):
+     # 1: 23.92.14.107    → 10.1.181.174     (2.65%)
+     # 2: 91.20.102.122   → 23.107.187.57    (1.75%)
+     # 3: 192.168.214.75  → 23.151.216.36    (1.37%)
+     # 4: 192.168.87.117  → 91.157.151.108   (1.16%)
+     # 5: 23.103.151.131  → 172.16.157.86    (1.01%)
+     # 6: 91.1.87.236     → 23.134.162.183   (0.91%)
+     # 7: 172.16.191.188  → 23.13.119.138    (0.83%)
+     # 8: 91.160.203.58   → 172.16.216.205   (0.76%)
+     # 9: 91.235.88.49    → 23.72.44.228     (0.71%)
+     #10: 192.168.58.170  → 192.168.83.82    (0.67%)
+
+  📈 Concentrazione traffico:
+     Top 10 flussi:  11.8%
+     Top 100 flussi: 36.8%
+  tx=0.573 rx=9.585 Mpps delivered=98.5%  queue cores busy mean=81% min=64% max=100%  other cores 7% total
+--- 1400 B at 0.490 Mpps in
+
+[ZipfProfile PPS] Configurazione:
+  • Numero flussi: 1,000
+  • Skew Zipf: 0.6
+  ✅ Creati 1,000 stream (PPS mode)
+
+  📊 Top 10 flussi (distribuzione Zipf):
+     # 1: 23.92.14.107    → 10.1.181.174     (2.65%)
+     # 2: 91.20.102.122   → 23.107.187.57    (1.75%)
+     # 3: 192.168.214.75  → 23.151.216.36    (1.37%)
+     # 4: 192.168.87.117  → 91.157.151.108   (1.16%)
+     # 5: 23.103.151.131  → 172.16.157.86    (1.01%)
+     # 6: 91.1.87.236     → 23.134.162.183   (0.91%)
+     # 7: 172.16.191.188  → 23.13.119.138    (0.83%)
+     # 8: 91.160.203.58   → 172.16.216.205   (0.76%)
+     # 9: 91.235.88.49    → 23.72.44.228     (0.71%)
+     #10: 192.168.58.170  → 192.168.83.82    (0.67%)
+
+  📈 Concentrazione traffico:
+     Top 10 flussi:  11.8%
+     Top 100 flussi: 36.8%
+  tx=0.497 rx=8.441 Mpps delivered=100.0%  queue cores busy mean=67% min=52% max=99%  other cores 5% total
+Program terminated.
+governor schedutil: set on 32 cores
+NIC restored

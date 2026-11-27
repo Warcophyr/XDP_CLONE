@@ -1,0 +1,7 @@
+16:16:14 1. Flexicast end to end (new modes) done
+16:16:15 2. Onyx smoke
+16:16:16    exit 1
+16:16:16    0 rows, not ok: none; onyx/READY left to a look by hand
+16:16:16 3. TRex
+16:16:16    starting TRex on grecale (tmux trex-restored)
+16:16:40    TRex up

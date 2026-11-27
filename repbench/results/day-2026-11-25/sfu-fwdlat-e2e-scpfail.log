@@ -1,0 +1,16 @@
+/trex/v3.08/external_libs/scapy-2.4.3/scapy/layers/ipsec.py:469: CryptographyDeprecationWarning: Blowfish has been deprecated
+  cipher=algorithms.Blowfish,
+/trex/v3.08/external_libs/scapy-2.4.3/scapy/layers/ipsec.py:483: CryptographyDeprecationWarning: CAST5 has been deprecated
+  cipher=algorithms.CAST5,
+scp: dest open "XDP_CLONE/scallop/test/rtpclock.py": No such file or directory
+scp: failed to upload file /home/vladimiro/XDP_CLONE/scallop/test/rtpclock.py to XDP_CLONE/scallop/test/rtpclock.py
+[preflight] enp52s0f1np1: rx_striding_rq=off, xdp_tx_mpwqe=off
+Traceback (most recent call last):
+  File "/home/vladimiro/XDP_CLONE/repbench/../scallop/scripts/fwdlat_e2e.py", line 149, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/vladimiro/XDP_CLONE/repbench/../scallop/scripts/fwdlat_e2e.py", line 95, in main
+    sp.run(["scp", "-q", os.path.join(ROOT, "scallop/test/rtpclock.py"),
+  File "/usr/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['scp', '-q', '/home/vladimiro/XDP_CLONE/scallop/test/rtpclock.py', 'grecale:XDP_CLONE/scallop/test/rtpclock.py']' returned non-zero exit status 1.

@@ -1,0 +1,8 @@
+receiver  0  10.99.0.10  d2:db:f9:48:03:24
+receiver  1  10.99.0.11  ce:fb:0d:ed:bd:5c
+tc on eth0 ingress: flexicast 10.99.0.1:4433 -> 2 receivers
+pid 371086
+BPF program attached
+ready
+
+detached

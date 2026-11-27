@@ -1,0 +1,103 @@
+/trex/v3.08/external_libs/scapy-2.4.3/scapy/layers/ipsec.py:469: CryptographyDeprecationWarning: Blowfish has been deprecated
+  cipher=algorithms.Blowfish,
+/trex/v3.08/external_libs/scapy-2.4.3/scapy/layers/ipsec.py:483: CryptographyDeprecationWarning: CAST5 has been deprecated
+  cipher=algorithms.CAST5,
+[preflight] enp52s0f1np1: rx_striding_rq=off
+governor performance: set on 32 cores
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator.bpf.o -r results/day-2026-11-25/sfu-ms/conf/gate-ms/receivers.conf -x results/day-2026-11-25/sfu-ms/conf/gate-ms/hosts.conf -f 192.168.101.1 -p 3000 
+Program ready
+Running command: env SFU_LISTEN=192.168.101.1 SFU_PORT=3000 SFU_RECEIVERS='10.200.0.1:40000 10.200.0.2:40001 10.200.0.3:40002 10.200.0.4:40003' taskset -c 6 node /home/vladimiro/XDP_CLONE/scallop/mediasoup/sfu.js 
+Program ready
+23:45:56    calibration: 4.0000 frames per packet measured, 4.0000 expected -> OK
+23:45:56   gate ms: fan-out OK; wire check not applicable
+Program terminated.
+Program terminated.
+23:45:57 == N 2 ms (expected 2.000 frames per packet)
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator.bpf.o -r results/day-2026-11-25/sfu-ms/conf/ms-2/receivers.conf -x results/day-2026-11-25/sfu-ms/conf/ms-2/hosts.conf -f 192.168.101.1 -p 3000 
+Program ready
+Running command: env SFU_LISTEN=192.168.101.1 SFU_PORT=3000 SFU_RECEIVERS='10.200.0.1:40000 10.200.0.2:40001' taskset -c 6 node /home/vladimiro/XDP_CLONE/scallop/mediasoup/sfu.js 
+Program ready
+23:46:06    calibration: 2.0000 frames per packet measured, 2.0000 expected -> OK
+23:46:13     search      20.0 kpps -> tx      20.1 rx      40.1 kfps fanout 2.000/2.0 deliv 100.002% OK rep-cpu   6.5%
+23:46:20     search      40.0 kpps -> tx      40.1 rx      80.2 kfps fanout 2.000/2.0 deliv 100.002% OK rep-cpu  10.0%
+23:46:27     search      80.0 kpps -> tx      80.2 rx     160.5 kfps fanout 2.000/2.0 deliv 100.002% OK rep-cpu  16.5%
+23:46:34     search     160.0 kpps -> tx     160.4 rx     234.9 kfps fanout 1.464/2.0 deliv  73.219% LOSS rep-cpu  20.3%
+23:46:41     search     120.0 kpps -> tx     120.3 rx     238.0 kfps fanout 1.977/2.0 deliv  98.872% LOSS rep-cpu  17.5%
+23:46:48     search     100.0 kpps -> tx     100.3 rx     200.6 kfps fanout 2.000/2.0 deliv 100.004% OK rep-cpu  18.8%
+23:46:55     search     110.0 kpps -> tx     110.3 rx     220.6 kfps fanout 2.000/2.0 deliv  99.976% OK rep-cpu  15.3%
+23:47:02     search     115.0 kpps -> tx     115.3 rx     230.7 kfps fanout 2.000/2.0 deliv 100.006% OK rep-cpu  17.3%
+23:47:09     search     117.5 kpps -> tx     117.8 rx     229.2 kfps fanout 1.945/2.0 deliv  97.267% LOSS rep-cpu  17.0%
+23:47:44    NDR 115.0 kpps in = 0.230 Mfps out, confirm 2/3; at 100 kpps fanout 2.000 cpu 14.5%
+Program terminated.
+Program terminated.
+23:47:44 == N 4 ms (expected 4.000 frames per packet)
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator.bpf.o -r results/day-2026-11-25/sfu-ms/conf/ms-4/receivers.conf -x results/day-2026-11-25/sfu-ms/conf/ms-4/hosts.conf -f 192.168.101.1 -p 3000 
+Program ready
+Running command: env SFU_LISTEN=192.168.101.1 SFU_PORT=3000 SFU_RECEIVERS='10.200.0.1:40000 10.200.0.2:40001 10.200.0.3:40002 10.200.0.4:40003' taskset -c 6 node /home/vladimiro/XDP_CLONE/scallop/mediasoup/sfu.js 
+Program ready
+23:47:53    calibration: 4.0000 frames per packet measured, 4.0000 expected -> OK
+23:48:00     search      20.0 kpps -> tx      20.1 rx      80.2 kfps fanout 4.000/4.0 deliv 100.000% OK rep-cpu   6.8%
+23:48:07     search      40.0 kpps -> tx      40.1 rx     160.3 kfps fanout 3.996/4.0 deliv  99.903% OK rep-cpu   9.3%
+23:48:15     search      80.0 kpps -> tx      80.2 rx     271.2 kfps fanout 3.381/4.0 deliv  84.525% LOSS rep-cpu  13.5%
+23:48:22     search      60.0 kpps -> tx      60.2 rx     240.7 kfps fanout 4.000/4.0 deliv 100.002% OK rep-cpu  15.3%
+23:48:29     search      70.0 kpps -> tx      70.2 rx     266.6 kfps fanout 3.796/4.0 deliv  94.911% LOSS rep-cpu  10.8%
+23:48:36     search      65.0 kpps -> tx      65.2 rx     260.6 kfps fanout 3.997/4.0 deliv  99.933% OK rep-cpu  12.0%
+23:48:43     search      67.5 kpps -> tx      67.7 rx     258.0 kfps fanout 3.810/4.0 deliv  95.261% LOSS rep-cpu  14.0%
+23:48:50     search      66.2 kpps -> tx      66.5 rx     265.9 kfps fanout 4.000/4.0 deliv 100.008% OK rep-cpu  10.5%
+23:49:24    NDR 66.2 kpps in = 0.265 Mfps out, confirm 0/3; at 100 kpps fanout 2.588 cpu 14.4%
+Program terminated.
+Program terminated.
+23:49:25 == N 8 ms (expected 8.000 frames per packet)
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator.bpf.o -r results/day-2026-11-25/sfu-ms/conf/ms-8/receivers.conf -x results/day-2026-11-25/sfu-ms/conf/ms-8/hosts.conf -f 192.168.101.1 -p 3000 
+Program ready
+Running command: env SFU_LISTEN=192.168.101.1 SFU_PORT=3000 SFU_RECEIVERS='10.200.0.1:40000 10.200.0.2:40001 10.200.0.3:40002 10.200.0.4:40003 10.200.0.5:40004 10.200.0.6:40005 10.200.0.7:40006 10.200.0.8:40007' taskset -c 6 node /home/vladimiro/XDP_CLONE/scallop/mediasoup/sfu.js 
+Program ready
+23:49:34    calibration: 8.0003 frames per packet measured, 8.0000 expected -> OK
+23:49:41     search      20.0 kpps -> tx      20.1 rx     160.5 kfps fanout 8.000/8.000279363052242 deliv 100.001% OK rep-cpu   6.3%
+23:49:48     search      40.0 kpps -> tx      40.1 rx     292.8 kfps fanout 7.296/8.000279363052242 deliv  91.193% LOSS rep-cpu   9.3%
+23:49:55     search      30.0 kpps -> tx      30.1 rx     240.7 kfps fanout 8.000/8.000279363052242 deliv 100.001% OK rep-cpu  10.3%
+23:50:02     search      35.0 kpps -> tx      35.1 rx     280.8 kfps fanout 8.001/8.000279363052242 deliv 100.006% OK rep-cpu   7.0%
+23:50:09     search      37.5 kpps -> tx      37.6 rx     296.4 kfps fanout 7.883/8.000279363052242 deliv  98.528% LOSS rep-cpu   6.5%
+23:50:17     search      36.2 kpps -> tx      36.4 rx     284.1 kfps fanout 7.816/8.000279363052242 deliv  97.691% LOSS rep-cpu   7.3%
+23:50:24     search      35.6 kpps -> tx      35.7 rx     285.8 kfps fanout 8.001/8.000279363052242 deliv 100.004% OK rep-cpu   8.0%
+23:50:58    NDR 35.6 kpps in = 0.285 Mfps out, confirm 2/3; at 100 kpps fanout 2.686 cpu 13.1%
+Program terminated.
+Program terminated.
+23:50:59 == N 16 ms (expected 16.000 frames per packet)
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator.bpf.o -r results/day-2026-11-25/sfu-ms/conf/ms-16/receivers.conf -x results/day-2026-11-25/sfu-ms/conf/ms-16/hosts.conf -f 192.168.101.1 -p 3000 
+Program ready
+Running command: env SFU_LISTEN=192.168.101.1 SFU_PORT=3000 SFU_RECEIVERS='10.200.0.1:40000 10.200.0.2:40001 10.200.0.3:40002 10.200.0.4:40003 10.200.0.5:40004 10.200.0.6:40005 10.200.0.7:40006 10.200.0.8:40007 10.200.0.9:40008 10.200.0.10:40009 10.200.0.11:40010 10.200.0.12:40011 10.200.0.13:40012 10.200.0.14:40013 10.200.0.15:40014 10.200.0.16:40015' taskset -c 6 node /home/vladimiro/XDP_CLONE/scallop/mediasoup/sfu.js 
+Program ready
+23:51:08    calibration: 16.0001 frames per packet measured, 16.0000 expected -> OK
+23:51:15     search      20.0 kpps -> tx      20.1 rx     321.0 kfps fanout 16.002/16.000099770527786 deliv 100.012% OK rep-cpu   5.0%
+23:51:22     search      40.0 kpps -> tx      40.1 rx     290.6 kfps fanout 7.245/16.000099770527786 deliv  45.283% LOSS rep-cpu   7.0%
+23:51:29     search      30.0 kpps -> tx      30.1 rx     297.7 kfps fanout 9.896/16.000099770527786 deliv  61.849% LOSS rep-cpu   6.0%
+23:51:36     search      25.0 kpps -> tx      25.1 rx     292.4 kfps fanout 11.664/16.000099770527786 deliv  72.901% LOSS rep-cpu   7.5%
+23:51:43     search      22.5 kpps -> tx      22.6 rx     295.1 kfps fanout 13.075/16.000099770527786 deliv  81.721% LOSS rep-cpu   6.0%
+23:51:50     search      21.2 kpps -> tx      21.3 rx     295.1 kfps fanout 13.845/16.000099770527786 deliv  86.531% LOSS rep-cpu   5.3%
+23:51:57     search      20.6 kpps -> tx      20.7 rx     294.2 kfps fanout 14.227/16.000099770527786 deliv  88.916% LOSS rep-cpu   5.8%
+23:52:05     search      20.3 kpps -> tx      20.4 rx     288.7 kfps fanout 14.173/16.000099770527786 deliv  88.582% LOSS rep-cpu   5.3%
+23:52:39    NDR 20.0 kpps in = 0.320 Mfps out, confirm 0/3; at 100 kpps fanout 2.314 cpu 17.8%
+Program terminated.
+Program terminated.
+23:52:40 == N 32 ms (expected 32.000 frames per packet)
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator.bpf.o -r results/day-2026-11-25/sfu-ms/conf/ms-32/receivers.conf -x results/day-2026-11-25/sfu-ms/conf/ms-32/hosts.conf -f 192.168.101.1 -p 3000 
+Program ready
+Running command: env SFU_LISTEN=192.168.101.1 SFU_PORT=3000 SFU_RECEIVERS='10.200.0.1:40000 10.200.0.2:40001 10.200.0.3:40002 10.200.0.4:40003 10.200.0.5:40004 10.200.0.6:40005 10.200.0.7:40006 10.200.0.8:40007 10.200.0.9:40008 10.200.0.10:40009 10.200.0.11:40010 10.200.0.12:40011 10.200.0.13:40012 10.200.0.14:40013 10.200.0.15:40014 10.200.0.16:40015 10.200.0.17:40016 10.200.0.18:40017 10.200.0.19:40018 10.200.0.20:40019 10.200.0.21:40020 10.200.0.22:40021 10.200.0.23:40022 10.200.0.24:40023 10.200.0.25:40024 10.200.0.26:40025 10.200.0.27:40026 10.200.0.28:40027 10.200.0.29:40028 10.200.0.30:40029 10.200.0.31:40030 10.200.0.32:40031' taskset -c 6 node /home/vladimiro/XDP_CLONE/scallop/mediasoup/sfu.js 
+Program ready
+23:52:49    calibration: 31.9695 frames per packet measured, 32.0000 expected -> MISMATCH
+23:52:49    ERROR at N 32 ms: RuntimeError('fan-out 31.9695 vs expected 32.0000')
+Program terminated.
+Program terminated.
+23:52:50 == N 64 ms (expected 64.000 frames per packet)
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator.bpf.o -r results/day-2026-11-25/sfu-ms/conf/ms-64/receivers.conf -x results/day-2026-11-25/sfu-ms/conf/ms-64/hosts.conf -f 192.168.101.1 -p 3000 
+Program ready
+Running command: env SFU_LISTEN=192.168.101.1 SFU_PORT=3000 SFU_RECEIVERS='10.200.0.1:40000 10.200.0.2:40001 10.200.0.3:40002 10.200.0.4:40003 10.200.0.5:40004 10.200.0.6:40005 10.200.0.7:40006 10.200.0.8:40007 10.200.0.9:40008 10.200.0.10:40009 10.200.0.11:40010 10.200.0.12:40011 10.200.0.13:40012 10.200.0.14:40013 10.200.0.15:40014 10.200.0.16:40015 10.200.0.17:40016 10.200.0.18:40017 10.200.0.19:40018 10.200.0.20:40019 10.200.0.21:40020 10.200.0.22:40021 10.200.0.23:40022 10.200.0.24:40023 10.200.0.25:40024 10.200.0.26:40025 10.200.0.27:40026 10.200.0.28:40027 10.200.0.29:40028 10.200.0.30:40029 10.200.0.31:40030 10.200.0.32:40031 10.200.0.33:40032 10.200.0.34:40033 10.200.0.35:40034 10.200.0.36:40035 10.200.0.37:40036 10.200.0.38:40037 10.200.0.39:40038 10.200.0.40:40039 10.200.0.41:40040 10.200.0.42:40041 10.200.0.43:40042 10.200.0.44:40043 10.200.0.45:40044 10.200.0.46:40045 10.200.0.47:40046 10.200.0.48:40047 10.200.0.49:40048 10.200.0.50:40049 10.200.0.51:40050 10.200.0.52:40051 10.200.0.53:40052 10.200.0.54:40053 10.200.0.55:40054 10.200.0.56:40055 10.200.0.57:40056 10.200.0.58:40057 10.200.0.59:40058 10.200.0.60:40059 10.200.0.61:40060 10.200.0.62:40061 10.200.0.63:40062 10.200.0.64:40063' taskset -c 6 node /home/vladimiro/XDP_CLONE/scallop/mediasoup/sfu.js 
+Program ready
+23:53:00    calibration: 31.0017 frames per packet measured, 64.0000 expected -> MISMATCH
+23:53:00    ERROR at N 64 ms: RuntimeError('fan-out 31.0017 vs expected 64.0000')
+Program terminated.
+Program terminated.
+governor schedutil: set on 32 cores
+23:53:02 NIC restored
+23:53:02 done

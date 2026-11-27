@@ -1,0 +1,13 @@
+== fcmsg
+r0 output: 286077 bytes, RESULT-NB-STREAM-RECV 9903
+r1 output: 286077 bytes, RESULT-NB-STREAM-RECV 9903
+r0.pcap: 9904 datagrams
+    10.99.0.100:4534 -> 10.99.0.10:4433  x9903
+    10.99.0.100:5678 -> 10.99.0.10:4433  x1
+r1.pcap: 9904 datagrams
+    10.99.0.100:4534 -> 10.99.0.11:4433  x9903
+    10.99.0.100:5678 -> 10.99.0.11:4433  x1
+flow 10.99.0.100:4534: 9903 payloads common to every receiver, 9903 seen in all
+payloads identical across receivers
+datagrams addressed to the router itself: 0
+logs in /home/vladimiro/XDP_CLONE/repbench/results/night-2026-11-24/smoke/fcmsg

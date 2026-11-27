@@ -1,0 +1,205 @@
+/trex/v3.08/external_libs/scapy-2.4.3/scapy/layers/ipsec.py:469: CryptographyDeprecationWarning: Blowfish has been deprecated
+  cipher=algorithms.Blowfish,
+/trex/v3.08/external_libs/scapy-2.4.3/scapy/layers/ipsec.py:483: CryptographyDeprecationWarning: CAST5 has been deprecated
+  cipher=algorithms.CAST5,
+[preflight] enp52s0f1np1: rx_striding_rq=off, xdp_tx_mpwqe=off
+13:14:32 sender 192.168.101.200 (elec-cl), receiver 192.168.101.10 (elec-r0), 300 packets/s, 20 s
+governor performance: set on 32 cores
+Running command: sudo /home/vladimiro/XDP_CLONE/scallop/bpf/sfuctl enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/scallop/bpf/sfu.bpf.o -c results/day-2026-11-26/sfu-fwdlat-e2e-n/conf/sfu-hi-1/streams.conf -s 192.168.101.1:3000 -d 12 
+Program ready
+13:15:02   N 1 sfu-hi 1200 B moderation default: 6000/6000 complete, last copy p50 16.4 p99 120.2 us, first p50 16.4
+13:15:30   N 1 sfu-hi 1200 B moderation off: 6000/6000 complete, last copy p50 16.5 p99 119.8 us, first p50 16.5
+Program terminated.
+Running command: sudo /home/vladimiro/XDP_CLONE/scallop/bpf/sfuctl enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/scallop/bpf/sfu_gather.bpf.o -c results/day-2026-11-26/sfu-fwdlat-e2e-n/conf/sfu-hi-gather-1/streams.conf -s 192.168.101.1:3000 -d 12 
+Program ready
+13:16:01   N 1 sfu-hi-gather 1200 B moderation default: 6000/6000 complete, last copy p50 16.7 p99 119.7 us, first p50 16.7
+13:16:29   N 1 sfu-hi-gather 1200 B moderation off: 6000/6000 complete, last copy p50 16.8 p99 114.7 us, first p50 16.8
+Program terminated.
+Running command: sudo /home/vladimiro/XDP_CLONE/scallop/bpf/sfuctl enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/scallop/bpf/sfu_inline.bpf.o -c results/day-2026-11-26/sfu-fwdlat-e2e-n/conf/sfu-hi-inline-1/streams.conf -s 192.168.101.1:3000 -d 12 
+Program ready
+13:17:00   N 1 sfu-hi-inline 1200 B moderation default: 6000/6000 complete, last copy p50 17.0 p99 123.5 us, first p50 17.0
+13:17:28   N 1 sfu-hi-inline 1200 B moderation off: 6000/6000 complete, last copy p50 17.0 p99 125.3 us, first p50 17.0
+Program terminated.
+Running command: sudo /home/vladimiro/XDP_CLONE/scallop/bpf/sfuctl enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/scallop/bpf/sfu_bcast.bpf.o -c results/day-2026-11-26/sfu-fwdlat-e2e-n/conf/sfu-hi-bcast-1/streams.conf -s 192.168.101.1:3000 -d 12 
+Program ready
+13:17:59   N 1 sfu-hi-bcast 1200 B moderation default: 6000/6000 complete, last copy p50 16.7 p99 123.0 us, first p50 16.7
+13:18:27   N 1 sfu-hi-bcast 1200 B moderation off: 6000/6000 complete, last copy p50 16.7 p99 122.7 us, first p50 16.7
+Program terminated.
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator.bpf.o -r results/day-2026-11-26/sfu-fwdlat-e2e-n/conf/ms-1/receivers.conf -x results/day-2026-11-26/sfu-fwdlat-e2e-n/conf/ms-1/hosts.conf -f 192.168.101.1 -p 3000 
+Program ready
+Running command: env SFU_LISTEN=192.168.101.1 SFU_PORT=3000 SFU_RECEIVERS='192.168.101.10:40000' taskset -c 6 node /home/vladimiro/XDP_CLONE/scallop/mediasoup/sfu.js 
+Program ready
+13:18:58   N 1 ms 1200 B moderation default: 6000/6000 complete, last copy p50 29.9 p99 134.2 us, first p50 29.9
+13:19:26   N 1 ms 1200 B moderation off: 5998/6000 complete, last copy p50 30.7 p99 134.1 us, first p50 30.7
+Program terminated.
+Program terminated.
+Running command: sudo /home/vladimiro/XDP_CLONE/scallop/bpf/sfuctl enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/scallop/bpf/sfu.bpf.o -c results/day-2026-11-26/sfu-fwdlat-e2e-n/conf/sfu-hi-2/streams.conf -s 192.168.101.1:3000 -d 12 
+Program ready
+13:19:56   N 2 sfu-hi 1200 B moderation default: 6000/6000 complete, last copy p50 17.8 p99 148.9 us, first p50 17.2
+13:20:24   N 2 sfu-hi 1200 B moderation off: 6000/6000 complete, last copy p50 17.8 p99 147.1 us, first p50 17.2
+Program terminated.
+Running command: sudo /home/vladimiro/XDP_CLONE/scallop/bpf/sfuctl enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/scallop/bpf/sfu_gather.bpf.o -c results/day-2026-11-26/sfu-fwdlat-e2e-n/conf/sfu-hi-gather-2/streams.conf -s 192.168.101.1:3000 -d 12 
+Program ready
+13:20:54   N 2 sfu-hi-gather 1200 B moderation default: 6000/6000 complete, last copy p50 17.7 p99 149.9 us, first p50 17.1
+13:21:22   N 2 sfu-hi-gather 1200 B moderation off: 6000/6000 complete, last copy p50 17.2 p99 146.6 us, first p50 16.7
+Program terminated.
+Running command: sudo /home/vladimiro/XDP_CLONE/scallop/bpf/sfuctl enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/scallop/bpf/sfu_inline.bpf.o -c results/day-2026-11-26/sfu-fwdlat-e2e-n/conf/sfu-hi-inline-2/streams.conf -s 192.168.101.1:3000 -d 12 
+Program ready
+13:21:53   N 2 sfu-hi-inline 1200 B moderation default: 6000/6000 complete, last copy p50 17.7 p99 147.7 us, first p50 17.0
+13:22:21   N 2 sfu-hi-inline 1200 B moderation off: 6000/6000 complete, last copy p50 17.3 p99 148.0 us, first p50 16.8
+Program terminated.
+Running command: sudo /home/vladimiro/XDP_CLONE/scallop/bpf/sfuctl enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/scallop/bpf/sfu_bcast.bpf.o -c results/day-2026-11-26/sfu-fwdlat-e2e-n/conf/sfu-hi-bcast-2/streams.conf -s 192.168.101.1:3000 -d 12 
+Program ready
+13:22:51   N 2 sfu-hi-bcast 1200 B moderation default: 6000/6000 complete, last copy p50 17.4 p99 147.9 us, first p50 16.9
+13:23:19   N 2 sfu-hi-bcast 1200 B moderation off: 6000/6000 complete, last copy p50 17.5 p99 145.7 us, first p50 16.9
+Program terminated.
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator.bpf.o -r results/day-2026-11-26/sfu-fwdlat-e2e-n/conf/ms-2/receivers.conf -x results/day-2026-11-26/sfu-fwdlat-e2e-n/conf/ms-2/hosts.conf -f 192.168.101.1 -p 3000 
+Program ready
+Running command: env SFU_LISTEN=192.168.101.1 SFU_PORT=3000 SFU_RECEIVERS='192.168.101.10:40000 192.168.101.10:40001' taskset -c 6 node /home/vladimiro/XDP_CLONE/scallop/mediasoup/sfu.js 
+Program ready
+13:23:50   N 2 ms 1200 B moderation default: 6000/6000 complete, last copy p50 32.5 p99 132.0 us, first p50 30.5
+13:24:18   N 2 ms 1200 B moderation off: 5998/6000 complete, last copy p50 35.0 p99 162.3 us, first p50 30.1
+Program terminated.
+Program terminated.
+Running command: sudo /home/vladimiro/XDP_CLONE/scallop/bpf/sfuctl enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/scallop/bpf/sfu.bpf.o -c results/day-2026-11-26/sfu-fwdlat-e2e-n/conf/sfu-hi-4/streams.conf -s 192.168.101.1:3000 -d 12 
+Program ready
+13:24:48   N 4 sfu-hi 1200 B moderation default: 6000/6000 complete, last copy p50 18.7 p99 154.9 us, first p50 17.5
+13:25:16   N 4 sfu-hi 1200 B moderation off: 6000/6000 complete, last copy p50 19.1 p99 155.6 us, first p50 17.7
+Program terminated.
+Running command: sudo /home/vladimiro/XDP_CLONE/scallop/bpf/sfuctl enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/scallop/bpf/sfu_gather.bpf.o -c results/day-2026-11-26/sfu-fwdlat-e2e-n/conf/sfu-hi-gather-4/streams.conf -s 192.168.101.1:3000 -d 12 
+Program ready
+13:25:46   N 4 sfu-hi-gather 1200 B moderation default: 6000/6000 complete, last copy p50 18.4 p99 153.3 us, first p50 17.1
+13:26:15   N 4 sfu-hi-gather 1200 B moderation off: 6000/6000 complete, last copy p50 18.3 p99 154.5 us, first p50 16.9
+Program terminated.
+Running command: sudo /home/vladimiro/XDP_CLONE/scallop/bpf/sfuctl enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/scallop/bpf/sfu_inline.bpf.o -c results/day-2026-11-26/sfu-fwdlat-e2e-n/conf/sfu-hi-inline-4/streams.conf -s 192.168.101.1:3000 -d 12 
+Program ready
+13:26:46   N 4 sfu-hi-inline 1200 B moderation default: 6000/6000 complete, last copy p50 18.2 p99 154.9 us, first p50 16.9
+13:27:13   N 4 sfu-hi-inline 1200 B moderation off: 6000/6000 complete, last copy p50 18.5 p99 155.4 us, first p50 17.1
+Program terminated.
+Running command: sudo /home/vladimiro/XDP_CLONE/scallop/bpf/sfuctl enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/scallop/bpf/sfu_bcast.bpf.o -c results/day-2026-11-26/sfu-fwdlat-e2e-n/conf/sfu-hi-bcast-4/streams.conf -s 192.168.101.1:3000 -d 12 
+Program ready
+13:27:44   N 4 sfu-hi-bcast 1200 B moderation default: 6000/6000 complete, last copy p50 19.2 p99 155.7 us, first p50 17.8
+13:28:12   N 4 sfu-hi-bcast 1200 B moderation off: 6000/6000 complete, last copy p50 18.9 p99 151.3 us, first p50 17.5
+Program terminated.
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator.bpf.o -r results/day-2026-11-26/sfu-fwdlat-e2e-n/conf/ms-4/receivers.conf -x results/day-2026-11-26/sfu-fwdlat-e2e-n/conf/ms-4/hosts.conf -f 192.168.101.1 -p 3000 
+Program ready
+Running command: env SFU_LISTEN=192.168.101.1 SFU_PORT=3000 SFU_RECEIVERS='192.168.101.10:40000 192.168.101.10:40001 192.168.101.10:40002 192.168.101.10:40003' taskset -c 6 node /home/vladimiro/XDP_CLONE/scallop/mediasoup/sfu.js 
+Program ready
+13:28:43   N 4 ms 1200 B moderation default: 6000/6000 complete, last copy p50 40.1 p99 172.2 us, first p50 30.7
+13:29:11   N 4 ms 1200 B moderation off: 5998/6000 complete, last copy p50 44.2 p99 169.2 us, first p50 30.4
+Program terminated.
+Program terminated.
+Running command: sudo /home/vladimiro/XDP_CLONE/scallop/bpf/sfuctl enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/scallop/bpf/sfu.bpf.o -c results/day-2026-11-26/sfu-fwdlat-e2e-n/conf/sfu-hi-8/streams.conf -s 192.168.101.1:3000 -d 12 
+Program ready
+13:29:42   N 8 sfu-hi 1200 B moderation default: 6000/6000 complete, last copy p50 22.5 p99 163.6 us, first p50 18.9
+13:30:10   N 8 sfu-hi 1200 B moderation off: 6000/6000 complete, last copy p50 22.1 p99 157.7 us, first p50 18.3
+Program terminated.
+Running command: sudo /home/vladimiro/XDP_CLONE/scallop/bpf/sfuctl enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/scallop/bpf/sfu_gather.bpf.o -c results/day-2026-11-26/sfu-fwdlat-e2e-n/conf/sfu-hi-gather-8/streams.conf -s 192.168.101.1:3000 -d 12 
+Program ready
+13:30:41   N 8 sfu-hi-gather 1200 B moderation default: 6000/6000 complete, last copy p50 21.8 p99 162.7 us, first p50 17.1
+13:31:09   N 8 sfu-hi-gather 1200 B moderation off: 6000/6000 complete, last copy p50 21.1 p99 161.7 us, first p50 17.6
+Program terminated.
+Running command: sudo /home/vladimiro/XDP_CLONE/scallop/bpf/sfuctl enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/scallop/bpf/sfu_inline.bpf.o -c results/day-2026-11-26/sfu-fwdlat-e2e-n/conf/sfu-hi-inline-8/streams.conf -s 192.168.101.1:3000 -d 12 
+Program ready
+13:31:40   N 8 sfu-hi-inline 1200 B moderation default: 6000/6000 complete, last copy p50 21.2 p99 161.9 us, first p50 17.4
+13:32:08   N 8 sfu-hi-inline 1200 B moderation off: 6000/6000 complete, last copy p50 21.2 p99 161.5 us, first p50 17.5
+Program terminated.
+Running command: sudo /home/vladimiro/XDP_CLONE/scallop/bpf/sfuctl enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/scallop/bpf/sfu_bcast.bpf.o -c results/day-2026-11-26/sfu-fwdlat-e2e-n/conf/sfu-hi-bcast-8/streams.conf -s 192.168.101.1:3000 -d 12 
+Program ready
+13:32:39   N 8 sfu-hi-bcast 1200 B moderation default: 6000/6000 complete, last copy p50 22.0 p99 161.0 us, first p50 18.8
+13:33:07   N 8 sfu-hi-bcast 1200 B moderation off: 6000/6000 complete, last copy p50 22.2 p99 162.1 us, first p50 18.4
+Program terminated.
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator.bpf.o -r results/day-2026-11-26/sfu-fwdlat-e2e-n/conf/ms-8/receivers.conf -x results/day-2026-11-26/sfu-fwdlat-e2e-n/conf/ms-8/hosts.conf -f 192.168.101.1 -p 3000 
+Program ready
+Running command: env SFU_LISTEN=192.168.101.1 SFU_PORT=3000 SFU_RECEIVERS='192.168.101.10:40000 192.168.101.10:40001 192.168.101.10:40002 192.168.101.10:40003 192.168.101.10:40004 192.168.101.10:40005 192.168.101.10:40006 192.168.101.10:40007' taskset -c 6 node /home/vladimiro/XDP_CLONE/scallop/mediasoup/sfu.js 
+Program ready
+13:33:38   N 8 ms 1200 B moderation default: 6000/6000 complete, last copy p50 50.2 p99 182.0 us, first p50 31.1
+13:34:06   N 8 ms 1200 B moderation off: 5998/6000 complete, last copy p50 62.6 p99 190.6 us, first p50 30.8
+Program terminated.
+Program terminated.
+Running command: sudo /home/vladimiro/XDP_CLONE/scallop/bpf/sfuctl enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/scallop/bpf/sfu.bpf.o -c results/day-2026-11-26/sfu-fwdlat-e2e-n/conf/sfu-hi-16/streams.conf -s 192.168.101.1:3000 -d 12 
+Program ready
+13:34:37   N 16 sfu-hi 1200 B moderation default: 6000/6000 complete, last copy p50 25.5 p99 166.3 us, first p50 21.1
+13:35:05   N 16 sfu-hi 1200 B moderation off: 6000/6000 complete, last copy p50 28.3 p99 169.9 us, first p50 21.7
+Program terminated.
+Running command: sudo /home/vladimiro/XDP_CLONE/scallop/bpf/sfuctl enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/scallop/bpf/sfu_gather.bpf.o -c results/day-2026-11-26/sfu-fwdlat-e2e-n/conf/sfu-hi-gather-16/streams.conf -s 192.168.101.1:3000 -d 12 
+Program ready
+13:35:36   N 16 sfu-hi-gather 1200 B moderation default: 6000/6000 complete, last copy p50 24.2 p99 164.6 us, first p50 19.1
+13:36:05   N 16 sfu-hi-gather 1200 B moderation off: 6000/6000 complete, last copy p50 24.7 p99 165.5 us, first p50 19.5
+Program terminated.
+Running command: sudo /home/vladimiro/XDP_CLONE/scallop/bpf/sfuctl enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/scallop/bpf/sfu_inline.bpf.o -c results/day-2026-11-26/sfu-fwdlat-e2e-n/conf/sfu-hi-inline-16/streams.conf -s 192.168.101.1:3000 -d 12 
+Program ready
+13:36:36   N 16 sfu-hi-inline 1200 B moderation default: 6000/6000 complete, last copy p50 24.4 p99 165.0 us, first p50 19.5
+13:37:04   N 16 sfu-hi-inline 1200 B moderation off: 6000/6000 complete, last copy p50 26.4 p99 167.4 us, first p50 20.1
+Program terminated.
+Running command: sudo /home/vladimiro/XDP_CLONE/scallop/bpf/sfuctl enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/scallop/bpf/sfu_bcast.bpf.o -c results/day-2026-11-26/sfu-fwdlat-e2e-n/conf/sfu-hi-bcast-16/streams.conf -s 192.168.101.1:3000 -d 12 
+Program ready
+13:37:36   N 16 sfu-hi-bcast 1200 B moderation default: 6000/6000 complete, last copy p50 26.3 p99 168.2 us, first p50 21.4
+13:38:04   N 16 sfu-hi-bcast 1200 B moderation off: 6000/6000 complete, last copy p50 26.1 p99 166.4 us, first p50 20.6
+Program terminated.
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator.bpf.o -r results/day-2026-11-26/sfu-fwdlat-e2e-n/conf/ms-16/receivers.conf -x results/day-2026-11-26/sfu-fwdlat-e2e-n/conf/ms-16/hosts.conf -f 192.168.101.1 -p 3000 
+Program ready
+Running command: env SFU_LISTEN=192.168.101.1 SFU_PORT=3000 SFU_RECEIVERS='192.168.101.10:40000 192.168.101.10:40001 192.168.101.10:40002 192.168.101.10:40003 192.168.101.10:40004 192.168.101.10:40005 192.168.101.10:40006 192.168.101.10:40007 192.168.101.10:40008 192.168.101.10:40009 192.168.101.10:40010 192.168.101.10:40011 192.168.101.10:40012 192.168.101.10:40013 192.168.101.10:40014 192.168.101.10:40015' taskset -c 6 node /home/vladimiro/XDP_CLONE/scallop/mediasoup/sfu.js 
+Program ready
+13:38:35   N 16 ms 1200 B moderation default: 6000/6000 complete, last copy p50 75.2 p99 199.2 us, first p50 31.3
+13:39:04   N 16 ms 1200 B moderation off: 5998/6000 complete, last copy p50 97.3 p99 108.7 us, first p50 30.8
+Program terminated.
+Program terminated.
+Running command: sudo /home/vladimiro/XDP_CLONE/scallop/bpf/sfuctl enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/scallop/bpf/sfu.bpf.o -c results/day-2026-11-26/sfu-fwdlat-e2e-n/conf/sfu-hi-32/streams.conf -s 192.168.101.1:3000 -d 12 
+Program ready
+13:39:36   N 32 sfu-hi 1200 B moderation default: 6000/6000 complete, last copy p50 31.5 p99 175.4 us, first p50 25.9
+13:40:04   N 32 sfu-hi 1200 B moderation off: 6000/6000 complete, last copy p50 31.7 p99 172.3 us, first p50 25.9
+Program terminated.
+Running command: sudo /home/vladimiro/XDP_CLONE/scallop/bpf/sfuctl enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/scallop/bpf/sfu_gather.bpf.o -c results/day-2026-11-26/sfu-fwdlat-e2e-n/conf/sfu-hi-gather-32/streams.conf -s 192.168.101.1:3000 -d 12 
+Program ready
+13:40:36   N 32 sfu-hi-gather 1200 B moderation default: 6000/6000 complete, last copy p50 30.7 p99 172.0 us, first p50 23.2
+13:41:04   N 32 sfu-hi-gather 1200 B moderation off: 6000/6000 complete, last copy p50 43.3 p99 173.6 us, first p50 24.6
+Program terminated.
+Running command: sudo /home/vladimiro/XDP_CLONE/scallop/bpf/sfuctl enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/scallop/bpf/sfu_inline.bpf.o -c results/day-2026-11-26/sfu-fwdlat-e2e-n/conf/sfu-hi-inline-32/streams.conf -s 192.168.101.1:3000 -d 12 
+Program ready
+13:41:37   N 32 sfu-hi-inline 1200 B moderation default: 6000/6000 complete, last copy p50 33.9 p99 172.5 us, first p50 22.5
+13:42:05   N 32 sfu-hi-inline 1200 B moderation off: 6000/6000 complete, last copy p50 28.4 p99 167.6 us, first p50 22.1
+Program terminated.
+Running command: sudo /home/vladimiro/XDP_CLONE/scallop/bpf/sfuctl enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/scallop/bpf/sfu_bcast.bpf.o -c results/day-2026-11-26/sfu-fwdlat-e2e-n/conf/sfu-hi-bcast-32/streams.conf -s 192.168.101.1:3000 -d 12 
+Program ready
+13:42:38   N 32 sfu-hi-bcast 1200 B moderation default: 6000/6000 complete, last copy p50 32.8 p99 174.8 us, first p50 26.6
+13:43:06   N 32 sfu-hi-bcast 1200 B moderation off: 6000/6000 complete, last copy p50 33.3 p99 178.2 us, first p50 26.5
+Program terminated.
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator.bpf.o -r results/day-2026-11-26/sfu-fwdlat-e2e-n/conf/ms-32/receivers.conf -x results/day-2026-11-26/sfu-fwdlat-e2e-n/conf/ms-32/hosts.conf -f 192.168.101.1 -p 3000 
+Program ready
+Running command: env SFU_LISTEN=192.168.101.1 SFU_PORT=3000 SFU_RECEIVERS='192.168.101.10:40000 192.168.101.10:40001 192.168.101.10:40002 192.168.101.10:40003 192.168.101.10:40004 192.168.101.10:40005 192.168.101.10:40006 192.168.101.10:40007 192.168.101.10:40008 192.168.101.10:40009 192.168.101.10:40010 192.168.101.10:40011 192.168.101.10:40012 192.168.101.10:40013 192.168.101.10:40014 192.168.101.10:40015 192.168.101.10:40016 192.168.101.10:40017 192.168.101.10:40018 192.168.101.10:40019 192.168.101.10:40020 192.168.101.10:40021 192.168.101.10:40022 192.168.101.10:40023 192.168.101.10:40024 192.168.101.10:40025 192.168.101.10:40026 192.168.101.10:40027 192.168.101.10:40028 192.168.101.10:40029 192.168.101.10:40030 192.168.101.10:40031' taskset -c 6 node /home/vladimiro/XDP_CLONE/scallop/mediasoup/sfu.js 
+Program ready
+13:43:38   N 32 ms 1200 B moderation default: 6000/6000 complete, last copy p50 147.8 p99 241.9 us, first p50 30.7
+13:44:06   N 32 ms 1200 B moderation off: 5998/6000 complete, last copy p50 174.9 p99 284.0 us, first p50 31.3
+Program terminated.
+Program terminated.
+Running command: sudo /home/vladimiro/XDP_CLONE/scallop/bpf/sfuctl enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/scallop/bpf/sfu.bpf.o -c results/day-2026-11-26/sfu-fwdlat-e2e-n/conf/sfu-hi-64/streams.conf -s 192.168.101.1:3000 -d 12 
+Program ready
+13:44:40   N 64 sfu-hi 1200 B moderation default: 6000/6000 complete, last copy p50 55.5 p99 189.8 us, first p50 29.3
+13:45:08   N 64 sfu-hi 1200 B moderation off: 6000/6000 complete, last copy p50 55.2 p99 185.7 us, first p50 29.3
+Program terminated.
+Running command: sudo /home/vladimiro/XDP_CLONE/scallop/bpf/sfuctl enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/scallop/bpf/sfu_gather.bpf.o -c results/day-2026-11-26/sfu-fwdlat-e2e-n/conf/sfu-hi-gather-64/streams.conf -s 192.168.101.1:3000 -d 12 
+Program ready
+13:45:42   N 64 sfu-hi-gather 1200 B moderation default: 6000/6000 complete, last copy p50 45.7 p99 182.1 us, first p50 23.4
+13:46:10   N 64 sfu-hi-gather 1200 B moderation off: 6000/6000 complete, last copy p50 57.5 p99 185.6 us, first p50 24.2
+Program terminated.
+Running command: sudo /home/vladimiro/XDP_CLONE/scallop/bpf/sfuctl enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/scallop/bpf/sfu_inline.bpf.o -c results/day-2026-11-26/sfu-fwdlat-e2e-n/conf/sfu-hi-inline-64/streams.conf -s 192.168.101.1:3000 -d 12 
+Program ready
+13:46:44   N 64 sfu-hi-inline 1200 B moderation default: 6000/6000 complete, last copy p50 50.9 p99 180.3 us, first p50 22.6
+13:47:12   N 64 sfu-hi-inline 1200 B moderation off: 6000/6000 complete, last copy p50 52.8 p99 182.9 us, first p50 23.0
+Program terminated.
+Running command: sudo /home/vladimiro/XDP_CLONE/scallop/bpf/sfuctl enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/scallop/bpf/sfu_bcast.bpf.o -c results/day-2026-11-26/sfu-fwdlat-e2e-n/conf/sfu-hi-bcast-64/streams.conf -s 192.168.101.1:3000 -d 12 
+Program ready
+13:47:46   N 64 sfu-hi-bcast 1200 B moderation default: 6000/6000 complete, last copy p50 57.5 p99 185.4 us, first p50 31.5
+13:48:15   N 64 sfu-hi-bcast 1200 B moderation off: 6000/6000 complete, last copy p50 59.9 p99 191.6 us, first p50 31.7
+Program terminated.
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator.bpf.o -r results/day-2026-11-26/sfu-fwdlat-e2e-n/conf/ms-64/receivers.conf -x results/day-2026-11-26/sfu-fwdlat-e2e-n/conf/ms-64/hosts.conf -f 192.168.101.1 -p 3000 
+Program ready
+Running command: env SFU_LISTEN=192.168.101.1 SFU_PORT=3000 SFU_RECEIVERS='192.168.101.10:40000 192.168.101.10:40001 192.168.101.10:40002 192.168.101.10:40003 192.168.101.10:40004 192.168.101.10:40005 192.168.101.10:40006 192.168.101.10:40007 192.168.101.10:40008 192.168.101.10:40009 192.168.101.10:40010 192.168.101.10:40011 192.168.101.10:40012 192.168.101.10:40013 192.168.101.10:40014 192.168.101.10:40015 192.168.101.10:40016 192.168.101.10:40017 192.168.101.10:40018 192.168.101.10:40019 192.168.101.10:40020 192.168.101.10:40021 192.168.101.10:40022 192.168.101.10:40023 192.168.101.10:40024 192.168.101.10:40025 192.168.101.10:40026 192.168.101.10:40027 192.168.101.10:40028 192.168.101.10:40029 192.168.101.10:40030 192.168.101.10:40031 192.168.101.10:40032 192.168.101.10:40033 192.168.101.10:40034 192.168.101.10:40035 192.168.101.10:40036 192.168.101.10:40037 192.168.101.10:40038 192.168.101.10:40039 192.168.101.10:40040 192.168.101.10:40041 192.168.101.10:40042 192.168.101.10:40043 192.168.101.10:40044 192.168.101.10:40045 192.168.101.10:40046 192.168.101.10:40047 192.168.101.10:40048 192.168.101.10:40049 192.168.101.10:40050 192.168.101.10:40051 192.168.101.10:40052 192.168.101.10:40053 192.168.101.10:40054 192.168.101.10:40055 192.168.101.10:40056 192.168.101.10:40057 192.168.101.10:40058 192.168.101.10:40059 192.168.101.10:40060 192.168.101.10:40061 192.168.101.10:40062 192.168.101.10:40063' taskset -c 6 node /home/vladimiro/XDP_CLONE/scallop/mediasoup/sfu.js 
+Program ready
+13:48:50   N 64 ms 1200 B moderation default: 6000/6000 complete, last copy p50 187.5 p99 292.7 us, first p50 29.1
+13:49:18   N 64 ms 1200 B moderation off: 5998/6000 complete, last copy p50 279.9 p99 373.9 us, first p50 29.0
+Program terminated.
+Program terminated.
+governor schedutil: set on 32 cores
+13:49:21 NIC restored

@@ -1,0 +1,18 @@
+[2026-11-24T18:12:30.155788234Z INFO  quiche_apps::mc_app::rtp] new RTP server listening for RTP in 127.0.0.1:11111
+[2026-11-24T18:12:30.155822940Z INFO  quiche_apps::mc_app::rtp] Stop msg in bytes: [83, 84, 79, 80, 32, 82, 84, 80]
+[2026-11-24T18:12:31.153701551Z WARN  fc_server_rtp_tokio] Doing stateless retry
+[2026-11-24T18:12:31.156331804Z WARN  fc_server_rtp_tokio] Doing stateless retry
+[2026-11-24T18:12:31.158438796Z INFO  quiche_apps::mc_app::asynchronous::uc] add a new source cid: [133, 64, 12, 130, 27, 201, 128, 75, 212, 205, 64, 153, 32, 242, 205, 190]
+[2026-11-24T18:12:31.158476128Z INFO  quiche_apps::mc_app::asynchronous::uc] add a new source cid: [105, 2, 21, 250, 190, 64, 205, 62, 210, 206, 254, 171, 118, 164, 140, 19]
+[2026-11-24T18:12:31.158482640Z INFO  quiche_apps::mc_app::asynchronous::uc] add a new source cid: [132, 49, 42, 247, 119, 96, 179, 77, 98, 238, 24, 176, 169, 182, 115, 239]
+[2026-11-24T18:12:31.158487809Z INFO  quiche_apps::mc_app::asynchronous::uc] add a new source cid: [233, 221, 228, 169, 184, 122, 71, 187, 94, 144, 191, 68, 96, 226, 102, 166]
+[2026-11-24T18:12:31.158865321Z INFO  quiche_apps::mc_app::asynchronous::uc] add a new source cid: [153, 109, 194, 81, 214, 179, 223, 48, 161, 75, 210, 173, 174, 123, 114, 45]
+[2026-11-24T18:12:31.158893404Z INFO  quiche_apps::mc_app::asynchronous::uc] add a new source cid: [179, 242, 177, 165, 136, 224, 103, 164, 131, 20, 33, 226, 209, 161, 238, 87]
+[2026-11-24T18:12:31.158902986Z INFO  quiche_apps::mc_app::asynchronous::uc] add a new source cid: [145, 165, 61, 12, 54, 230, 120, 211, 112, 156, 239, 102, 62, 22, 63, 185]
+[2026-11-24T18:12:31.158909101Z INFO  quiche_apps::mc_app::asynchronous::uc] add a new source cid: [131, 35, 14, 234, 246, 101, 129, 252, 194, 172, 234, 172, 148, 110, 48, 96]
+[2026-11-24T18:12:31.158940743Z INFO  quiche_apps::mc_app::asynchronous::uc] e7a530060347c4cf9ba2172811b92745 Seen new path (10.99.0.100:5678, 10.99.0.10:4433)
+[2026-11-24T18:12:31.159063457Z INFO  quiche_apps::mc_app::asynchronous::uc] e7a530060347c4cf9ba2172811b92745 Path (10.99.0.100:5678, 10.99.0.10:4433) is now validated
+[2026-11-24T18:12:31.159254848Z INFO  quiche_apps::mc_app::asynchronous::uc] 2e9307ae0fed5651253be4feb2862d47 Seen new path (10.99.0.100:5678, 10.99.0.11:4433)
+[2026-11-24T18:12:31.159377840Z INFO  quiche_apps::mc_app::asynchronous::uc] 2e9307ae0fed5651253be4feb2862d47 Path (10.99.0.100:5678, 10.99.0.11:4433) is now validated
+[2026-11-24T18:12:43.784326383Z INFO  quiche::multicast] Ask to send ack eliciting on path with id 1
+DOING LOSS RETRANSMIT: 0

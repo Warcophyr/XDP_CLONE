@@ -1,0 +1,109 @@
+/trex/v3.08/external_libs/scapy-2.4.3/scapy/layers/ipsec.py:469: CryptographyDeprecationWarning: Blowfish has been deprecated
+  cipher=algorithms.Blowfish,
+/trex/v3.08/external_libs/scapy-2.4.3/scapy/layers/ipsec.py:483: CryptographyDeprecationWarning: CAST5 has been deprecated
+  cipher=algorithms.CAST5,
+[preflight] enp52s0f1np1: rx_striding_rq=off, xdp_tx_mpwqe=off
+[preflight] TX ring 32768 (kept for the whole run)
+governor performance: set on 32 cores
+[harness] pinned to CPUs [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]
+[cores] 1 combined channels on CPUs 0-0, RSS equal 1, TX ring 32768
+
+=== NDR | 1 cores | xdp-clone | copies=1 ===
+Running command: sudo /home/vladimiro/XDP_CLONE-conext/microbenchmark/apps/xdp-clone/xdp_clone enp52s0f1np1 1
+Program ready
+--- 64 B
+
+[ZipfProfile PPS] Configurazione:
+  • Numero flussi: 10,000
+  • Skew Zipf: 0.6
+  ✅ Creati 10,000 stream (PPS mode)
+
+  📊 Top 10 flussi (distribuzione Zipf):
+     # 1: 23.92.14.107    → 91.32.212.60     (1.02%)
+     # 2: 91.20.102.122   → 192.168.1.141    (0.68%)
+     # 3: 192.168.214.75  → 172.16.56.171    (0.53%)
+     # 4: 192.168.87.117  → 91.30.137.23     (0.45%)
+     # 5: 23.103.151.131  → 91.224.30.206    (0.39%)
+     # 6: 91.1.87.236     → 172.16.17.11     (0.35%)
+     # 7: 172.16.191.188  → 192.168.129.182  (0.32%)
+     # 8: 91.160.203.58   → 192.168.175.130  (0.29%)
+     # 9: 91.235.88.49    → 23.132.134.20    (0.27%)
+     #10: 192.168.58.170  → 23.76.129.32     (0.26%)
+
+  📈 Concentrazione traffico:
+     Top 10 flussi:  4.6%
+     Top 100 flussi: 14.2%
+  tx=0.5064 rx=1.0128 Mpps (0.7 Gb/s) fanout=2.00/2 delivered=100.00% cpu=1.24 GHz 1220 cyc/frame OK
+  tx=1.0123 rx=2.0246 Mpps (1.4 Gb/s) fanout=2.00/2 delivered=100.00% cpu=1.26 GHz 622 cyc/frame OK
+  tx=2.0267 rx=4.0534 Mpps (2.9 Gb/s) fanout=2.00/2 delivered=100.00% cpu=2.48 GHz 612 cyc/frame OK
+  tx=4.0552 rx=8.0839 Mpps (5.7 Gb/s) fanout=1.99/2 delivered=99.67% cpu=4.14 GHz 512 cyc/frame OK
+  tx=8.1039 rx=8.7006 Mpps (6.1 Gb/s) fanout=1.07/2 delivered=53.68% cpu=3.79 GHz 435 cyc/frame LOSS
+  tx=6.0765 rx=8.6831 Mpps (6.1 Gb/s) fanout=1.43/2 delivered=71.45% cpu=3.94 GHz 454 cyc/frame LOSS
+  tx=5.0603 rx=8.6582 Mpps (6.1 Gb/s) fanout=1.71/2 delivered=85.55% cpu=3.77 GHz 435 cyc/frame LOSS
+  tx=4.5601 rx=8.6880 Mpps (6.1 Gb/s) fanout=1.91/2 delivered=95.26% cpu=3.90 GHz 449 cyc/frame LOSS
+  tx=4.2998 rx=8.5705 Mpps (6.0 Gb/s) fanout=1.99/2 delivered=99.66% cpu=3.83 GHz 447 cyc/frame OK
+  tx=4.4340 rx=8.6969 Mpps (6.1 Gb/s) fanout=1.96/2 delivered=98.07% cpu=3.79 GHz 436 cyc/frame LOSS
+  tx=4.3733 rx=8.6796 Mpps (6.1 Gb/s) fanout=1.98/2 delivered=99.23% cpu=4.13 GHz 476 cyc/frame OK
+  tx=4.3955 rx=8.6540 Mpps (6.1 Gb/s) fanout=1.97/2 delivered=98.44% cpu=3.82 GHz 441 cyc/frame LOSS
+--- 1400 B
+
+[ZipfProfile PPS] Configurazione:
+  • Numero flussi: 10,000
+  • Skew Zipf: 0.6
+  ✅ Creati 10,000 stream (PPS mode)
+
+  📊 Top 10 flussi (distribuzione Zipf):
+     # 1: 23.92.14.107    → 91.32.212.60     (1.02%)
+     # 2: 91.20.102.122   → 192.168.1.141    (0.68%)
+     # 3: 192.168.214.75  → 172.16.56.171    (0.53%)
+     # 4: 192.168.87.117  → 91.30.137.23     (0.45%)
+     # 5: 23.103.151.131  → 91.224.30.206    (0.39%)
+     # 6: 91.1.87.236     → 172.16.17.11     (0.35%)
+     # 7: 172.16.191.188  → 192.168.129.182  (0.32%)
+     # 8: 91.160.203.58   → 192.168.175.130  (0.29%)
+     # 9: 91.235.88.49    → 23.132.134.20    (0.27%)
+     #10: 192.168.58.170  → 23.76.129.32     (0.26%)
+
+  📈 Concentrazione traffico:
+     Top 10 flussi:  4.6%
+     Top 100 flussi: 14.2%
+Program terminated.
+governor schedutil: set on 32 cores
+release_trex: 'stop' - is not valid while disconnected
+Traceback (most recent call last):
+  File "/home/vladimiro/XDP_CLONE-conext/microbenchmark/size-sweep.py", line 241, in run_probe
+    tx0, rx0 = _port_counters(client)
+               ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vladimiro/XDP_CLONE-conext/microbenchmark/size-sweep.py", line 182, in _port_counters
+    stats = client.get_stats(ports=PORTS)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/trex/v3.08/automation/trex_control_plane/interactive/trex/common/trex_api_annotators.py", line 51, in wrap2
+    ret = f(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^
+  File "/trex/v3.08/automation/trex_control_plane/interactive/trex/stl/trex_stl_client.py", line 1500, in get_stats
+    output = self._get_stats_common(ports, sync_now)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/trex/v3.08/automation/trex_control_plane/interactive/trex/common/trex_client.py", line 2922, in _get_stats_common
+    raise TRexError(rc)
+trex.common.trex_exceptions.TRexError: *** [RPC] - Failed to send message to server general exception
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/vladimiro/XDP_CLONE-conext/microbenchmark/core-sweep.py", line 345, in <module>
+    main()
+  File "/home/vladimiro/XDP_CLONE-conext/microbenchmark/core-sweep.py", line 318, in main
+    rows[s].update(measure_ndr(client, None, cores, app, s,
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vladimiro/XDP_CLONE-conext/microbenchmark/core-sweep.py", line 203, in measure_ndr
+    best = sweep.find_ndr(client, ctx, record)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vladimiro/XDP_CLONE-conext/microbenchmark/size-sweep.py", line 299, in find_ndr
+    probe = record("ndr", run_probe(client, ctx, min(NDR_START_TX_MPPS, cap)))
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vladimiro/XDP_CLONE-conext/microbenchmark/size-sweep.py", line 249, in run_probe
+    client.stop(ports=PORTS)
+  File "/trex/v3.08/automation/trex_control_plane/interactive/trex/common/trex_api_annotators.py", line 48, in wrap2
+    raise TRexError("'{0}' - is not valid while disconnected".format(func_name))
+trex.common.trex_exceptions.TRexError: 'stop' - is not valid while disconnected
+NIC restored

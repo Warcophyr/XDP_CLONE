@@ -1,0 +1,71 @@
+{
+ "started": "2026-11-25 22:14:57",
+ "args": {
+  "frames": [
+   466,
+   1300
+  ],
+  "fanouts": [
+   1,
+   2,
+   4,
+   8,
+   16,
+   32,
+   64
+  ],
+  "variants": [
+   "xdp-gather",
+   "xdp-bcast",
+   "xdp",
+   "xdp-inline"
+  ],
+  "out": "results/day-2026-11-25/modes",
+  "gate": false,
+  "no_gate": false,
+  "no_latency": false
+ },
+ "eth": "enp52s0f1np1",
+ "trex": "100.78.72.16",
+ "ndr_delivered": 0.999,
+ "rep_cpu": 5,
+ "sock_cpu": 6,
+ "bench_common": "conext a119111 (verbatim copy)",
+ "sources_sha256": "638c81a971229bc40a9b377af2b07aa924108b93270b5fc6c5b5d2a5967afa64",
+ "files": [
+  "flexicast/bpf/fc_common.h",
+  "flexicast/bpf/fc_replicator.bpf.c",
+  "flexicast/bpf/fc_replicator.bpf.o",
+  "flexicast/bpf/fc_replicator_bcast.bpf.o",
+  "flexicast/bpf/fc_replicator_gather.bpf.o",
+  "flexicast/bpf/fc_replicator_inline.bpf.o",
+  "flexicast/bpf/fc_tc.bpf.c",
+  "flexicast/bpf/fc_tc.bpf.o",
+  "flexicast/bpf/fcrep",
+  "flexicast/bpf/fcrep.c",
+  "repbench/bench_common.py",
+  "repbench/latcpu.py",
+  "repbench/nicstate.py",
+  "repbench/plot.py",
+  "repbench/profiles/repbench.py",
+  "repbench/profiles/rtp_dd.py",
+  "repbench/repbench.py",
+  "repbench/report.py",
+  "repbench/report3.py",
+  "repbench/sfubench.py",
+  "repbench/sockproxy/sockproxy",
+  "repbench/sockproxy/sockproxy.c"
+ ],
+ "kernel": "6.8.0-60-generic",
+ "driver_loaded": "257ED2CD633D99381780AE8",
+ "driver_ours": "61C328EB8DF0DC94193FE4D",
+ "driver_marco": "257ED2CD633D99381780AE8",
+ "trex_version": {
+  "build_date": "Nov  5 2025",
+  "build_time": "16:04:20",
+  "built_by": "hhaim",
+  "mode": "STL",
+  "version": "v3.08"
+ },
+ "git_head": "6d522b099dd2634c944181b98df663a985fd54d5"
+}

@@ -1,0 +1,13 @@
+== tcsrc
+r0 output: none bytes, no RESULT line
+r1 output: none bytes, no RESULT line
+r0.pcap: 9736 datagrams
+    10.99.0.100:4434 -> 10.99.0.10:4433  x9735
+    10.99.0.100:5678 -> 10.99.0.10:4433  x1
+r1.pcap: 9736 datagrams
+    10.99.0.100:4434 -> 10.99.0.11:4433  x9735
+    10.99.0.100:5678 -> 10.99.0.11:4433  x1
+flow 10.99.0.100:4434: 9735 payloads common to every receiver, 9735 seen in all
+payloads identical across receivers
+datagrams addressed to the router itself: 0
+logs in /home/vladimiro/XDP_CLONE/repbench/results/night-2026-11-24/smoke/tcsrc

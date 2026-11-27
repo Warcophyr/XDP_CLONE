@@ -1,0 +1,81 @@
+/trex/v3.08/external_libs/scapy-2.4.3/scapy/layers/ipsec.py:469: CryptographyDeprecationWarning: Blowfish has been deprecated
+  cipher=algorithms.Blowfish,
+/trex/v3.08/external_libs/scapy-2.4.3/scapy/layers/ipsec.py:483: CryptographyDeprecationWarning: CAST5 has been deprecated
+  cipher=algorithms.CAST5,
+[preflight] enp52s0f1np1: rx_striding_rq=off, xdp_tx_mpwqe=off
+governor performance: set on 32 cores
+Running command: sudo /home/vladimiro/XDP_CLONE/scallop/bpf/sfuctl enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/scallop/bpf/big/sfu_inline.bpf.o -c results/day-2026-11-26/meet-smoke/conf/gate-sfu-hi-inline/streams.conf -s 192.168.101.1:3000 -d 12 
+Program ready
+09:51:43    calibration: 4.0000 frames per packet measured, 4.0000 expected -> OK
+09:51:45   gate sfu-hi-inline: wire OK: 7 packets, receivers and headers right
+09:51:45   gate sfu-hi-inline: OK
+Program terminated.
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator.bpf.o -r results/day-2026-11-26/meet-smoke/conf/gate-ms/receivers.conf -x results/day-2026-11-26/meet-smoke/conf/gate-ms/hosts.conf -f 192.168.101.1 -p 3000 
+Program ready
+Running command: env SFU_LISTEN=192.168.101.1 SFU_PORT=3000 SFU_RECEIVERS='10.200.0.1:40000 10.200.0.2:40001 10.200.0.3:40002 10.200.0.4:40003' taskset -c 6 node /home/vladimiro/XDP_CLONE/scallop/mediasoup/sfu.js 
+Program ready
+09:51:55    calibration: 4.0000 frames per packet measured, 4.0000 expected -> OK
+09:51:55   gate ms: OK
+Program terminated.
+Program terminated.
+09:51:55 == P 3 sfu-hi-inline: 10922 meetings in the map (32766 streams), single-stream estimate 3592.0 meetings
+Running command: sudo /home/vladimiro/XDP_CLONE/scallop/bpf/sfuctl enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/scallop/bpf/big/sfu_inline.bpf.o -c results/day-2026-11-26/meet-smoke/conf/sfu-hi-inline-3/streams.conf -s 192.168.101.1:3000 -d 12 
+Program ready
+09:51:56    up in 1 s
+09:52:04    calibration: 2.0000 frames per packet measured, 2.0000 expected -> OK
+09:52:11     search    1562.5 kpps -> tx    1566.9 rx    3133.9 kfps fanout 2.000/2.0 deliv 100.001% OK rep-cpu  87.0%
+09:52:18     search    3125.0 kpps -> tx    3133.9 rx    3881.4 kfps fanout 1.239/2.0 deliv  61.927% LOSS rep-cpu 100.0%
+09:52:25     search    2343.8 kpps -> tx    2348.7 rx    3904.2 kfps fanout 1.662/2.0 deliv  83.114% LOSS rep-cpu 100.0%
+09:52:33     search    1953.1 kpps -> tx    1958.3 rx    3897.9 kfps fanout 1.990/2.0 deliv  99.523% LOSS rep-cpu 100.0%
+09:52:40     search    1757.8 kpps -> tx    1762.5 rx    3525.0 kfps fanout 2.000/2.0 deliv 100.001% OK rep-cpu  92.5%
+09:52:47     search    1855.5 kpps -> tx    1859.1 rx    3718.3 kfps fanout 2.000/2.0 deliv 100.001% OK rep-cpu  91.5%
+09:52:54     search    1904.3 kpps -> tx    1909.5 rx    3819.0 kfps fanout 2.000/2.0 deliv 100.001% OK rep-cpu  94.0%
+09:53:15    NDR 1904.3 kpps in (sent 1908.2) = 2193.4 meetings, 3.816 Mfps out, confirm 3/3
+Program terminated.
+09:53:45 == P 3 ms: 529 meetings in the map (1587 streams), single-stream estimate 132.2 meetings
+Running command: env SFU_LISTEN=192.168.101.1 SFU_PORT=3000 SFU_MEETINGS=results/day-2026-11-26/meet-smoke/conf/ms-3/meetings.json taskset -c 6 node /home/vladimiro/XDP_CLONE/scallop/mediasoup/sfu.js 
+Program ready
+09:53:49    up in 4 s
+09:53:57    calibration: 2.0000 frames per packet measured, 2.0000 expected -> OK
+09:54:04     search      57.5 kpps -> tx      57.7 rx     115.3 kfps fanout 2.000/2.0 deliv 100.000% OK rep-cpu   7.5%
+09:54:11     search     115.0 kpps -> tx     115.3 rx     186.4 kfps fanout 1.617/2.0 deliv  80.826% LOSS rep-cpu  14.0%
+09:54:18     search      86.2 kpps -> tx      86.5 rx     171.7 kfps fanout 1.986/2.0 deliv  99.275% LOSS rep-cpu  10.8%
+09:54:26     search      71.9 kpps -> tx      72.1 rx     144.1 kfps fanout 2.000/2.0 deliv 100.003% OK rep-cpu   9.3%
+09:54:33     search      79.1 kpps -> tx      79.3 rx     157.8 kfps fanout 1.991/2.0 deliv  99.547% LOSS rep-cpu  10.3%
+09:54:40     search      75.5 kpps -> tx      75.7 rx     151.2 kfps fanout 1.998/2.0 deliv  99.887% LOSS rep-cpu   9.8%
+09:54:47     search      73.7 kpps -> tx      73.9 rx     147.6 kfps fanout 1.998/2.0 deliv  99.923% OK rep-cpu  10.0%
+09:55:08    NDR 73.7 kpps in (sent 73.9) = 84.9 meetings, 0.148 Mfps out, confirm 2/3
+Program terminated.
+09:55:40    RTCP dropped on the way out: ip saddr 192.168.101.1 meta l4proto udp @th,72,8 0xc8-0xcf counter packets 11094 bytes 2145432 drop
+09:55:40 == P 10 sfu-hi-inline: 3276 meetings in the map (32760 streams), single-stream estimate 332.0 meetings
+Running command: sudo /home/vladimiro/XDP_CLONE/scallop/bpf/sfuctl enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/scallop/bpf/big/sfu_inline.bpf.o -c results/day-2026-11-26/meet-smoke/conf/sfu-hi-inline-10/streams.conf -s 192.168.101.1:3000 -d 12 
+Program ready
+09:55:41    up in 1 s
+09:55:49    calibration: 9.0000 frames per packet measured, 9.0000 expected -> OK
+09:55:56     search     481.4 kpps -> tx     482.8 rx    4345.0 kfps fanout 9.000/9.0 deliv 100.002% OK rep-cpu  77.8%
+09:56:03     search     962.8 kpps -> tx     966.2 rx    5941.6 kfps fanout 6.149/9.0 deliv  68.325% LOSS rep-cpu 100.0%
+09:56:10     search     722.1 kpps -> tx     724.0 rx    5990.2 kfps fanout 8.274/9.0 deliv  91.930% LOSS rep-cpu 100.0%
+09:56:17     search     601.7 kpps -> tx     603.8 rx    5434.7 kfps fanout 9.000/9.0 deliv 100.003% OK rep-cpu  92.8%
+09:56:24     search     661.9 kpps -> tx     663.7 rx    5974.2 kfps fanout 9.002/9.0 deliv 100.019% OK rep-cpu  99.8%
+09:56:31     search     692.0 kpps -> tx     693.7 rx    5983.6 kfps fanout 8.625/9.0 deliv  95.838% LOSS rep-cpu 100.0%
+09:56:39     search     676.9 kpps -> tx     678.8 rx    5990.3 kfps fanout 8.825/9.0 deliv  98.059% LOSS rep-cpu 100.0%
+09:57:00    NDR 661.9 kpps in (sent 663.6) = 228.8 meetings, 5.973 Mfps out, confirm 3/3
+Program terminated.
+09:57:29 == P 10 ms: 45 meetings in the map (450 streams), single-stream estimate 11.1 meetings
+Running command: env SFU_LISTEN=192.168.101.1 SFU_PORT=3000 SFU_MEETINGS=results/day-2026-11-26/meet-smoke/conf/ms-10/meetings.json taskset -c 6 node /home/vladimiro/XDP_CLONE/scallop/mediasoup/sfu.js 
+Program ready
+09:57:33    up in 4 s
+09:57:41    calibration: 9.0014 frames per packet measured, 9.0000 expected -> OK
+09:57:48     search      16.1 kpps -> tx      16.2 rx     145.8 kfps fanout 9.000/9.0 deliv 100.000% OK rep-cpu   2.5%
+09:57:56     search      32.3 kpps -> tx      32.4 rx     278.4 kfps fanout 8.593/9.0 deliv  95.478% LOSS rep-cpu   4.0%
+09:58:03     search      24.2 kpps -> tx      24.3 rx     218.7 kfps fanout 9.001/9.0 deliv 100.013% OK rep-cpu   3.3%
+09:58:10     search      28.3 kpps -> tx      28.3 rx     255.1 kfps fanout 9.001/9.0 deliv 100.016% OK rep-cpu   3.5%
+09:58:17     search      30.3 kpps -> tx      30.4 rx     250.2 kfps fanout 8.240/9.0 deliv  91.553% LOSS rep-cpu   3.8%
+09:58:24     search      29.3 kpps -> tx      29.4 rx     251.5 kfps fanout 8.569/9.0 deliv  95.206% LOSS rep-cpu   4.0%
+09:58:31     search      28.8 kpps -> tx      28.9 rx     254.8 kfps fanout 8.832/9.0 deliv  98.128% LOSS rep-cpu   3.8%
+09:58:53    NDR 28.3 kpps in (sent 28.3) = 9.8 meetings, 0.255 Mfps out, confirm 0/3
+Program terminated.
+09:59:24    RTCP dropped on the way out: ip saddr 192.168.101.1 meta l4proto udp @th,72,8 0xc8-0xcf counter packets 4362 bytes 1943288 drop
+governor schedutil: set on 32 cores
+09:59:25 NIC restored
+09:59:25 done

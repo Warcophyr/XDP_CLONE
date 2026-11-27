@@ -1,0 +1,6 @@
+18:08:16 1. TRex
+18:08:17    TRex already up
+18:08:17 2. microbenchmark core sweep (1, 4, 16 cores; 64 and 1400 B; 1000 flows; gather and BPF_F_BROADCAST)
+20:07:46    attempt 1 exit 0
+   NIC restored
+20:07:48 3. Flexicast replicator, last: repbench modes

@@ -1,0 +1,4 @@
+10:22:47 1. latency, probe cloned, one core
+10:45:15    exit 0
+   NIC restored
+10:45:16 2. latency, probe uncloned, copies 0 2 3 (control)

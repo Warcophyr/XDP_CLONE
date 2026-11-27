@@ -1,0 +1,47 @@
+/trex/v3.08/external_libs/scapy-2.4.3/scapy/layers/ipsec.py:469: CryptographyDeprecationWarning: Blowfish has been deprecated
+  cipher=algorithms.Blowfish,
+/trex/v3.08/external_libs/scapy-2.4.3/scapy/layers/ipsec.py:483: CryptographyDeprecationWarning: CAST5 has been deprecated
+  cipher=algorithms.CAST5,
+[preflight] enp52s0f1np1: rx_striding_rq=off, xdp_tx_mpwqe=off
+23:58:45 sender 192.168.101.200 (elec-cl), receiver 192.168.101.10 (elec-r0), 300 packets/s, 20 s
+governor performance: set on 32 cores
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator.bpf.o -r results/day-2026-11-25/sfu-fwdlat-e2e/conf/fc/receivers.conf -x results/day-2026-11-25/sfu-fwdlat-e2e/conf/fc/hosts.conf -f 192.168.101.1 -p 3000 -R 
+Program ready
+23:59:13   fc moderation default: received 6000/6000, p50 16.6 p99 118.4 us
+23:59:39   fc moderation off: received 6000/6000, p50 16.4 p99 20.1 us
+Program terminated.
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator_gather.bpf.o -r results/day-2026-11-25/sfu-fwdlat-e2e/conf/fc-gather/receivers.conf -x results/day-2026-11-25/sfu-fwdlat-e2e/conf/fc-gather/hosts.conf -f 192.168.101.1 -p 3000 -R 
+Program ready
+00:00:07   fc-gather moderation default: received 6000/6000, p50 16.7 p99 118.9 us
+00:00:33   fc-gather moderation off: received 6000/6000, p50 16.5 p99 116.0 us
+Program terminated.
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator_bcast.bpf.o -r results/day-2026-11-25/sfu-fwdlat-e2e/conf/fc-bcast/receivers.conf -x results/day-2026-11-25/sfu-fwdlat-e2e/conf/fc-bcast/hosts.conf -f 192.168.101.1 -p 3000 -R 
+Program ready
+00:01:01   fc-bcast moderation default: received 6000/6000, p50 16.7 p99 115.7 us
+00:01:27   fc-bcast moderation off: received 6000/6000, p50 16.4 p99 118.3 us
+Program terminated.
+Running command: sudo /home/vladimiro/XDP_CLONE/scallop/bpf/sfuctl enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/scallop/bpf/sfu.bpf.o -c results/day-2026-11-25/sfu-fwdlat-e2e/conf/sfu-hi/streams.conf -s 192.168.101.1:3000 -d 12 
+Program ready
+00:01:56   sfu-hi moderation default: received 6000/6000, p50 16.9 p99 120.5 us
+00:02:22   sfu-hi moderation off: received 6000/6000, p50 16.4 p99 121.1 us
+Program terminated.
+Running command: sudo /home/vladimiro/XDP_CLONE/scallop/bpf/sfuctl enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/scallop/bpf/sfu_gather.bpf.o -c results/day-2026-11-25/sfu-fwdlat-e2e/conf/sfu-hi-gather/streams.conf -s 192.168.101.1:3000 -d 12 
+Program ready
+00:02:50   sfu-hi-gather moderation default: received 6000/6000, p50 16.6 p99 117.7 us
+00:03:15   sfu-hi-gather moderation off: received 6000/6000, p50 16.5 p99 117.6 us
+Program terminated.
+Running command: sudo /home/vladimiro/XDP_CLONE/scallop/bpf/sfuctl enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/scallop/bpf/sfu_bcast.bpf.o -c results/day-2026-11-25/sfu-fwdlat-e2e/conf/sfu-hi-bcast/streams.conf -s 192.168.101.1:3000 -d 12 
+Program ready
+00:03:43   sfu-hi-bcast moderation default: received 6000/6000, p50 16.7 p99 119.5 us
+00:04:09   sfu-hi-bcast moderation off: received 6000/6000, p50 16.6 p99 20.0 us
+Program terminated.
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator.bpf.o -r results/day-2026-11-25/sfu-fwdlat-e2e/conf/ms/receivers.conf -x results/day-2026-11-25/sfu-fwdlat-e2e/conf/ms/hosts.conf -f 192.168.101.1 -p 3000 
+Program ready
+Running command: env SFU_LISTEN=192.168.101.1 SFU_PORT=3000 SFU_RECEIVERS='192.168.101.10:40000' taskset -c 6 node /home/vladimiro/XDP_CLONE/scallop/mediasoup/sfu.js 
+Program ready
+00:04:38   ms moderation default: received 6001/6000, p50 27.5 p99 44.7 us
+00:05:04   ms moderation off: received 6015/6000, p50 30.2 p99 129.0 us
+Program terminated.
+Program terminated.
+governor schedutil: set on 32 cores
+00:05:07 NIC restored

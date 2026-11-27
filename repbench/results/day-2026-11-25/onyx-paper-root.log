@@ -1,0 +1,9 @@
+steered udp/34254 to queue 0 on cpu 5; rules [1023]
+23:21:23 N=2 rate=500000 rep=1 xdp
+  xdp,2,500000,5,1,0,delivery udp_errors,2472104,50294,154,9659,145,9352,11,2102,0.2841,2.0746
+23:21:57 N=2 rate=1000000 rep=1 xdp
+  xdp,2,1000000,5,1,0,delivery udp_errors,3439732,2998843,9284,37239,9076,14058,389,27650,0.3245,2.0924
+23:22:31 sweep done
+23:22:31 restoring
+restored
+23:22:34 restored (rmem back to 212992 212992  on grecale, 212992 212992  here)

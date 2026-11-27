@@ -1,0 +1,8 @@
+{
+  "name": "scallop-mediasoup-baseline",
+  "private": true,
+  "description": "The software SFU of the Scallop paper's comparison (mediasoup), driven with plain RTP for the bench",
+  "dependencies": {
+    "mediasoup": "3.32.2"
+  }
+}

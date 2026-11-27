@@ -1,0 +1,81 @@
+diff --git a/src/message.h b/src/message.h
+index 9c1f76a..adf0ed5 100644
+--- a/src/message.h
++++ b/src/message.h
+@@ -5,6 +5,8 @@
+ 
+ #include <iostream>
+ #include <cstdint>
++#include <cstdlib>
++#include <string>
+ #include <map>
+ #include <utility>
+ #include <vector>
+@@ -71,7 +73,9 @@ struct StatsDp {
+     std::vector<std::pair<int64_t, int64_t>> q;  // msg id, ts
+     StatsDp() : q() {
+         std::clog << "Allocating " << (250'000'000.0*16.0/(1'000'000'000)) << "GBytes" << std::endl;
+-        q.resize(250'000'000);
++        // XDP_CLONE local patch: 250M entries reserve 4 GB per receiver process
++        // (resize(0) below keeps the capacity); ONYX_LOSS_Q makes it smaller.
++        q.resize(getenv("ONYX_LOSS_Q") ? std::stoull(getenv("ONYX_LOSS_Q")) : 250'000'000);
+         q.resize(0);
+     }
+ };
+diff --git a/src/multicast_client/multicast_client.cpp b/src/multicast_client/multicast_client.cpp
+index 60130a5..7255fe2 100644
+--- a/src/multicast_client/multicast_client.cpp
++++ b/src/multicast_client/multicast_client.cpp
+@@ -460,9 +460,16 @@ int main(int argc, char* argv[]) {
+             mode == "dpdk" && CONFIG::ENFORCE_SOCKET_SENDER == false ? get_proxy_ip(0) : get_proxy_management_ip(0));
+ 
+         if (CONFIG::SENDER_PROXY_GENERATES_MESSAGES) {
+-            send_start_message(sockfd, proxy_addr, CONFIG::MSG_RATE, experiment_time_in_seconds, starting_msg_id);
++            // XDP_CLONE local patch: the rate from ONYX_MSG_RATE, so that a sweep
++            // does not need a build per rate; config.h's MSG_RATE otherwise.
++            int rate = getenv("ONYX_MSG_RATE") ? std::stoi(getenv("ONYX_MSG_RATE")) : CONFIG::MSG_RATE;
++            send_start_message(sockfd, proxy_addr, rate, experiment_time_in_seconds, starting_msg_id);
+         } else {
+-            send_messages(sockfd, proxy_addr, CONFIG::MSG_RATE, experiment_time_in_seconds, starting_msg_id);
++            // XDP_CLONE local patch: the same ONYX_MSG_RATE when the client sends
++            // every message itself (SENDER_PROXY_GENERATES_MESSAGES = false: the
++            // direct-unicast baseline, where the root only replicates).
++            int rate = getenv("ONYX_MSG_RATE") ? std::stoi(getenv("ONYX_MSG_RATE")) : CONFIG::MSG_RATE;
++            send_messages(sockfd, proxy_addr, rate, experiment_time_in_seconds, starting_msg_id);
+             experiment_time_in_seconds = 0;
+         }
+ 
+diff --git a/src/multicast_proxy/socket_proxy.hpp b/src/multicast_proxy/socket_proxy.hpp
+index b75b36f..5a709ab 100644
+--- a/src/multicast_proxy/socket_proxy.hpp
++++ b/src/multicast_proxy/socket_proxy.hpp
+@@ -263,7 +263,11 @@ void socket_proxy(Context *ctx, std::vector<std::string> ips) {
+     }
+ 
+     if (ctx->proxy_num == 0 && CONFIG::USING_EBPF_AT_SENDER) {
+-        int e = system("sudo tc filter add dev ens5 egress bpf da obj tc-replication.o sec egress");
++        // XDP_CLONE local patch: the interface is ens5 on their AWS VMs only.
++        std::string iface = getenv("ONYX_IFACE") ? getenv("ONYX_IFACE") : "ens5";
++        std::string cmd = "sudo tc qdisc add dev " + iface + " clsact 2>/dev/null; "
++                          "sudo tc filter add dev " + iface + " egress bpf da obj tc-replication.o sec egress";
++        int e = system(cmd.c_str());
+         if (e != 0) {
+             std::cerr << "Could not attach tc hook " << e << std::endl;
+             exit(1);
+diff --git a/src/utils/common.hpp b/src/utils/common.hpp
+index 7b8b594..7cd75c0 100644
+--- a/src/utils/common.hpp
++++ b/src/utils/common.hpp
+@@ -1056,6 +1056,12 @@ void append_stat_to_csv_file_with_id(int receiver_id, StatsDp &stats) {
+ }
+ 
+ void upload_stat_to_s3(int receiver_id, std::string folder) {
++    // XDP_CLONE local patch: on the bare-metal testbed the stats stay in the
++    // local file flush_stats_to_local_and_s3() has already written.
++    if (getenv("ONYX_LOCAL_STATS")) {
++        std::clog << "ONYX_LOCAL_STATS: not uploading stats of " << receiver_id << std::endl;
++        return;
++    }
+     std::string filename = std::to_string(receiver_id);
+     std::string s3_bucket = get_stats_s3_bucket_name();
+     std::clog << "Uploading..." << std::endl;

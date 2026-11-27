@@ -1,0 +1,9 @@
+{
+ "arx": "on",
+ "atx": "on",
+ "raw": "Coalesce parameters for enp52s0f1np1:\nAdaptive RX: on  TX: on\nstats-block-usecs:\tn/a\nsample-interval:\tn/a\npkt-rate-low:\t\tn/a\npkt-rate-high:\t\tn/a\n\nrx-usecs:\t8\nrx-frames:\t128\nrx-usecs-irq:\tn/a\nrx-frames-irq:\tn/a\n\ntx-usecs:\t8\ntx-frames:\t128\ntx-usecs-irq:\tn/a\ntx-frames-irq:\tn/a\n\nrx-usecs-low:\tn/a\nrx-frame-low:\tn/a\ntx-usecs-low:\tn/a\ntx-frame-low:\tn/a\n\nrx-usecs-high:\tn/a\nrx-frame-high:\tn/a\ntx-usecs-high:\tn/a\ntx-frame-high:\tn/a\n\nCQE mode RX: on  TX: off\n\ntx-aggr-max-bytes:\tn/a\ntx-aggr-max-frames:\tn/a\ntx-aggr-time-usecs\tn/a\n\n",
+ "rx-usecs": "8",
+ "rx-frames": "128",
+ "tx-usecs": "8",
+ "tx-frames": "128"
+}

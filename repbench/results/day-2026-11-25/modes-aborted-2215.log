@@ -1,0 +1,66 @@
+/trex/v3.08/external_libs/scapy-2.4.3/scapy/layers/ipsec.py:469: CryptographyDeprecationWarning: Blowfish has been deprecated
+  cipher=algorithms.Blowfish,
+/trex/v3.08/external_libs/scapy-2.4.3/scapy/layers/ipsec.py:483: CryptographyDeprecationWarning: CAST5 has been deprecated
+  cipher=algorithms.CAST5,
+[preflight] enp52s0f1np1: rx_striding_rq=off, xdp_tx_mpwqe=off
+governor performance: set on 32 cores
+22:14:58 steered udp/4433,8902 -> queue 0 on cpu 5 (rules [1023, 1022])
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator_gather.bpf.o -r results/day-2026-11-25/modes/conf/gate-xdp-gather/receivers.conf -x results/day-2026-11-25/modes/conf/gate-xdp-gather/hosts.conf -f 192.168.101.1 -p 4433 -R 
+Program ready
+22:15:08   gate xdp-gather: wire OK: 4 x 4 frames, headers and checksums right
+22:15:08   gate xdp-gather: fanout 4.0004 probe 5020/5020 p50 5.262109456909205 pg2 280832/70208 -> OK
+Program terminated.
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator_bcast.bpf.o -r results/day-2026-11-25/modes/conf/gate-xdp-bcast/receivers.conf -x results/day-2026-11-25/modes/conf/gate-xdp-bcast/hosts.conf -f 192.168.101.1 -p 4433 -R 
+Program ready
+22:15:19   gate xdp-bcast: wire OK: 4 x 4 frames, headers and checksums right
+22:15:19   gate xdp-bcast: fanout 4.0004 probe 5019/5019 p50 5.118319053447572 pg2 280788/70197 -> OK
+Program terminated.
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator.bpf.o -r results/day-2026-11-25/modes/conf/gate-xdp/receivers.conf -x results/day-2026-11-25/modes/conf/gate-xdp/hosts.conf -f 192.168.101.1 -p 4433 -R 
+Program ready
+22:15:30   gate xdp: wire OK: 4 x 4 frames, headers and checksums right
+22:15:30   gate xdp: fanout 4.0004 probe 5019/5019 p50 12.359926918392205 pg2 280808/70202 -> OK
+Program terminated.
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator_inline.bpf.o -r results/day-2026-11-25/modes/conf/gate-xdp-inline/receivers.conf -x results/day-2026-11-25/modes/conf/gate-xdp-inline/hosts.conf -f 192.168.101.1 -p 4433 -R 
+Program ready
+22:15:41   gate xdp-inline: wire OK: 4 x 4 frames, headers and checksums right
+22:15:41   gate xdp-inline: fanout 4.0004 probe 5018/5018 p50 5.011988011988012 pg2 280784/70196 -> OK
+Program terminated.
+22:15:42 gate passed
+22:15:42 == frame 466 N 1 variant xdp-gather
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator_gather.bpf.o -r results/day-2026-11-25/modes/conf/xdp-gather-1/receivers.conf -x results/day-2026-11-25/modes/conf/xdp-gather-1/hosts.conf -f 192.168.101.1 -p 4433 -R 
+Program ready
+22:15:42    ERROR at frame 466 N 1 xdp-gather: KeyError('xdp-gather')
+Program terminated.
+22:15:43 == frame 466 N 1 variant xdp-bcast
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator_bcast.bpf.o -r results/day-2026-11-25/modes/conf/xdp-bcast-1/receivers.conf -x results/day-2026-11-25/modes/conf/xdp-bcast-1/hosts.conf -f 192.168.101.1 -p 4433 -R 
+Program ready
+22:15:43    ERROR at frame 466 N 1 xdp-bcast: KeyError('xdp-bcast')
+Program terminated.
+22:15:44 == frame 466 N 1 variant xdp
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator.bpf.o -r results/day-2026-11-25/modes/conf/xdp-1/receivers.conf -x results/day-2026-11-25/modes/conf/xdp-1/hosts.conf -f 192.168.101.1 -p 4433 -R 
+Program ready
+22:15:52     search     500.0 kpps -> tx     501.4 rx     501.4 kfps fanout 1.000/1 deliv 100.000% OK rep-cpu  11.5%
+22:15:59     search    1000.0 kpps -> tx    1003.4 rx    1003.5 kfps fanout 1.000/1 deliv 100.002% OK rep-cpu  18.5%
+22:16:06     search    2000.0 kpps -> tx    2005.3 rx    2005.3 kfps fanout 1.000/1 deliv 100.002% OK rep-cpu  29.0%
+Program terminated.
+governor schedutil: set on 32 cores
+22:16:14 NIC restored
+22:16:14 done
+Traceback (most recent call last):
+  File "/home/vladimiro/XDP_CLONE/repbench/repbench.py", line 805, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/vladimiro/XDP_CLONE/repbench/repbench.py", line 732, in main
+    ndr, capped = find_ndr(trex, frame, n, start, emit)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vladimiro/XDP_CLONE/repbench/repbench.py", line 531, in find_ndr
+    if probe(nxt):
+       ^^^^^^^^^^
+  File "/home/vladimiro/XDP_CLONE/repbench/repbench.py", line 517, in probe
+    row = trex.window(n, MEASURE)
+          ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vladimiro/XDP_CLONE/repbench/repbench.py", line 469, in window
+    time.sleep(DRAIN)
+  File "/home/vladimiro/XDP_CLONE/repbench/repbench.py", line 640, in interrupt
+    raise KeyboardInterrupt(f"signal {sig}")
+KeyboardInterrupt: signal 2

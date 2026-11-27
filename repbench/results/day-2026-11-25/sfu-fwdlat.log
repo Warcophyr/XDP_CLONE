@@ -1,0 +1,105 @@
+/trex/v3.08/external_libs/scapy-2.4.3/scapy/layers/ipsec.py:469: CryptographyDeprecationWarning: Blowfish has been deprecated
+  cipher=algorithms.Blowfish,
+/trex/v3.08/external_libs/scapy-2.4.3/scapy/layers/ipsec.py:483: CryptographyDeprecationWarning: CAST5 has been deprecated
+  cipher=algorithms.CAST5,
+[preflight] enp52s0f1np1: rx_striding_rq=off, xdp_tx_mpwqe=off
+governor performance: set on 32 cores
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator.bpf.o -r results/day-2026-11-25/sfu-fwdlat/conf/gate-fc/receivers.conf -x results/day-2026-11-25/sfu-fwdlat/conf/gate-fc/hosts.conf -f 192.168.101.1 -p 3000 -R 
+Program ready
+23:40:20    calibration: 4.0000 frames per packet measured, 4.0000 expected -> OK
+23:40:22   gate fc: wire OK: 7 packets, receivers and headers right
+23:40:22   gate fc: OK
+Program terminated.
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator_gather.bpf.o -r results/day-2026-11-25/sfu-fwdlat/conf/gate-fc-gather/receivers.conf -x results/day-2026-11-25/sfu-fwdlat/conf/gate-fc-gather/hosts.conf -f 192.168.101.1 -p 3000 -R 
+Program ready
+23:40:31    calibration: 4.0000 frames per packet measured, 4.0000 expected -> OK
+23:40:33   gate fc-gather: wire OK: 7 packets, receivers and headers right
+23:40:33   gate fc-gather: OK
+Program terminated.
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator_bcast.bpf.o -r results/day-2026-11-25/sfu-fwdlat/conf/gate-fc-bcast/receivers.conf -x results/day-2026-11-25/sfu-fwdlat/conf/gate-fc-bcast/hosts.conf -f 192.168.101.1 -p 3000 -R 
+Program ready
+23:40:42    calibration: 4.0000 frames per packet measured, 4.0000 expected -> OK
+23:40:44   gate fc-bcast: wire OK: 7 packets, receivers and headers right
+23:40:44   gate fc-bcast: OK
+Program terminated.
+Running command: sudo /home/vladimiro/XDP_CLONE/scallop/bpf/sfuctl enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/scallop/bpf/sfu.bpf.o -c results/day-2026-11-25/sfu-fwdlat/conf/gate-sfu-hi/streams.conf -s 192.168.101.1:3000 -d 12 
+Program ready
+23:40:53    calibration: 4.0000 frames per packet measured, 4.0000 expected -> OK
+23:40:55   gate sfu-hi: wire OK: 7 packets, receivers and headers right
+23:40:55   gate sfu-hi: OK
+Program terminated.
+Running command: sudo /home/vladimiro/XDP_CLONE/scallop/bpf/sfuctl enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/scallop/bpf/sfu_gather.bpf.o -c results/day-2026-11-25/sfu-fwdlat/conf/gate-sfu-hi-gather/streams.conf -s 192.168.101.1:3000 -d 12 
+Program ready
+23:41:04    calibration: 4.0000 frames per packet measured, 4.0000 expected -> OK
+23:41:06   gate sfu-hi-gather: wire OK: 7 packets, receivers and headers right
+23:41:06   gate sfu-hi-gather: OK
+Program terminated.
+Running command: sudo /home/vladimiro/XDP_CLONE/scallop/bpf/sfuctl enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/scallop/bpf/sfu_bcast.bpf.o -c results/day-2026-11-25/sfu-fwdlat/conf/gate-sfu-hi-bcast/streams.conf -s 192.168.101.1:3000 -d 12 
+Program ready
+23:41:16    calibration: 4.0000 frames per packet measured, 4.0000 expected -> OK
+23:41:18   gate sfu-hi-bcast: wire OK: 7 packets, receivers and headers right
+23:41:18   gate sfu-hi-bcast: OK
+Program terminated.
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator.bpf.o -r results/day-2026-11-25/sfu-fwdlat/conf/gate-ms/receivers.conf -x results/day-2026-11-25/sfu-fwdlat/conf/gate-ms/hosts.conf -f 192.168.101.1 -p 3000 
+Program ready
+Running command: env SFU_LISTEN=192.168.101.1 SFU_PORT=3000 SFU_RECEIVERS='10.200.0.1:40000 10.200.0.2:40001 10.200.0.3:40002 10.200.0.4:40003' taskset -c 6 node /home/vladimiro/XDP_CLONE/scallop/mediasoup/sfu.js 
+Program ready
+23:41:27    calibration: 4.0001 frames per packet measured, 4.0000 expected -> OK
+23:41:27   gate ms: fan-out OK; wire check not applicable
+Program terminated.
+Program terminated.
+23:41:28 == fc: forwarding latency, N = 1, 1000 packets/s
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator.bpf.o -r results/day-2026-11-25/sfu-fwdlat/conf/fc-fwd/receivers.conf -x results/day-2026-11-25/sfu-fwdlat/conf/fc-fwd/hosts.conf -f 192.168.101.1 -p 3000 -R 
+Program ready
+23:41:36    calibration: 1.0000 frames per packet measured, 1.0000 expected -> OK
+23:41:49    moderation default: p50 7.194016971091615 p99 19.684804725959957 us
+23:42:03    moderation off: p50 7.254859297940238 p99 19.678256674171756 us
+Program terminated.
+23:42:04 == fc-gather: forwarding latency, N = 1, 1000 packets/s
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator_gather.bpf.o -r results/day-2026-11-25/sfu-fwdlat/conf/fc-gather-fwd/receivers.conf -x results/day-2026-11-25/sfu-fwdlat/conf/fc-gather-fwd/hosts.conf -f 192.168.101.1 -p 3000 -R 
+Program ready
+23:42:13    calibration: 1.0000 frames per packet measured, 1.0000 expected -> OK
+23:42:26    moderation default: p50 7.515024038461538 p99 19.706993424985054 us
+23:42:40    moderation off: p50 5.742909633712252 p99 19.32060889929742 us
+Program terminated.
+23:42:41 == fc-bcast: forwarding latency, N = 1, 1000 packets/s
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator_bcast.bpf.o -r results/day-2026-11-25/sfu-fwdlat/conf/fc-bcast-fwd/receivers.conf -x results/day-2026-11-25/sfu-fwdlat/conf/fc-bcast-fwd/hosts.conf -f 192.168.101.1 -p 3000 -R 
+Program ready
+23:42:50    calibration: 1.0000 frames per packet measured, 1.0000 expected -> OK
+23:43:03    moderation default: p50 9.5869273528848 p99 19.790994567488507 us
+23:43:16    moderation off: p50 7.543740573152338 p99 19.755499254843514 us
+Program terminated.
+23:43:17 == sfu-hi: forwarding latency, N = 1, 1000 packets/s
+Running command: sudo /home/vladimiro/XDP_CLONE/scallop/bpf/sfuctl enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/scallop/bpf/sfu.bpf.o -c results/day-2026-11-25/sfu-fwdlat/conf/sfu-hi-fwd/streams.conf -s 192.168.101.1:3000 -d 12 
+Program ready
+23:43:26    calibration: 1.0000 frames per packet measured, 1.0000 expected -> OK
+23:43:39    moderation default: p50 10.678851174934726 p99 19.81906005221932 us
+23:43:53    moderation off: p50 9.888295769078688 p99 19.811603888213853 us
+Program terminated.
+23:43:54 == sfu-hi-gather: forwarding latency, N = 1, 1000 packets/s
+Running command: sudo /home/vladimiro/XDP_CLONE/scallop/bpf/sfuctl enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/scallop/bpf/sfu_gather.bpf.o -c results/day-2026-11-25/sfu-fwdlat/conf/sfu-hi-gather-fwd/streams.conf -s 192.168.101.1:3000 -d 12 
+Program ready
+23:44:03    calibration: 1.0000 frames per packet measured, 1.0000 expected -> OK
+23:44:16    moderation default: p50 13.706853111615017 p99 19.881544469639707 us
+23:44:30    moderation off: p50 8.815650334860768 p99 19.796109309865678 us
+Program terminated.
+23:44:31 == sfu-hi-bcast: forwarding latency, N = 1, 1000 packets/s
+Running command: sudo /home/vladimiro/XDP_CLONE/scallop/bpf/sfuctl enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/scallop/bpf/sfu_bcast.bpf.o -c results/day-2026-11-25/sfu-fwdlat/conf/sfu-hi-bcast-fwd/streams.conf -s 192.168.101.1:3000 -d 12 
+Program ready
+23:44:39    calibration: 1.0000 frames per packet measured, 1.0000 expected -> OK
+23:44:53    moderation default: p50 11.155614500442086 p99 19.82311229000884 us
+23:45:06    moderation off: p50 8.578902229845626 p99 19.795502645502644 us
+Program terminated.
+23:45:07 == ms: forwarding latency, N = 1, 1000 packets/s
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator.bpf.o -r results/day-2026-11-25/sfu-fwdlat/conf/ms-fwd/receivers.conf -x results/day-2026-11-25/sfu-fwdlat/conf/ms-fwd/hosts.conf -f 192.168.101.1 -p 3000 
+Program ready
+Running command: env SFU_LISTEN=192.168.101.1 SFU_PORT=3000 SFU_RECEIVERS='10.200.0.1:40000' taskset -c 6 node /home/vladimiro/XDP_CLONE/scallop/mediasoup/sfu.js 
+Program ready
+23:45:16    calibration: 1.0000 frames per packet measured, 1.0000 expected -> OK
+23:45:29    moderation default: p50 ? p99 ? us
+23:45:43    moderation off: p50 ? p99 ? us
+Program terminated.
+Program terminated.
+governor schedutil: set on 32 cores
+23:45:45 NIC restored
+23:45:45 done

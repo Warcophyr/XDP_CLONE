@@ -1,0 +1,6 @@
+10:46:47 0. waiting for day22's uncloned control (core-sweep.py) to end
+   NIC restored
+10:55:04 1. moderation off
+10:55:06    Adaptive RX: off  TX: off rx-usecs:	0 rx-frames:	1 rx-usecs-irq:	n/a rx-frames-irq:	n/a rx-usecs-low:	n/a rx-usecs-high:	n/a 
+10:55:07 2. latency, probe cloned, moderation off
+10:56:06    moderation restored: Adaptive RX: on  TX: on rx-usecs:	8 rx-frames:	128 rx-usecs-irq:	n/a rx-frames-irq:	n/a rx-usecs-low:	n/a rx-usecs-high:	n/a 

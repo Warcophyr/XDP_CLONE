@@ -1,0 +1,244 @@
+/trex/v3.08/external_libs/scapy-2.4.3/scapy/layers/ipsec.py:469: CryptographyDeprecationWarning: Blowfish has been deprecated
+  cipher=algorithms.Blowfish,
+/trex/v3.08/external_libs/scapy-2.4.3/scapy/layers/ipsec.py:483: CryptographyDeprecationWarning: CAST5 has been deprecated
+  cipher=algorithms.CAST5,
+[preflight] enp52s0f1np1: rx_striding_rq=off
+governor performance: set on 32 cores
+04:55:11 == frame 1300 N 1 variant xdp
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator.bpf.o -r results/day-2026-11-25/pass3/conf/xdp-1/receivers.conf -x results/day-2026-11-25/pass3/conf/xdp-1/hosts.conf -f 192.168.101.1 -p 4433 -R 
+Program ready
+04:55:24    default lat0: p50     5.0 us cpu5   0.4% ref   0.9% pkts/poll 0.0 irq/s 1000
+04:56:04    default latC: p50    13.2 us cpu5   9.4% ref  19.6% pkts/poll 0.0 irq/s 25333
+04:56:43    default latH: p50    32.2 us cpu5  52.2% ref  62.4% pkts/poll 0.0 irq/s 24210
+04:56:57    off     lat0: p50     5.0 us cpu5   0.4% ref   0.8% pkts/poll 0.0 irq/s 1000
+04:57:36    off     latC: p50     8.4 us cpu5   9.6% ref  19.2% pkts/poll 0.0 irq/s 26497
+04:58:15    off     latH: p50    17.5 us cpu5  63.5% ref  80.9% pkts/poll 0.0 irq/s 85157
+Program terminated.
+governor schedutil: set on 32 cores
+04:58:18 NIC restored
+04:58:18 done
+/trex/v3.08/external_libs/scapy-2.4.3/scapy/layers/ipsec.py:469: CryptographyDeprecationWarning: Blowfish has been deprecated
+  cipher=algorithms.Blowfish,
+/trex/v3.08/external_libs/scapy-2.4.3/scapy/layers/ipsec.py:483: CryptographyDeprecationWarning: CAST5 has been deprecated
+  cipher=algorithms.CAST5,
+[preflight] enp52s0f1np1: rx_striding_rq=off
+governor performance: set on 32 cores
+04:58:20 == frame 1300 N 2 variant base
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator.bpf.o -r results/day-2026-11-25/pass3/conf/base-2/receivers.conf -x results/day-2026-11-25/pass3/conf/base-2/hosts.conf -f 192.168.101.1 -p 4433 
+Program ready
+Running command: taskset -c 6 /home/vladimiro/XDP_CLONE/repbench/sockproxy/sockproxy -c results/day-2026-11-25/pass3/conf/base-2/receivers.conf -a 192.168.101.1 -p 4433 -t 1 
+Program ready
+04:58:34    default lat0: p50     5.0 us cpu5   0.4% ref   0.8% pkts/poll 0.0 irq/s 1000
+04:59:13    default latC: p50    48.4 us cpu5  15.4% ref  18.2% pkts/poll 14.4 irq/s 6960
+04:59:52    default latH: p50    91.4 us cpu5  19.4% ref  25.1% pkts/poll 7.5 irq/s 14503
+05:00:06    off     lat0: p50     5.0 us cpu5   0.4% ref   0.8% pkts/poll 0.0 irq/s 1000
+05:00:45    off     latC: p50    36.7 us cpu5  20.3% ref  28.5% pkts/poll 4.2 irq/s 23548
+05:01:25    off     latH: p50    40.6 us cpu5  19.6% ref  25.9% pkts/poll 5.6 irq/s 19612
+Program terminated.
+Program terminated.
+05:01:26 == frame 1300 N 2 variant tc
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator.bpf.o -r results/day-2026-11-25/pass3/conf/tc-2/receivers.conf -x results/day-2026-11-25/pass3/conf/tc-2/hosts.conf -f 192.168.101.1 -p 4433 
+Program ready
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep tc enp52s0f1np1 ingress -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_tc.bpf.o -r results/day-2026-11-25/pass3/conf/tc-2/receivers.conf -f 192.168.101.1 -p 4433 
+Program ready
+05:01:40    default lat0: p50     5.0 us cpu5   0.3% ref   0.8% pkts/poll 0.0 irq/s 1000
+05:02:19    default latC: p50   182.9 us cpu5  14.9% ref  19.1% pkts/poll 13.7 irq/s 7287
+05:02:58    default latH: p50    88.2 us cpu5  50.7% ref  54.3% pkts/poll 41.4 irq/s 5595
+05:03:12    off     lat0: p50     5.0 us cpu5   0.4% ref   0.8% pkts/poll 0.0 irq/s 1000
+05:03:51    off     latC: p50     5.1 us cpu5  23.0% ref  32.2% pkts/poll 4.4 irq/s 22818
+05:04:31    off     latH: p50    39.0 us cpu5  52.9% ref  57.8% pkts/poll 27.5 irq/s 13655
+Program terminated.
+Program terminated.
+05:04:32 == frame 1300 N 2 variant xdp
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator.bpf.o -r results/day-2026-11-25/pass3/conf/xdp-2/receivers.conf -x results/day-2026-11-25/pass3/conf/xdp-2/hosts.conf -f 192.168.101.1 -p 4433 -R 
+Program ready
+05:04:45    default lat0: p50     5.0 us cpu5   0.4% ref   0.9% pkts/poll 0.0 irq/s 1000
+05:05:25    default latC: p50    15.8 us cpu5  10.7% ref  20.0% pkts/poll 0.0 irq/s 23875
+05:06:04    default latH: p50    54.9 us cpu5  54.6% ref  62.5% pkts/poll 0.0 irq/s 17444
+05:06:18    off     lat0: p50     5.0 us cpu5   0.5% ref   0.9% pkts/poll 0.0 irq/s 1000
+05:06:57    off     latC: p50    11.4 us cpu5  10.1% ref  18.6% pkts/poll 0.0 irq/s 22322
+05:07:36    off     latH: p50    39.4 us cpu5  54.9% ref  63.6% pkts/poll 0.0 irq/s 21872
+Program terminated.
+05:07:38 == frame 1300 N 4 variant base
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator.bpf.o -r results/day-2026-11-25/pass3/conf/base-4/receivers.conf -x results/day-2026-11-25/pass3/conf/base-4/hosts.conf -f 192.168.101.1 -p 4433 
+Program ready
+Running command: taskset -c 6 /home/vladimiro/XDP_CLONE/repbench/sockproxy/sockproxy -c results/day-2026-11-25/pass3/conf/base-4/receivers.conf -a 192.168.101.1 -p 4433 -t 1 
+Program ready
+05:07:51    default lat0: p50     5.0 us cpu5   0.4% ref   0.8% pkts/poll 0.0 irq/s 1000
+05:08:31    default latC: p50    30.4 us cpu5  12.4% ref  18.7% pkts/poll 3.1 irq/s 16003
+05:09:10    default latH: p50    84.5 us cpu5  16.2% ref  24.0% pkts/poll 3.6 irq/s 19972
+05:09:24    off     lat0: p50     5.0 us cpu5   0.3% ref   0.8% pkts/poll 0.0 irq/s 1000
+05:10:03    off     latC: p50    31.6 us cpu5  13.8% ref  21.9% pkts/poll 2.0 irq/s 24557
+05:10:42    off     latH: p50    39.2 us cpu5  16.3% ref  24.1% pkts/poll 2.9 irq/s 24726
+Program terminated.
+Program terminated.
+05:10:44 == frame 1300 N 4 variant tc
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator.bpf.o -r results/day-2026-11-25/pass3/conf/tc-4/receivers.conf -x results/day-2026-11-25/pass3/conf/tc-4/hosts.conf -f 192.168.101.1 -p 4433 
+Program ready
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep tc enp52s0f1np1 ingress -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_tc.bpf.o -r results/day-2026-11-25/pass3/conf/tc-4/receivers.conf -f 192.168.101.1 -p 4433 
+Program ready
+05:10:57    default lat0: p50     5.0 us cpu5   0.4% ref   0.8% pkts/poll 0.0 irq/s 1000
+05:11:37    default latC: p50    55.4 us cpu5  16.6% ref  23.8% pkts/poll 3.5 irq/s 14342
+05:12:16    default latH: p50   194.9 us cpu5  43.2% ref  45.6% pkts/poll 30.8 irq/s 4117
+05:12:30    off     lat0: p50     5.0 us cpu5   0.4% ref   0.8% pkts/poll 0.0 irq/s 1000
+05:13:09    off     latC: p50     6.4 us cpu5  22.2% ref  30.5% pkts/poll 2.1 irq/s 23569
+05:13:48    off     latH: p50    52.0 us cpu5  48.2% ref  53.0% pkts/poll 10.9 irq/s 17140
+Program terminated.
+Program terminated.
+05:13:49 == frame 1300 N 4 variant xdp
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator.bpf.o -r results/day-2026-11-25/pass3/conf/xdp-4/receivers.conf -x results/day-2026-11-25/pass3/conf/xdp-4/hosts.conf -f 192.168.101.1 -p 4433 -R 
+Program ready
+05:14:03    default lat0: p50     5.0 us cpu5   0.3% ref   0.8% pkts/poll 0.0 irq/s 1000
+05:14:42    default latC: p50     8.6 us cpu5   9.0% ref  16.8% pkts/poll 0.0 irq/s 19302
+05:15:22    default latH: p50    62.4 us cpu5  53.0% ref  59.1% pkts/poll 0.0 irq/s 12373
+05:15:36    off     lat0: p50     5.0 us cpu5   0.4% ref   0.8% pkts/poll 0.0 irq/s 1000
+05:16:15    off     latC: p50     9.5 us cpu5  10.2% ref  18.9% pkts/poll 0.0 irq/s 22614
+05:16:54    off     latH: p50    44.7 us cpu5  52.8% ref  55.8% pkts/poll 0.0 irq/s 5900
+Program terminated.
+05:16:55 == frame 1300 N 8 variant base
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator.bpf.o -r results/day-2026-11-25/pass3/conf/base-8/receivers.conf -x results/day-2026-11-25/pass3/conf/base-8/hosts.conf -f 192.168.101.1 -p 4433 
+Program ready
+Running command: taskset -c 6 /home/vladimiro/XDP_CLONE/repbench/sockproxy/sockproxy -c results/day-2026-11-25/pass3/conf/base-8/receivers.conf -a 192.168.101.1 -p 4433 -t 1 
+Program ready
+05:17:09    default lat0: p50     5.0 us cpu5   0.8% ref   1.2% pkts/poll 0.0 irq/s 1000
+05:17:48    default latC: p50    54.1 us cpu5   6.6% ref   9.5% pkts/poll 3.3 irq/s 7544
+05:18:28    default latH: p50    49.6 us cpu5  13.1% ref  21.5% pkts/poll 1.8 irq/s 21243
+05:18:41    off     lat0: p50     5.0 us cpu5   0.5% ref   1.0% pkts/poll 0.0 irq/s 1000
+05:19:21    off     latC: p50     8.5 us cpu5   9.3% ref  15.5% pkts/poll 1.3 irq/s 19809
+05:20:00    off     latH: p50    11.0 us cpu5  13.4% ref  23.4% pkts/poll 1.3 irq/s 28196
+Program terminated.
+Program terminated.
+05:20:01 == frame 1300 N 8 variant tc
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator.bpf.o -r results/day-2026-11-25/pass3/conf/tc-8/receivers.conf -x results/day-2026-11-25/pass3/conf/tc-8/hosts.conf -f 192.168.101.1 -p 4433 
+Program ready
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep tc enp52s0f1np1 ingress -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_tc.bpf.o -r results/day-2026-11-25/pass3/conf/tc-8/receivers.conf -f 192.168.101.1 -p 4433 
+Program ready
+05:20:15    default lat0: p50     5.1 us cpu5   0.5% ref   0.9% pkts/poll 0.0 irq/s 1000
+05:20:54    default latC: p50    82.1 us cpu5  17.6% ref  24.5% pkts/poll 2.2 irq/s 11529
+05:21:34    default latH: p50   352.4 us cpu5  41.3% ref  42.5% pkts/poll 20.6 irq/s 3373
+05:21:47    off     lat0: p50     5.0 us cpu5   0.4% ref   0.8% pkts/poll 0.0 irq/s 1000
+05:22:27    off     latC: p50     9.8 us cpu5  20.4% ref  29.2% pkts/poll 1.2 irq/s 20372
+05:23:06    off     latH: p50    17.3 us cpu5  46.8% ref  51.9% pkts/poll 4.1 irq/s 22131
+Program terminated.
+Program terminated.
+05:23:07 == frame 1300 N 8 variant xdp
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator.bpf.o -r results/day-2026-11-25/pass3/conf/xdp-8/receivers.conf -x results/day-2026-11-25/pass3/conf/xdp-8/hosts.conf -f 192.168.101.1 -p 4433 -R 
+Program ready
+05:23:21    default lat0: p50     5.0 us cpu5   0.4% ref   0.9% pkts/poll 0.0 irq/s 1000
+05:24:00    default latC: p50    12.9 us cpu5   9.2% ref  17.6% pkts/poll 0.0 irq/s 20338
+05:24:40    default latH: p50    77.0 us cpu5  54.0% ref  60.3% pkts/poll 0.0 irq/s 13011
+05:24:53    off     lat0: p50     5.0 us cpu5   0.4% ref   0.8% pkts/poll 0.0 irq/s 1000
+05:25:33    off     latC: p50    10.5 us cpu5   8.4% ref  15.3% pkts/poll 0.0 irq/s 17011
+05:26:12    off     latH: p50    59.7 us cpu5  52.6% ref  57.5% pkts/poll 0.0 irq/s 10556
+Program terminated.
+05:26:13 == frame 1300 N 16 variant base
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator.bpf.o -r results/day-2026-11-25/pass3/conf/base-16/receivers.conf -x results/day-2026-11-25/pass3/conf/base-16/hosts.conf -f 192.168.101.1 -p 4433 
+Program ready
+Running command: taskset -c 6 /home/vladimiro/XDP_CLONE/repbench/sockproxy/sockproxy -c results/day-2026-11-25/pass3/conf/base-16/receivers.conf -a 192.168.101.1 -p 4433 -t 1 
+Program ready
+05:26:27    default lat0: p50     5.0 us cpu5   0.3% ref   0.8% pkts/poll 0.0 irq/s 1000
+05:27:06    default latC: p50    49.0 us cpu5   4.3% ref   6.8% pkts/poll 1.9 irq/s 6496
+05:27:46    default latH: p50   110.1 us cpu5   6.5% ref  10.4% pkts/poll 1.9 irq/s 10014
+05:27:59    off     lat0: p50     5.0 us cpu5   0.4% ref   0.9% pkts/poll 0.0 irq/s 1000
+05:28:39    off     latC: p50     7.7 us cpu5   5.6% ref   9.9% pkts/poll 1.1 irq/s 11576
+05:29:18    off     latH: p50     9.3 us cpu5   7.1% ref  12.3% pkts/poll 1.3 irq/s 15219
+Program terminated.
+Program terminated.
+05:29:19 == frame 1300 N 16 variant tc
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator.bpf.o -r results/day-2026-11-25/pass3/conf/tc-16/receivers.conf -x results/day-2026-11-25/pass3/conf/tc-16/hosts.conf -f 192.168.101.1 -p 4433 
+Program ready
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep tc enp52s0f1np1 ingress -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_tc.bpf.o -r results/day-2026-11-25/pass3/conf/tc-16/receivers.conf -f 192.168.101.1 -p 4433 
+Program ready
+05:29:33    default lat0: p50     5.0 us cpu5   0.4% ref   0.8% pkts/poll 0.0 irq/s 1000
+05:30:12    default latC: p50    74.3 us cpu5  13.7% ref  17.5% pkts/poll 1.9 irq/s 6433
+05:30:52    default latH: p50   333.2 us cpu5  38.8% ref  41.5% pkts/poll 8.9 irq/s 4853
+05:31:05    off     lat0: p50     5.0 us cpu5   0.4% ref   0.8% pkts/poll 0.0 irq/s 1000
+05:31:45    off     latC: p50     8.2 us cpu5  14.9% ref  18.5% pkts/poll 1.2 irq/s 10848
+05:32:24    off     latH: p50    12.9 us cpu5  43.4% ref  48.4% pkts/poll 2.1 irq/s 20353
+Program terminated.
+Program terminated.
+05:32:25 == frame 1300 N 16 variant xdp
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator.bpf.o -r results/day-2026-11-25/pass3/conf/xdp-16/receivers.conf -x results/day-2026-11-25/pass3/conf/xdp-16/hosts.conf -f 192.168.101.1 -p 4433 -R 
+Program ready
+05:32:39    default lat0: p50     5.0 us cpu5   0.4% ref   0.8% pkts/poll 0.0 irq/s 1000
+05:33:18    default latC: p50    11.3 us cpu5   6.5% ref  11.1% pkts/poll 0.0 irq/s 11468
+05:33:58    default latH: p50   121.8 us cpu5  64.1% ref  66.2% pkts/poll 0.0 irq/s 4191
+05:34:11    off     lat0: p50     5.0 us cpu5   0.3% ref   0.8% pkts/poll 0.0 irq/s 1000
+05:34:51    off     latC: p50    12.9 us cpu5   6.3% ref   9.9% pkts/poll 0.0 irq/s 10150
+05:35:30    off     latH: p50   164.7 us cpu5  51.7% ref  56.3% pkts/poll 0.0 irq/s 8739
+Program terminated.
+05:35:31 == frame 1300 N 32 variant base
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator.bpf.o -r results/day-2026-11-25/pass3/conf/base-32/receivers.conf -x results/day-2026-11-25/pass3/conf/base-32/hosts.conf -f 192.168.101.1 -p 4433 
+Program ready
+Running command: taskset -c 6 /home/vladimiro/XDP_CLONE/repbench/sockproxy/sockproxy -c results/day-2026-11-25/pass3/conf/base-32/receivers.conf -a 192.168.101.1 -p 4433 -t 1 
+Program ready
+05:35:45    default lat0: p50     5.0 us cpu5   0.4% ref   0.9% pkts/poll 0.0 irq/s 1000
+05:36:24    default latC: p50     5.9 us cpu5   3.3% ref   5.9% pkts/poll 1.0 irq/s 6438
+05:37:04    default latH: p50    65.5 us cpu5   3.3% ref   5.4% pkts/poll 1.9 irq/s 5186
+05:37:17    off     lat0: p50     5.0 us cpu5   0.4% ref   0.9% pkts/poll 0.0 irq/s 1000
+05:37:57    off     latC: p50     6.1 us cpu5   3.1% ref   5.5% pkts/poll 0.9 irq/s 6608
+05:38:36    off     latH: p50     6.9 us cpu5   4.4% ref   8.1% pkts/poll 1.0 irq/s 9895
+Program terminated.
+Program terminated.
+05:38:38 == frame 1300 N 32 variant tc
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator.bpf.o -r results/day-2026-11-25/pass3/conf/tc-32/receivers.conf -x results/day-2026-11-25/pass3/conf/tc-32/hosts.conf -f 192.168.101.1 -p 4433 
+Program ready
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep tc enp52s0f1np1 ingress -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_tc.bpf.o -r results/day-2026-11-25/pass3/conf/tc-32/receivers.conf -f 192.168.101.1 -p 4433 
+Program ready
+05:38:52    default lat0: p50     5.0 us cpu5   0.3% ref   0.8% pkts/poll 0.0 irq/s 1000
+05:39:31    default latC: p50     6.5 us cpu5  13.1% ref  16.7% pkts/poll 0.9 irq/s 6703
+05:40:10    default latH: p50   114.9 us cpu5  38.2% ref  42.0% pkts/poll 2.8 irq/s 7447
+05:40:24    off     lat0: p50     5.0 us cpu5   0.4% ref   0.8% pkts/poll 0.0 irq/s 1000
+05:41:03    off     latC: p50     5.6 us cpu5  12.7% ref  15.2% pkts/poll 1.0 irq/s 6459
+05:41:42    off     latH: p50    10.0 us cpu5  41.6% ref  46.5% pkts/poll 1.1 irq/s 19527
+Program terminated.
+Program terminated.
+05:41:44 == frame 1300 N 32 variant xdp
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator.bpf.o -r results/day-2026-11-25/pass3/conf/xdp-32/receivers.conf -x results/day-2026-11-25/pass3/conf/xdp-32/hosts.conf -f 192.168.101.1 -p 4433 -R 
+Program ready
+05:41:57    default lat0: p50     5.0 us cpu5   0.4% ref   0.8% pkts/poll 0.0 irq/s 1000
+05:42:37    default latC: p50    10.0 us cpu5   4.8% ref   7.3% pkts/poll 0.0 irq/s 6455
+05:43:16    default latH: p50    32.9 us cpu5  36.1% ref  42.8% pkts/poll 0.0 irq/s 14259
+05:43:30    off     lat0: p50     5.0 us cpu5   0.3% ref   0.8% pkts/poll 0.0 irq/s 1000
+05:44:09    off     latC: p50     6.3 us cpu5   5.0% ref   7.7% pkts/poll 0.0 irq/s 6833
+05:44:48    off     latH: p50    52.0 us cpu5  37.5% ref  42.7% pkts/poll 0.0 irq/s 12178
+Program terminated.
+05:44:49 == frame 1300 N 64 variant base
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator.bpf.o -r results/day-2026-11-25/pass3/conf/base-64/receivers.conf -x results/day-2026-11-25/pass3/conf/base-64/hosts.conf -f 192.168.101.1 -p 4433 
+Program ready
+Running command: taskset -c 6 /home/vladimiro/XDP_CLONE/repbench/sockproxy/sockproxy -c results/day-2026-11-25/pass3/conf/base-64/receivers.conf -a 192.168.101.1 -p 4433 -t 1 
+Program ready
+05:45:04    default lat0: p50     5.1 us cpu5   0.4% ref   0.9% pkts/poll 0.0 irq/s 1000
+05:45:43    default latC: p50     5.8 us cpu5   1.9% ref   3.5% pkts/poll 0.8 irq/s 3867
+05:46:23    default latH: p50     6.0 us cpu5   2.3% ref   4.2% pkts/poll 0.8 irq/s 4753
+05:46:36    off     lat0: p50     5.0 us cpu5   1.2% ref   1.9% pkts/poll 0.0 irq/s 1000
+05:47:16    off     latC: p50     5.5 us cpu5   1.9% ref   3.5% pkts/poll 0.8 irq/s 3891
+05:47:55    off     latH: p50     5.7 us cpu5   2.1% ref   3.9% pkts/poll 0.9 irq/s 4519
+Program terminated.
+Program terminated.
+05:47:57 == frame 1300 N 64 variant tc
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator.bpf.o -r results/day-2026-11-25/pass3/conf/tc-64/receivers.conf -x results/day-2026-11-25/pass3/conf/tc-64/hosts.conf -f 192.168.101.1 -p 4433 
+Program ready
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep tc enp52s0f1np1 ingress -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_tc.bpf.o -r results/day-2026-11-25/pass3/conf/tc-64/receivers.conf -f 192.168.101.1 -p 4433 
+Program ready
+05:48:11    default lat0: p50     5.0 us cpu5   0.4% ref   0.9% pkts/poll 0.0 irq/s 1000
+05:48:50    default latC: p50     5.8 us cpu5  11.9% ref  13.7% pkts/poll 0.8 irq/s 3834
+05:49:29    default latH: p50    29.4 us cpu5  38.9% ref  41.8% pkts/poll 1.7 irq/s 6557
+05:49:43    off     lat0: p50     5.0 us cpu5   0.3% ref   0.8% pkts/poll 0.0 irq/s 1000
+05:50:22    off     latC: p50     5.9 us cpu5  11.6% ref  12.7% pkts/poll 0.8 irq/s 3711
+05:51:02    off     latH: p50    13.9 us cpu5  39.3% ref  41.8% pkts/poll 1.1 irq/s 9911
+Program terminated.
+Program terminated.
+05:51:03 == frame 1300 N 64 variant xdp
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator.bpf.o -r results/day-2026-11-25/pass3/conf/xdp-64/receivers.conf -x results/day-2026-11-25/pass3/conf/xdp-64/hosts.conf -f 192.168.101.1 -p 4433 -R 
+Program ready
+05:51:17    default lat0: p50     5.0 us cpu5   0.5% ref   0.9% pkts/poll 0.0 irq/s 1000
+05:51:56    default latC: p50     6.9 us cpu5   3.8% ref   5.2% pkts/poll 0.0 irq/s 3667
+05:52:35    default latH: p50    45.0 us cpu5  30.2% ref  38.0% pkts/poll 0.0 irq/s 19692
+05:52:49    off     lat0: p50     5.1 us cpu5   0.4% ref   0.8% pkts/poll 0.0 irq/s 1000
+05:53:28    off     latC: p50     7.3 us cpu5   3.9% ref   5.5% pkts/poll 0.0 irq/s 3917
+05:54:07    off     latH: p50    34.3 us cpu5  29.7% ref  35.6% pkts/poll 0.0 irq/s 13431
+Program terminated.
+governor schedutil: set on 32 cores
+05:54:10 NIC restored
+05:54:10 done

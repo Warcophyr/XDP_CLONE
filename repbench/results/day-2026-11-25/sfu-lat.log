@@ -1,0 +1,441 @@
+/trex/v3.08/external_libs/scapy-2.4.3/scapy/layers/ipsec.py:469: CryptographyDeprecationWarning: Blowfish has been deprecated
+  cipher=algorithms.Blowfish,
+/trex/v3.08/external_libs/scapy-2.4.3/scapy/layers/ipsec.py:483: CryptographyDeprecationWarning: CAST5 has been deprecated
+  cipher=algorithms.CAST5,
+[preflight] enp52s0f1np1: rx_striding_rq=off, xdp_tx_mpwqe=off
+governor performance: set on 32 cores
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator.bpf.o -r results/day-2026-11-25/sfu-lat/conf/gate-fc/receivers.conf -f 192.168.101.1 -p 3000 -R 
+Program ready
+21:41:30    calibration: 4.0000 frames per packet measured, 4.0000 expected -> OK
+21:41:32   gate fc: wire OK: 7 packets, receivers and headers right
+21:41:32   gate fc: OK
+Program terminated.
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator_gather.bpf.o -r results/day-2026-11-25/sfu-lat/conf/gate-fc-gather/receivers.conf -f 192.168.101.1 -p 3000 -R 
+Program ready
+21:41:41    calibration: 4.0000 frames per packet measured, 4.0000 expected -> OK
+21:41:43   gate fc-gather: wire OK: 7 packets, receivers and headers right
+21:41:43   gate fc-gather: OK
+Program terminated.
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator_bcast.bpf.o -r results/day-2026-11-25/sfu-lat/conf/gate-fc-bcast/receivers.conf -f 192.168.101.1 -p 3000 -R 
+Program ready
+21:41:53    calibration: 4.0000 frames per packet measured, 4.0000 expected -> OK
+21:41:55   gate fc-bcast: wire OK: 7 packets, receivers and headers right
+21:41:55   gate fc-bcast: OK
+Program terminated.
+Running command: sudo /home/vladimiro/XDP_CLONE/scallop/bpf/sfuctl enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/scallop/bpf/sfu.bpf.o -c results/day-2026-11-25/sfu-lat/conf/gate-sfu-hi/streams.conf -s 192.168.101.1:3000 -d 12 
+Program ready
+21:42:04    calibration: 4.0000 frames per packet measured, 4.0000 expected -> OK
+21:42:06   gate sfu-hi: wire OK: 7 packets, receivers and headers right
+21:42:06   gate sfu-hi: OK
+Program terminated.
+Running command: sudo /home/vladimiro/XDP_CLONE/scallop/bpf/sfuctl enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/scallop/bpf/sfu_gather.bpf.o -c results/day-2026-11-25/sfu-lat/conf/gate-sfu-hi-gather/streams.conf -s 192.168.101.1:3000 -d 12 
+Program ready
+21:42:15    calibration: 4.0001 frames per packet measured, 4.0000 expected -> OK
+21:42:17   gate sfu-hi-gather: wire OK: 7 packets, receivers and headers right
+21:42:17   gate sfu-hi-gather: OK
+Program terminated.
+Running command: sudo /home/vladimiro/XDP_CLONE/scallop/bpf/sfuctl enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/scallop/bpf/sfu_bcast.bpf.o -c results/day-2026-11-25/sfu-lat/conf/gate-sfu-hi-bcast/streams.conf -s 192.168.101.1:3000 -d 12 
+Program ready
+21:42:26    calibration: 4.0000 frames per packet measured, 4.0000 expected -> OK
+21:42:28   gate sfu-hi-bcast: wire OK: 7 packets, receivers and headers right
+21:42:28   gate sfu-hi-bcast: OK
+Program terminated.
+Running command: sudo /home/vladimiro/XDP_CLONE/scallop/bpf/sfuctl enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/scallop/bpf/sfu.bpf.o -c results/day-2026-11-25/sfu-lat/conf/gate-sfu-ra/streams.conf -s 192.168.101.1:3000 -d 12 
+Program ready
+21:42:37    calibration: 3.0149 frames per packet measured, 3.0156 expected -> OK
+21:42:39   gate sfu-ra: wire OK: 7 packets, receivers and headers right
+21:42:39   gate sfu-ra: OK
+Program terminated.
+Running command: sudo /home/vladimiro/XDP_CLONE/scallop/bpf/sfuctl enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/scallop/bpf/sfu_gather.bpf.o -c results/day-2026-11-25/sfu-lat/conf/gate-sfu-ra-gather/streams.conf -s 192.168.101.1:3000 -d 12 
+Program ready
+21:42:48    calibration: 3.0151 frames per packet measured, 3.0156 expected -> OK
+21:42:50   gate sfu-ra-gather: wire OK: 7 packets, receivers and headers right
+21:42:50   gate sfu-ra-gather: OK
+Program terminated.
+Running command: sudo /home/vladimiro/XDP_CLONE/scallop/bpf/sfuctl enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/scallop/bpf/sfu_bcast.bpf.o -c results/day-2026-11-25/sfu-lat/conf/gate-sfu-ra-bcast/streams.conf -s 192.168.101.1:3000 -d 12 
+Program ready
+21:43:00    calibration: 3.0151 frames per packet measured, 3.0156 expected -> OK
+21:43:02   gate sfu-ra-bcast: wire OK: 7 packets, receivers and headers right
+21:43:02   gate sfu-ra-bcast: OK
+Program terminated.
+21:43:02 == N 2 fc: latency
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator.bpf.o -r results/day-2026-11-25/sfu-lat/conf/fc-2/receivers.conf -f 192.168.101.1 -p 3000 -R 
+Program ready
+21:43:11    calibration: 2.0000 frames per packet measured, 2.0000 expected -> OK
+21:43:24    common: 100.0 kpps in, delivery 100.00%, cpu 6.6%, probe p50 82.35438006421036 p99 89.8575752942975 us
+21:43:37    frac: 1562.5 kpps in, delivery 100.00%, cpu 56.3%, probe p50 31.805922792173455 p99 99.87539513028621 us
+Program terminated.
+21:43:38 == N 2 fc-gather: latency
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator_gather.bpf.o -r results/day-2026-11-25/sfu-lat/conf/fc-gather-2/receivers.conf -f 192.168.101.1 -p 3000 -R 
+Program ready
+21:43:46    calibration: 2.0000 frames per packet measured, 2.0000 expected -> OK
+21:43:59    common: 100.0 kpps in, delivery 100.00%, cpu 9.0%, probe p50 15.39434109390665 p99 129.9510489510489 us
+21:44:12    frac: 2502.0 kpps in, delivery 100.00%, cpu 53.4%, probe p50 44.76353173889588 p99 59.72157817827569 us
+Program terminated.
+21:44:13 == N 2 fc-bcast: latency
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator_bcast.bpf.o -r results/day-2026-11-25/sfu-lat/conf/fc-bcast-2/receivers.conf -f 192.168.101.1 -p 3000 -R 
+Program ready
+21:44:22    calibration: 2.0000 frames per packet measured, 2.0000 expected -> OK
+21:44:35    common: 100.0 kpps in, delivery 100.00%, cpu 12.7%, probe p50 61.76701570680628 p99 197.32120887937953 us
+21:44:48    frac: 1000.0 kpps in, delivery 100.00%, cpu 57.9%, probe p50 19.980071741729773 p99 86.73815789473684 us
+Program terminated.
+21:44:48 == N 2 sfu-hi: latency
+Running command: sudo /home/vladimiro/XDP_CLONE/scallop/bpf/sfuctl enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/scallop/bpf/sfu.bpf.o -c results/day-2026-11-25/sfu-lat/conf/sfu-hi-2/streams.conf -s 192.168.101.1:3000 -d 12 
+Program ready
+21:44:57    calibration: 2.0000 frames per packet measured, 2.0000 expected -> OK
+21:45:10    common: 100.0 kpps in, delivery 100.00%, cpu 8.9%, probe p50 94.73367506128817 p99 296.2089326267979 us
+21:45:23    frac: 1187.5 kpps in, delivery 100.00%, cpu 55.9%, probe p50 61.60595177013853 p99 91.82912621359225 us
+Program terminated.
+21:45:24 == N 2 sfu-hi-gather: latency
+Running command: sudo /home/vladimiro/XDP_CLONE/scallop/bpf/sfuctl enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/scallop/bpf/sfu_gather.bpf.o -c results/day-2026-11-25/sfu-lat/conf/sfu-hi-gather-2/streams.conf -s 192.168.101.1:3000 -d 12 
+Program ready
+21:45:32    calibration: 2.0000 frames per packet measured, 2.0000 expected -> OK
+21:45:46    common: 100.0 kpps in, delivery 100.00%, cpu 6.3%, probe p50 224.83856434900136 p99 298.54092206036944 us
+21:45:59    frac: 1562.5 kpps in, delivery 100.00%, cpu 54.1%, probe p50 36.100038328861636 p99 66.2648148148148 us
+Program terminated.
+21:45:59 == N 2 sfu-hi-bcast: latency
+Running command: sudo /home/vladimiro/XDP_CLONE/scallop/bpf/sfuctl enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/scallop/bpf/sfu_bcast.bpf.o -c results/day-2026-11-25/sfu-lat/conf/sfu-hi-bcast-2/streams.conf -s 192.168.101.1:3000 -d 12 
+Program ready
+21:46:08    calibration: 2.0000 frames per packet measured, 2.0000 expected -> OK
+21:46:21    common: 100.0 kpps in, delivery 100.00%, cpu 13.8%, probe p50 14.868123973727421 p99 19.905408456486043 us
+21:46:34    frac: 796.9 kpps in, delivery 100.00%, cpu 56.0%, probe p50 35.56744921542391 p99 71.62857142857146 us
+Program terminated.
+21:46:35 == N 2 sfu-ra: latency
+Running command: sudo /home/vladimiro/XDP_CLONE/scallop/bpf/sfuctl enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/scallop/bpf/sfu.bpf.o -c results/day-2026-11-25/sfu-lat/conf/sfu-ra-2/streams.conf -s 192.168.101.1:3000 -d 12 
+Program ready
+21:46:43    calibration: 1.6090 frames per packet measured, 1.6094 expected -> OK
+21:46:56    common: 100.0 kpps in, delivery 100.02%, cpu 10.9%, probe p50 15.655031731640978 p99 191.2524017467249 us
+21:47:09    frac: 1281.2 kpps in, delivery 100.02%, cpu 55.6%, probe p50 44.315889029003785 p99 89.33479820627802 us
+Program terminated.
+21:47:10 == N 2 sfu-ra-gather: latency
+Running command: sudo /home/vladimiro/XDP_CLONE/scallop/bpf/sfuctl enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/scallop/bpf/sfu_gather.bpf.o -c results/day-2026-11-25/sfu-lat/conf/sfu-ra-gather-2/streams.conf -s 192.168.101.1:3000 -d 12 
+Program ready
+21:47:19    calibration: 1.6090 frames per packet measured, 1.6094 expected -> OK
+21:47:32    common: 100.0 kpps in, delivery 100.02%, cpu 10.1%, probe p50 32.4207492795389 p99 79.88684210526316 us
+21:47:45    frac: 1625.0 kpps in, delivery 100.02%, cpu 54.3%, probe p50 35.430026405130135 p99 86.57979094076656 us
+Program terminated.
+21:47:45 == N 2 sfu-ra-bcast: latency
+Running command: sudo /home/vladimiro/XDP_CLONE/scallop/bpf/sfuctl enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/scallop/bpf/sfu_bcast.bpf.o -c results/day-2026-11-25/sfu-lat/conf/sfu-ra-bcast-2/streams.conf -s 192.168.101.1:3000 -d 12 
+Program ready
+21:47:54    calibration: 1.6091 frames per packet measured, 1.6094 expected -> OK
+21:48:07    common: 100.0 kpps in, delivery 100.02%, cpu 12.0%, probe p50 301.2908947575877 p99 398.02581789515176 us
+21:48:20    frac: 812.5 kpps in, delivery 100.02%, cpu 53.6%, probe p50 35.31916027280477 p99 57.99258517034068 us
+Program terminated.
+21:48:21 == N 4 fc: latency
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator.bpf.o -r results/day-2026-11-25/sfu-lat/conf/fc-4/receivers.conf -f 192.168.101.1 -p 3000 -R 
+Program ready
+21:48:30    calibration: 4.0000 frames per packet measured, 4.0000 expected -> OK
+21:48:43    common: 100.0 kpps in, delivery 100.00%, cpu 13.0%, probe p50 24.441256634629177 p99 193.77528089887645 us
+21:48:56    frac: 765.6 kpps in, delivery 100.00%, cpu 51.5%, probe p50 52.673404676971856 p99 98.13493282149712 us
+Program terminated.
+21:48:56 == N 4 fc-gather: latency
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator_gather.bpf.o -r results/day-2026-11-25/sfu-lat/conf/fc-gather-4/receivers.conf -f 192.168.101.1 -p 3000 -R 
+Program ready
+21:49:05    calibration: 4.0000 frames per packet measured, 4.0000 expected -> OK
+21:49:18    common: 100.0 kpps in, delivery 100.00%, cpu 10.2%, probe p50 15.21036617353898 p99 48.58735632183908 us
+21:49:31    frac: 1251.0 kpps in, delivery 100.00%, cpu 45.2%, probe p50 37.351694915254235 p99 87.92516129032259 us
+Program terminated.
+21:49:32 == N 4 fc-bcast: latency
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator_bcast.bpf.o -r results/day-2026-11-25/sfu-lat/conf/fc-bcast-4/receivers.conf -f 192.168.101.1 -p 3000 -R 
+Program ready
+21:49:40    calibration: 4.0000 frames per packet measured, 4.0000 expected -> OK
+21:49:53    common: 100.0 kpps in, delivery 100.00%, cpu 21.4%, probe p50 15.010507355148604 p99 19.921785249674773 us
+21:50:07    frac: 476.6 kpps in, delivery 100.00%, cpu 53.7%, probe p50 36.240766245148365 p99 186.9739921976593 us
+Program terminated.
+21:50:07 == N 4 sfu-hi: latency
+Running command: sudo /home/vladimiro/XDP_CLONE/scallop/bpf/sfuctl enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/scallop/bpf/sfu.bpf.o -c results/day-2026-11-25/sfu-lat/conf/sfu-hi-4/streams.conf -s 192.168.101.1:3000 -d 12 
+Program ready
+21:50:16    calibration: 4.0001 frames per packet measured, 4.0000 expected -> OK
+21:50:29    common: 100.0 kpps in, delivery 100.00%, cpu 15.4%, probe p50 17.391881918819188 p99 29.69095958037643 us
+21:50:42    frac: 609.4 kpps in, delivery 100.00%, cpu 51.5%, probe p50 45.00900090009001 p99 49.917821782178216 us
+Program terminated.
+21:50:43 == N 4 sfu-hi-gather: latency
+Running command: sudo /home/vladimiro/XDP_CLONE/scallop/bpf/sfuctl enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/scallop/bpf/sfu_gather.bpf.o -c results/day-2026-11-25/sfu-lat/conf/sfu-hi-gather-4/streams.conf -s 192.168.101.1:3000 -d 12 
+Program ready
+21:50:51    calibration: 4.0000 frames per packet measured, 4.0000 expected -> OK
+21:51:04    common: 100.0 kpps in, delivery 100.00%, cpu 8.2%, probe p50 141.94689239332098 p99 198.86166512059367 us
+21:51:17    frac: 921.9 kpps in, delivery 100.00%, cpu 50.8%, probe p50 50.956447480785656 p99 97.87991360691146 us
+Program terminated.
+21:51:18 == N 4 sfu-hi-bcast: latency
+Running command: sudo /home/vladimiro/XDP_CLONE/scallop/bpf/sfuctl enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/scallop/bpf/sfu_bcast.bpf.o -c results/day-2026-11-25/sfu-lat/conf/sfu-hi-bcast-4/streams.conf -s 192.168.101.1:3000 -d 12 
+Program ready
+21:51:27    calibration: 4.0000 frames per packet measured, 4.0000 expected -> OK
+21:51:40    common: 100.0 kpps in, delivery 100.00%, cpu 17.7%, probe p50 33.843122768132005 p99 39.88651643886221 us
+21:51:53    frac: 382.8 kpps in, delivery 100.00%, cpu 50.9%, probe p50 53.32837301587301 p99 196.82403297400126 us
+Program terminated.
+21:51:53 == N 4 sfu-ra: latency
+Running command: sudo /home/vladimiro/XDP_CLONE/scallop/bpf/sfuctl enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/scallop/bpf/sfu.bpf.o -c results/day-2026-11-25/sfu-lat/conf/sfu-ra-4/streams.conf -s 192.168.101.1:3000 -d 12 
+Program ready
+21:52:02    calibration: 3.0152 frames per packet measured, 3.0156 expected -> OK
+21:52:15    common: 100.0 kpps in, delivery 100.01%, cpu 13.5%, probe p50 48.85036496350365 p99 390.18039215686275 us
+21:52:28    frac: 718.8 kpps in, delivery 100.01%, cpu 52.9%, probe p50 55.51145186335404 p99 170.2759643916914 us
+Program terminated.
+21:52:29 == N 4 sfu-ra-gather: latency
+Running command: sudo /home/vladimiro/XDP_CLONE/scallop/bpf/sfuctl enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/scallop/bpf/sfu_gather.bpf.o -c results/day-2026-11-25/sfu-lat/conf/sfu-ra-gather-4/streams.conf -s 192.168.101.1:3000 -d 12 
+Program ready
+21:52:37    calibration: 3.0150 frames per packet measured, 3.0156 expected -> OK
+21:52:51    common: 100.0 kpps in, delivery 100.02%, cpu 9.6%, probe p50 55.40699815837937 p99 196.18576322801673 us
+21:53:04    frac: 1041.2 kpps in, delivery 100.02%, cpu 51.2%, probe p50 53.99204997160704 p99 83.29043478260871 us
+Program terminated.
+21:53:04 == N 4 sfu-ra-bcast: latency
+Running command: sudo /home/vladimiro/XDP_CLONE/scallop/bpf/sfuctl enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/scallop/bpf/sfu_bcast.bpf.o -c results/day-2026-11-25/sfu-lat/conf/sfu-ra-bcast-4/streams.conf -s 192.168.101.1:3000 -d 12 
+Program ready
+21:53:13    calibration: 3.0150 frames per packet measured, 3.0156 expected -> OK
+21:53:26    common: 100.0 kpps in, delivery 100.02%, cpu 15.2%, probe p50 239.7907647907648 p99 298.8075998075998 us
+21:53:39    frac: 437.5 kpps in, delivery 100.02%, cpu 55.8%, probe p50 34.38132733408324 p99 39.901957255343085 us
+Program terminated.
+21:53:40 == N 8 fc: latency
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator.bpf.o -r results/day-2026-11-25/sfu-lat/conf/fc-8/receivers.conf -f 192.168.101.1 -p 3000 -R 
+Program ready
+21:53:48    calibration: 8.0000 frames per packet measured, 8.0000 expected -> OK
+21:54:01    common: 100.0 kpps in, delivery 100.00%, cpu 14.8%, probe p50 108.49907918968692 p99 198.89189686924493 us
+21:54:14    frac: 367.2 kpps in, delivery 100.00%, cpu 50.9%, probe p50 123.78596437813975 p99 198.50555640127874 us
+Program terminated.
+21:54:15 == N 8 fc-gather: latency
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator_gather.bpf.o -r results/day-2026-11-25/sfu-lat/conf/fc-gather-8/receivers.conf -f 192.168.101.1 -p 3000 -R 
+Program ready
+21:54:24    calibration: 8.0002 frames per packet measured, 8.0000 expected -> OK
+21:54:37    common: 100.0 kpps in, delivery 100.00%, cpu 10.8%, probe p50 21.45291479820628 p99 195.3218122372723 us
+21:54:50    frac: 625.5 kpps in, delivery 100.00%, cpu 37.4%, probe p50 56.10152784622967 p99 125.22388059701439 us
+Program terminated.
+21:54:50 == N 8 fc-bcast: latency
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator_bcast.bpf.o -r results/day-2026-11-25/sfu-lat/conf/fc-bcast-8/receivers.conf -f 192.168.101.1 -p 3000 -R 
+Program ready
+21:54:59    calibration: 8.0000 frames per packet measured, 8.0000 expected -> OK
+21:55:12    common: 100.0 kpps in, delivery 100.00%, cpu 24.3%, probe p50 438.4558921660216 p99 574.7682619647355 us
+21:55:25    frac: 191.4 kpps in, delivery 100.00%, cpu 45.4%, probe p50 59.377040261153425 p99 197.4940611574425 us
+Program terminated.
+21:55:26 == N 8 sfu-hi: latency
+Running command: sudo /home/vladimiro/XDP_CLONE/scallop/bpf/sfuctl enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/scallop/bpf/sfu.bpf.o -c results/day-2026-11-25/sfu-lat/conf/sfu-hi-8/streams.conf -s 192.168.101.1:3000 -d 12 
+Program ready
+21:55:35    calibration: 8.0000 frames per packet measured, 8.0000 expected -> OK
+21:55:48    common: 100.0 kpps in, delivery 100.00%, cpu 18.3%, probe p50 261.30198915009044 p99 397.81314123553807 us
+21:56:01    frac: 312.5 kpps in, delivery 100.00%, cpu 52.9%, probe p50 145.82520060724354 p99 199.05465191932336 us
+Program terminated.
+21:56:01 == N 8 sfu-hi-gather: latency
+Running command: sudo /home/vladimiro/XDP_CLONE/scallop/bpf/sfuctl enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/scallop/bpf/sfu_gather.bpf.o -c results/day-2026-11-25/sfu-lat/conf/sfu-hi-gather-8/streams.conf -s 192.168.101.1:3000 -d 12 
+Program ready
+21:56:10    calibration: 8.0000 frames per packet measured, 8.0000 expected -> OK
+21:56:23    common: 100.0 kpps in, delivery 100.00%, cpu 12.5%, probe p50 91.57217803350821 p99 99.87788119817228 us
+21:56:36    frac: 531.4 kpps in, delivery 100.00%, cpu 49.5%, probe p50 35.10502077951252 p99 49.44742268041237 us
+Program terminated.
+21:56:37 == N 8 sfu-hi-bcast: latency
+Running command: sudo /home/vladimiro/XDP_CLONE/scallop/bpf/sfuctl enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/scallop/bpf/sfu_bcast.bpf.o -c results/day-2026-11-25/sfu-lat/conf/sfu-hi-bcast-8/streams.conf -s 192.168.101.1:3000 -d 12 
+Program ready
+21:56:45    calibration: 8.0000 frames per packet measured, 8.0000 expected -> OK
+21:56:58    common: 100.0 kpps in, delivery 100.00%, cpu 31.2%, probe p50 536.933113757284 p99 599.0986825437041 us
+21:57:12    frac: 168.0 kpps in, delivery 100.00%, cpu 46.9%, probe p50 57.308681036187465 p99 293.3712772998015 us
+Program terminated.
+21:57:12 == N 8 sfu-ra: latency
+Running command: sudo /home/vladimiro/XDP_CLONE/scallop/bpf/sfuctl enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/scallop/bpf/sfu.bpf.o -c results/day-2026-11-25/sfu-lat/conf/sfu-ra-8/streams.conf -s 192.168.101.1:3000 -d 12 
+Program ready
+21:57:21    calibration: 5.6391 frames per packet measured, 5.6406 expected -> OK
+21:57:34    common: 100.0 kpps in, delivery 100.03%, cpu 17.7%, probe p50 43.85614385614386 p99 196.6746347941567 us
+21:57:47    frac: 367.2 kpps in, delivery 100.03%, cpu 51.6%, probe p50 70.67843866171003 p99 88.63960612691466 us
+Program terminated.
+21:57:48 == N 8 sfu-ra-gather: latency
+Running command: sudo /home/vladimiro/XDP_CLONE/scallop/bpf/sfuctl enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/scallop/bpf/sfu_gather.bpf.o -c results/day-2026-11-25/sfu-lat/conf/sfu-ra-gather-8/streams.conf -s 192.168.101.1:3000 -d 12 
+Program ready
+21:57:56    calibration: 5.6393 frames per packet measured, 5.6406 expected -> OK
+21:58:09    common: 100.0 kpps in, delivery 100.02%, cpu 12.3%, probe p50 139.1795865633075 p99 295.41346153846155 us
+21:58:22    frac: 621.0 kpps in, delivery 100.02%, cpu 52.4%, probe p50 66.73758865248227 p99 188.18106995884776 us
+Program terminated.
+21:58:23 == N 8 sfu-ra-bcast: latency
+Running command: sudo /home/vladimiro/XDP_CLONE/scallop/bpf/sfuctl enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/scallop/bpf/sfu_bcast.bpf.o -c results/day-2026-11-25/sfu-lat/conf/sfu-ra-bcast-8/streams.conf -s 192.168.101.1:3000 -d 12 
+Program ready
+21:58:32    calibration: 5.6389 frames per packet measured, 5.6406 expected -> OK
+21:58:45    common: 100.0 kpps in, delivery 100.03%, cpu 28.7%, probe p50 31.60633484162896 p99 89.08400000000002 us
+21:58:58    frac: 203.1 kpps in, delivery 100.03%, cpu 49.3%, probe p50 28.073823339780787 p99 39.75781455214079 us
+Program terminated.
+21:58:58 == N 16 fc: latency
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator.bpf.o -r results/day-2026-11-25/sfu-lat/conf/fc-16/receivers.conf -f 192.168.101.1 -p 3000 -R 
+Program ready
+21:59:07    calibration: 16.0000 frames per packet measured, 16.0000 expected -> OK
+21:59:20    common: 100.0 kpps in, delivery 100.00%, cpu 28.7%, probe p50 230.0 p99 298.6 us
+21:59:33    frac: 179.7 kpps in, delivery 100.00%, cpu 58.6%, probe p50 136.41666666666669 p99 278.3933649289099 us
+Program terminated.
+21:59:34 == N 16 fc-gather: latency
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator_gather.bpf.o -r results/day-2026-11-25/sfu-lat/conf/fc-gather-16/receivers.conf -f 192.168.101.1 -p 3000 -R 
+Program ready
+21:59:42    calibration: 16.0000 frames per packet measured, 16.0000 expected -> OK
+21:59:56    common: 100.0 kpps in, delivery 100.00%, cpu 17.5%, probe p50 18.78376008418099 p99 29.833947736817546 us
+22:00:09    frac: 312.8 kpps in, delivery 100.00%, cpu 36.6%, probe p50 73.01334702258727 p99 136.1974522292993 us
+Program terminated.
+22:00:09 == N 16 fc-bcast: latency
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator_bcast.bpf.o -r results/day-2026-11-25/sfu-lat/conf/fc-bcast-16/receivers.conf -f 192.168.101.1 -p 3000 -R 
+Program ready
+22:00:18    calibration: 16.0003 frames per packet measured, 16.0000 expected -> OK
+22:00:31    common: 100.0 kpps in, delivery 100.00%, cpu 44.7%, probe p50 56.16717493762129 p99 376.230024213075 us
+22:00:44    frac: 93.3 kpps in, delivery 100.00%, cpu 43.5%, probe p50 29.639145496535797 p99 276.97393364928905 us
+Program terminated.
+22:00:45 == N 16 sfu-hi: latency
+Running command: sudo /home/vladimiro/XDP_CLONE/scallop/bpf/sfuctl enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/scallop/bpf/sfu.bpf.o -c results/day-2026-11-25/sfu-lat/conf/sfu-hi-16/streams.conf -s 192.168.101.1:3000 -d 12 
+Program ready
+22:00:53    calibration: 16.0000 frames per packet measured, 16.0000 expected -> OK
+22:01:06    common: 100.0 kpps in, delivery 100.00%, cpu 34.4%, probe p50 36.52337969813554 p99 173.28799999999998 us
+22:01:19    frac: 153.3 kpps in, delivery 100.00%, cpu 61.1%, probe p50 148.99829497016196 p99 305.61538461538476 us
+Program terminated.
+22:01:20 == N 16 sfu-hi-gather: latency
+Running command: sudo /home/vladimiro/XDP_CLONE/scallop/bpf/sfuctl enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/scallop/bpf/sfu_gather.bpf.o -c results/day-2026-11-25/sfu-lat/conf/sfu-hi-gather-16/streams.conf -s 192.168.101.1:3000 -d 12 
+Program ready
+22:01:29    calibration: 16.0000 frames per packet measured, 16.0000 expected -> OK
+22:01:42    common: 100.0 kpps in, delivery 100.00%, cpu 21.9%, probe p50 16.550686723348594 p99 357.7383966244726 us
+22:01:55    frac: 297.1 kpps in, delivery 100.00%, cpu 50.5%, probe p50 85.74635818337617 p99 196.5723821443471 us
+Program terminated.
+22:01:56 == N 16 sfu-hi-bcast: latency
+Running command: sudo /home/vladimiro/XDP_CLONE/scallop/bpf/sfuctl enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/scallop/bpf/sfu_bcast.bpf.o -c results/day-2026-11-25/sfu-lat/conf/sfu-hi-bcast-16/streams.conf -s 192.168.101.1:3000 -d 12 
+Program ready
+22:02:04    calibration: 16.0000 frames per packet measured, 16.0000 expected -> OK
+22:02:17    common: 100.0 kpps in, delivery 100.00%, cpu 51.5%, probe p50 135.21686010995722 p99 397.5868945868946 us
+22:02:30    frac: 83.0 kpps in, delivery 100.00%, cpu 45.2%, probe p50 28.477743798844713 p99 396.8000000000029 us
+Program terminated.
+22:02:31 == N 16 sfu-ra: latency
+Running command: sudo /home/vladimiro/XDP_CLONE/scallop/bpf/sfuctl enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/scallop/bpf/sfu.bpf.o -c results/day-2026-11-25/sfu-lat/conf/sfu-ra-16/streams.conf -s 192.168.101.1:3000 -d 12 
+Program ready
+22:02:40    calibration: 11.0742 frames per packet measured, 11.0781 expected -> OK
+22:02:53    common: 100.0 kpps in, delivery 100.04%, cpu 29.2%, probe p50 29.953356317177043 p99 197.43030944194658 us
+22:03:06    frac: 188.5 kpps in, delivery 100.04%, cpu 53.1%, probe p50 166.03172355190483 p99 296.4577248270561 us
+Program terminated.
+22:03:06 == N 16 sfu-ra-gather: latency
+Running command: sudo /home/vladimiro/XDP_CLONE/scallop/bpf/sfuctl enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/scallop/bpf/sfu_gather.bpf.o -c results/day-2026-11-25/sfu-lat/conf/sfu-ra-gather-16/streams.conf -s 192.168.101.1:3000 -d 12 
+Program ready
+22:03:15    calibration: 11.0761 frames per packet measured, 11.0781 expected -> OK
+22:03:28    common: 100.0 kpps in, delivery 100.02%, cpu 20.4%, probe p50 24.774555943525126 p99 193.06371191135736 us
+22:03:41    frac: 363.5 kpps in, delivery 100.02%, cpu 53.7%, probe p50 92.24966017217943 p99 196.96270466949665 us
+Program terminated.
+22:03:42 == N 16 sfu-ra-bcast: latency
+Running command: sudo /home/vladimiro/XDP_CLONE/scallop/bpf/sfuctl enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/scallop/bpf/sfu_bcast.bpf.o -c results/day-2026-11-25/sfu-lat/conf/sfu-ra-bcast-16/streams.conf -s 192.168.101.1:3000 -d 12 
+Program ready
+22:03:50    calibration: 11.0745 frames per packet measured, 11.0781 expected -> OK
+22:04:04    common: 100.0 kpps in, delivery 100.04%, cpu 45.6%, probe p50 58.33729569093611 p99 191.17177914110428 us
+22:04:17    frac: 100.6 kpps in, delivery 100.03%, cpu 47.3%, probe p50 103.86904761904762 p99 599.1956838021339 us
+Program terminated.
+22:04:17 == N 32 fc: latency
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator.bpf.o -r results/day-2026-11-25/sfu-lat/conf/fc-32/receivers.conf -f 192.168.101.1 -p 3000 -R 
+Program ready
+22:04:26    calibration: 32.0006 frames per packet measured, 32.0000 expected -> OK
+22:04:39    common: 100.0 kpps in, delivery 100.00%, cpu 67.8%, probe p50 176.2852246763138 p99 734.3445945945946 us
+22:04:52    frac: 66.6 kpps in, delivery 100.00%, cpu 40.4%, probe p50 285.9853121175031 p99 542.840490797546 us
+Program terminated.
+22:04:53 == N 32 fc-gather: latency
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator_gather.bpf.o -r results/day-2026-11-25/sfu-lat/conf/fc-gather-32/receivers.conf -f 192.168.101.1 -p 3000 -R 
+Program ready
+22:05:01    calibration: 32.0000 frames per packet measured, 32.0000 expected -> OK
+22:05:14    common: 100.0 kpps in, delivery 100.00%, cpu 24.4%, probe p50 44.309551208285384 p99 197.7312531454454 us
+22:05:27    frac: 156.4 kpps in, delivery 100.00%, cpu 35.9%, probe p50 38.56783046725725 p99 78.83704545454545 us
+Program terminated.
+22:05:28 == N 32 fc-bcast: latency
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator_bcast.bpf.o -r results/day-2026-11-25/sfu-lat/conf/fc-bcast-32/receivers.conf -f 192.168.101.1 -p 3000 -R 
+Program ready
+22:05:37    calibration: 32.0000 frames per packet measured, 32.0000 expected -> OK
+22:05:50    common: 100.0 kpps in, delivery 97.19%, cpu 100.0%, probe p50 9908.269771176234 p99 19790.05873395693 us
+22:06:03    frac: 48.3 kpps in, delivery 100.00%, cpu 44.8%, probe p50 33.087431693989075 p99 74.28411214953272 us
+Program terminated.
+22:06:03 == N 32 sfu-hi: latency
+Running command: sudo /home/vladimiro/XDP_CLONE/scallop/bpf/sfuctl enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/scallop/bpf/sfu.bpf.o -c results/day-2026-11-25/sfu-lat/conf/sfu-hi-32/streams.conf -s 192.168.101.1:3000 -d 12 
+Program ready
+22:06:12    calibration: 32.0000 frames per packet measured, 32.0000 expected -> OK
+22:06:25    common: 100.0 kpps in, delivery 100.00%, cpu 93.4%, probe p50 170.30217849613493 p99 456.3018867924531 us
+22:06:38    frac: 57.4 kpps in, delivery 100.00%, cpu 40.7%, probe p50 29.913350449293965 p99 590.5339702760085 us
+Program terminated.
+22:06:39 == N 32 sfu-hi-gather: latency
+Running command: sudo /home/vladimiro/XDP_CLONE/scallop/bpf/sfuctl enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/scallop/bpf/sfu_gather.bpf.o -c results/day-2026-11-25/sfu-lat/conf/sfu-hi-gather-32/streams.conf -s 192.168.101.1:3000 -d 12 
+Program ready
+22:06:47    calibration: 32.0000 frames per packet measured, 32.0000 expected -> OK
+22:07:01    common: 100.0 kpps in, delivery 100.00%, cpu 33.7%, probe p50 29.320596458527493 p99 398.14802510151344 us
+22:07:14    frac: 156.4 kpps in, delivery 100.00%, cpu 48.8%, probe p50 150.17030655179323 p99 199.33720697255058 us
+Program terminated.
+22:07:14 == N 32 sfu-hi-bcast: latency
+Running command: sudo /home/vladimiro/XDP_CLONE/scallop/bpf/sfuctl enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/scallop/bpf/sfu_bcast.bpf.o -c results/day-2026-11-25/sfu-lat/conf/sfu-hi-bcast-32/streams.conf -s 192.168.101.1:3000 -d 12 
+Program ready
+22:07:23    calibration: 32.0000 frames per packet measured, 32.0000 expected -> OK
+22:07:36    common: 100.0 kpps in, delivery 83.33%, cpu 100.0%, probe p50 15000.0 p99 19900.0 us
+22:07:49    frac: 42.8 kpps in, delivery 100.00%, cpu 44.8%, probe p50 336.21239163691996 p99 398.7867159612443 us
+Program terminated.
+22:07:50 == N 32 sfu-ra: latency
+Running command: sudo /home/vladimiro/XDP_CLONE/scallop/bpf/sfuctl enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/scallop/bpf/sfu.bpf.o -c results/day-2026-11-25/sfu-lat/conf/sfu-ra-32/streams.conf -s 192.168.101.1:3000 -d 12 
+Program ready
+22:07:58    calibration: 21.7612 frames per packet measured, 21.7656 expected -> OK
+22:08:11    common: 100.0 kpps in, delivery 100.02%, cpu 53.4%, probe p50 38.56811942347289 p99 195.82395909422937 us
+22:08:25    frac: 81.8 kpps in, delivery 100.02%, cpu 44.8%, probe p50 78.39429800968263 p99 302.05617977528084 us
+Program terminated.
+22:08:25 == N 32 sfu-ra-gather: latency
+Running command: sudo /home/vladimiro/XDP_CLONE/scallop/bpf/sfuctl enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/scallop/bpf/sfu_gather.bpf.o -c results/day-2026-11-25/sfu-lat/conf/sfu-ra-gather-32/streams.conf -s 192.168.101.1:3000 -d 12 
+Program ready
+22:08:34    calibration: 21.7574 frames per packet measured, 21.7656 expected -> OK
+22:08:47    common: 100.0 kpps in, delivery 100.04%, cpu 28.3%, probe p50 113.22765072765073 p99 198.26455301455303 us
+22:09:00    frac: 197.6 kpps in, delivery 100.04%, cpu 52.7%, probe p50 65.58558558558559 p99 199.2626552053486 us
+Program terminated.
+22:09:01 == N 32 sfu-ra-bcast: latency
+Running command: sudo /home/vladimiro/XDP_CLONE/scallop/bpf/sfuctl enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/scallop/bpf/sfu_bcast.bpf.o -c results/day-2026-11-25/sfu-lat/conf/sfu-ra-bcast-32/streams.conf -s 192.168.101.1:3000 -d 12 
+Program ready
+22:09:09    calibration: 21.7576 frames per packet measured, 21.7656 expected -> OK
+22:09:22    common: 100.0 kpps in, delivery 100.04%, cpu 93.3%, probe p50 270.71035164524784 p99 2616.58536585366 us
+22:09:35    frac: 48.1 kpps in, delivery 100.04%, cpu 44.9%, probe p50 204.29848693259973 p99 591.4856895056374 us
+Program terminated.
+22:09:36 == N 64 fc: latency
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator.bpf.o -r results/day-2026-11-25/sfu-lat/conf/fc-64/receivers.conf -f 192.168.101.1 -p 3000 -R 
+Program ready
+22:09:45    calibration: 64.0013 frames per packet measured, 64.0000 expected -> OK
+22:09:58    common: 100.0 kpps in, delivery 54.26%, cpu 100.0%, probe p50 15023.876173225754 p99 19947.27482298699 us
+22:10:11    frac: 27.3 kpps in, delivery 100.00%, cpu 31.1%, probe p50 35.10495461422088 p99 357.73417721518985 us
+Program terminated.
+22:10:11 == N 64 fc-gather: latency
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator_gather.bpf.o -r results/day-2026-11-25/sfu-lat/conf/fc-gather-64/receivers.conf -f 192.168.101.1 -p 3000 -R 
+Program ready
+22:10:20    calibration: 64.0000 frames per packet measured, 64.0000 expected -> OK
+22:10:33    common: 100.0 kpps in, delivery 100.01%, cpu 40.7%, probe p50 125.02316960148285 p99 396.05254515599347 us
+22:10:46    frac: 78.2 kpps in, delivery 100.01%, cpu 33.0%, probe p50 59.30279691933522 p99 295.6710280373832 us
+Program terminated.
+22:10:47 == N 64 fc-bcast: latency
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator_bcast.bpf.o -r results/day-2026-11-25/sfu-lat/conf/fc-bcast-64/receivers.conf -f 192.168.101.1 -p 3000 -R 
+Program ready
+22:10:55    calibration: 64.0000 frames per packet measured, 64.0000 expected -> OK
+22:11:08    common: 100.0 kpps in, delivery 46.95%, cpu 100.0%, probe p50 25000.0 p99 29900.0 us
+22:11:22    frac: 21.8 kpps in, delivery 100.00%, cpu 39.6%, probe p50 39.44624090541633 p99 294.0384376937384 us
+Program terminated.
+22:11:22 == N 64 sfu-hi: latency
+Running command: sudo /home/vladimiro/XDP_CLONE/scallop/bpf/sfuctl enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/scallop/bpf/sfu.bpf.o -c results/day-2026-11-25/sfu-lat/conf/sfu-hi-64/streams.conf -s 192.168.101.1:3000 -d 12 
+Program ready
+22:11:31    calibration: 64.0000 frames per packet measured, 64.0000 expected -> OK
+22:11:44    common: 100.0 kpps in, delivery 47.95%, cpu 100.0%, probe p50 25000.0 p99 29900.0 us
+22:11:57    frac: 23.7 kpps in, delivery 100.00%, cpu 31.1%, probe p50 83.15716911764706 p99 198.74230454916915 us
+Program terminated.
+22:11:58 == N 64 sfu-hi-gather: latency
+Running command: sudo /home/vladimiro/XDP_CLONE/scallop/bpf/sfuctl enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/scallop/bpf/sfu_gather.bpf.o -c results/day-2026-11-25/sfu-lat/conf/sfu-hi-gather-64/streams.conf -s 192.168.101.1:3000 -d 12 
+Program ready
+22:12:06    calibration: 64.0018 frames per packet measured, 64.0000 expected -> OK
+22:12:19    common: 100.0 kpps in, delivery 100.00%, cpu 60.4%, probe p50 95.50209880529545 p99 199.8534090909091 us
+22:12:32    frac: 78.2 kpps in, delivery 100.00%, cpu 48.9%, probe p50 175.6570996978852 p99 550.4191919191919 us
+Program terminated.
+22:12:33 == N 64 sfu-hi-bcast: latency
+Running command: sudo /home/vladimiro/XDP_CLONE/scallop/bpf/sfuctl enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/scallop/bpf/sfu_bcast.bpf.o -c results/day-2026-11-25/sfu-lat/conf/sfu-hi-bcast-64/streams.conf -s 192.168.101.1:3000 -d 12 
+Program ready
+22:12:42    calibration: 64.0000 frames per packet measured, 64.0000 expected -> OK
+22:12:55    common: 100.0 kpps in, delivery 39.56%, cpu 100.0%, probe p50 25000.0 p99 29900.0 us
+22:13:08    frac: 20.5 kpps in, delivery 100.00%, cpu 40.8%, probe p50 34.50971322849214 p99 198.0700228832952 us
+Program terminated.
+22:13:08 == N 64 sfu-ra: latency
+Running command: sudo /home/vladimiro/XDP_CLONE/scallop/bpf/sfuctl enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/scallop/bpf/sfu.bpf.o -c results/day-2026-11-25/sfu-lat/conf/sfu-ra-64/streams.conf -s 192.168.101.1:3000 -d 12 
+Program ready
+22:13:17    calibration: 43.3097 frames per packet measured, 43.3281 expected -> OK
+22:13:30    common: 100.0 kpps in, delivery 68.01%, cpu 100.0%, probe p50 15000.0 p99 19900.0 us
+22:13:43    frac: 34.3 kpps in, delivery 100.05%, cpu 38.0%, probe p50 309.7801364670205 p99 460.4959349593495 us
+Program terminated.
+22:13:44 == N 64 sfu-ra-gather: latency
+Running command: sudo /home/vladimiro/XDP_CLONE/scallop/bpf/sfuctl enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/scallop/bpf/sfu_gather.bpf.o -c results/day-2026-11-25/sfu-lat/conf/sfu-ra-gather-64/streams.conf -s 192.168.101.1:3000 -d 12 
+Program ready
+22:13:53    calibration: 43.3126 frames per packet measured, 43.3281 expected -> OK
+22:14:06    common: 100.0 kpps in, delivery 100.04%, cpu 49.3%, probe p50 81.92722371967655 p99 199.47743713399933 us
+22:14:19    frac: 102.0 kpps in, delivery 100.04%, cpu 52.4%, probe p50 161.23871481678174 p99 498.975 us
+Program terminated.
+22:14:19 == N 64 sfu-ra-bcast: latency
+Running command: sudo /home/vladimiro/XDP_CLONE/scallop/bpf/sfuctl enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/scallop/bpf/sfu_bcast.bpf.o -c results/day-2026-11-25/sfu-lat/conf/sfu-ra-bcast-64/streams.conf -s 192.168.101.1:3000 -d 12 
+Program ready
+22:14:28    calibration: 43.3114 frames per packet measured, 43.3281 expected -> OK
+22:14:41    common: 100.0 kpps in, delivery 49.23%, cpu 100.0%, probe p50 23880.913156036713 p99 29877.618263120734 us
+22:14:54    frac: 24.1 kpps in, delivery 100.04%, cpu 43.4%, probe p50 36.48101265822785 p99 288.1077111383109 us
+Program terminated.
+governor schedutil: set on 32 cores
+22:14:56 NIC restored
+22:14:56 done

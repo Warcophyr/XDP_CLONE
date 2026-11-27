@@ -1,0 +1,63 @@
+/trex/v3.08/external_libs/scapy-2.4.3/scapy/layers/ipsec.py:469: CryptographyDeprecationWarning: Blowfish has been deprecated
+  cipher=algorithms.Blowfish,
+/trex/v3.08/external_libs/scapy-2.4.3/scapy/layers/ipsec.py:483: CryptographyDeprecationWarning: CAST5 has been deprecated
+  cipher=algorithms.CAST5,
+[preflight] enp52s0f1np1: rx_striding_rq=off
+governor performance: set on 32 cores
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator.bpf.o -r /home/vladimiro/XDP_CLONE/repbench/results/night-2026-11-24/sfu1/conf/gate-fc/receivers.conf -x /home/vladimiro/XDP_CLONE/repbench/results/night-2026-11-24/sfu1/conf/gate-fc/hosts.conf -f 192.168.101.1 -p 3000 -R 
+Program ready
+22:20:01    calibration: 4.0001 frames per packet measured, 4.0000 expected -> OK
+22:20:01   gate fc: OK
+Program terminated.
+Running command: sudo /home/vladimiro/XDP_CLONE/scallop/bpf/sfuctl enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/scallop/bpf/sfu.bpf.o -c /home/vladimiro/XDP_CLONE/repbench/results/night-2026-11-24/sfu1/conf/gate-sfu-hi/streams.conf -s 192.168.101.1:3000 -d 12 
+Program ready
+22:20:10    calibration: 4.0000 frames per packet measured, 4.0000 expected -> OK
+22:20:10   gate sfu-hi: OK
+Program terminated.
+Running command: sudo /home/vladimiro/XDP_CLONE/scallop/bpf/sfuctl enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/scallop/bpf/sfu.bpf.o -c /home/vladimiro/XDP_CLONE/repbench/results/night-2026-11-24/sfu1/conf/gate-sfu-ra/streams.conf -s 192.168.101.1:3000 -d 12 
+Program ready
+22:20:20    calibration: 3.0152 frames per packet measured, 3.0156 expected -> OK
+22:20:20   gate sfu-ra: OK
+Program terminated.
+22:20:20 == N 2 fc (expected 2.000 frames per packet)
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator.bpf.o -r /home/vladimiro/XDP_CLONE/repbench/results/night-2026-11-24/sfu1/conf/fc-2/receivers.conf -x /home/vladimiro/XDP_CLONE/repbench/results/night-2026-11-24/sfu1/conf/fc-2/hosts.conf -f 192.168.101.1 -p 3000 -R 
+Program ready
+22:20:29    calibration: 2.0000 frames per packet measured, 2.0000 expected -> OK
+22:20:36     search     500.0 kpps -> tx     501.3 rx    1002.6 kfps fanout 2.000/2.0 deliv 100.000% OK rep-cpu  21.8%
+22:20:43     search    1000.0 kpps -> tx    1002.8 rx    2005.7 kfps fanout 2.000/2.0 deliv 100.001% OK rep-cpu  39.5%
+22:20:50     search    2000.0 kpps -> tx    2005.5 rx    4011.1 kfps fanout 2.000/2.0 deliv 100.002% OK rep-cpu  68.0%
+22:20:57     search    4000.0 kpps -> tx    4014.8 rx    6424.1 kfps fanout 1.600/2.0 deliv  80.004% LOSS rep-cpu 100.0%
+22:21:04     search    3000.0 kpps -> tx    3007.7 rx    6015.6 kfps fanout 2.000/2.0 deliv 100.002% OK rep-cpu  91.3%
+22:21:11     search    3500.0 kpps -> tx    3509.3 rx    6425.2 kfps fanout 1.831/2.0 deliv  91.544% LOSS rep-cpu 100.0%
+22:21:18     search    3250.0 kpps -> tx    3258.5 rx    6393.3 kfps fanout 1.962/2.0 deliv  98.101% LOSS rep-cpu 100.0%
+22:21:26     search    3125.0 kpps -> tx    3133.1 rx    6266.3 kfps fanout 2.000/2.0 deliv 100.001% OK rep-cpu  93.5%
+22:21:33     search    3187.5 kpps -> tx    3195.8 rx    6374.0 kfps fanout 1.995/2.0 deliv  99.726% LOSS rep-cpu 100.0%
+22:22:07    NDR 3125.0 kpps in = 6.250 Mfps out, confirm 3/3; at 100 kpps fanout 2.000 cpu 9.1%
+Program terminated.
+22:22:08 == N 2 sfu-hi (expected 2.000 frames per packet)
+Running command: sudo /home/vladimiro/XDP_CLONE/scallop/bpf/sfuctl enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/scallop/bpf/sfu.bpf.o -c /home/vladimiro/XDP_CLONE/repbench/results/night-2026-11-24/sfu1/conf/sfu-hi-2/streams.conf -s 192.168.101.1:3000 -d 12 
+Program ready
+22:22:16    calibration: 2.0000 frames per packet measured, 2.0000 expected -> OK
+22:22:23     search     500.0 kpps -> tx     501.4 rx    1002.7 kfps fanout 2.000/2.000019956494841 deliv  99.999% OK rep-cpu  26.5%
+22:22:30     search    1000.0 kpps -> tx    1002.6 rx    2005.3 kfps fanout 2.000/2.000019956494841 deliv 100.002% OK rep-cpu  47.0%
+22:22:37     search    2000.0 kpps -> tx    2005.2 rx    4010.4 kfps fanout 2.000/2.000019956494841 deliv 100.000% OK rep-cpu  85.3%
+22:22:45     search    4000.0 kpps -> tx    4010.4 rx    4842.1 kfps fanout 1.207/2.000019956494841 deliv  60.368% LOSS rep-cpu 100.0%
+22:22:52     search    3000.0 kpps -> tx    3008.0 rx    4849.8 kfps fanout 1.612/2.000019956494841 deliv  80.614% LOSS rep-cpu 100.0%
+22:22:59     search    2500.0 kpps -> tx    2506.7 rx    4849.9 kfps fanout 1.935/2.000019956494841 deliv  96.737% LOSS rep-cpu 100.0%
+22:23:06     search    2250.0 kpps -> tx    2256.2 rx    4512.4 kfps fanout 2.000/2.000019956494841 deliv 100.001% OK rep-cpu  86.0%
+22:23:13     search    2375.0 kpps -> tx    2381.4 rx    4762.9 kfps fanout 2.000/2.000019956494841 deliv 100.002% OK rep-cpu  98.8%
+22:23:20     search    2437.5 kpps -> tx    2443.8 rx    4839.4 kfps fanout 1.980/2.000019956494841 deliv  99.011% LOSS rep-cpu 100.0%
+22:23:54    NDR 2375.0 kpps in = 4.750 Mfps out, confirm 3/3; at 100 kpps fanout 2.000 cpu 11.4%
+Program terminated.
+22:23:55 == N 2 sfu-ra (expected 1.609 frames per packet)
+Running command: sudo /home/vladimiro/XDP_CLONE/scallop/bpf/sfuctl enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/scallop/bpf/sfu.bpf.o -c /home/vladimiro/XDP_CLONE/repbench/results/night-2026-11-24/sfu1/conf/sfu-ra-2/streams.conf -s 192.168.101.1:3000 -d 12 
+Program ready
+22:24:03    calibration: 1.6090 frames per packet measured, 1.6094 expected -> OK
+22:24:11     search     500.0 kpps -> tx     501.4 rx     806.9 kfps fanout 1.609/1.6090227064128657 deliv 100.023% OK rep-cpu  33.3%
+22:24:18     search    1000.0 kpps -> tx    1002.7 rx    1613.8 kfps fanout 1.609/1.6090227064128657 deliv 100.025% OK rep-cpu  61.3%
+22:24:25     search    2000.0 kpps -> tx    2005.6 rx    2882.7 kfps fanout 1.437/1.6090227064128657 deliv  89.330% LOSS rep-cpu 100.0%
+22:24:32     search    1500.0 kpps -> tx    1504.2 rx    2420.9 kfps fanout 1.609/1.6090227064128657 deliv 100.024% OK rep-cpu  83.3%
+22:24:39     search    1750.0 kpps -> tx    1754.8 rx    2824.2 kfps fanout 1.609/1.6090227064128657 deliv 100.023% OK rep-cpu  93.5%
+22:24:46     search    1875.0 kpps -> tx    1880.1 rx    2870.2 kfps fanout 1.527/1.6090227064128657 deliv  94.880% LOSS rep-cpu 100.0%
+22:24:53     search    1812.5 kpps -> tx    1817.6 rx    2876.2 kfps fanout 1.582/1.6090227064128657 deliv  98.344% LOSS rep-cpu 100.0%
+22:25:00     search    1781.2 kpps -> tx    1786.2 rx    2815.8 kfps fanout 1.576/1.6090227064128657 deliv  97.970% LOSS rep-cpu 100.0%

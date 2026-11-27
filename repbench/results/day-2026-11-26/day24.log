@@ -1,0 +1,10 @@
+10:57:57 1. latency, probe cloned, moderation as found (loaders without the busy loop)
+11:20:25    exit 0
+   NIC restored
+11:20:26 2. latency, probe uncloned, moderation as found
+11:42:54    exit 0
+   NIC restored
+11:42:56 3. moderation off
+11:42:58    Adaptive RX: off  TX: off rx-usecs:	0 rx-frames:	1 
+11:42:58    latency, probe cloned, moderation off
+12:05:28    moderation restored: Adaptive RX: on  TX: on rx-usecs:	8 rx-frames:	128 rx-usecs-irq:	n/a rx-frames-irq:	n/a rx-usecs-low:	n/a rx-usecs-high:	n/a 

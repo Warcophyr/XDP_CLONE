@@ -1,0 +1,888 @@
+/trex/v3.08/external_libs/scapy-2.4.3/scapy/layers/ipsec.py:469: CryptographyDeprecationWarning: Blowfish has been deprecated
+  cipher=algorithms.Blowfish,
+/trex/v3.08/external_libs/scapy-2.4.3/scapy/layers/ipsec.py:483: CryptographyDeprecationWarning: CAST5 has been deprecated
+  cipher=algorithms.CAST5,
+[preflight] enp52s0f1np1: rx_striding_rq=off, xdp_tx_mpwqe=off
+governor performance: set on 32 cores
+00:09:34 steered udp/4433,8902 -> queue 0 on cpu 5 (rules [1023, 1022])
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator_gather.bpf.o -r results/day-2026-11-25/modes/conf/gate-xdp-gather/receivers.conf -x results/day-2026-11-25/modes/conf/gate-xdp-gather/hosts.conf -f 192.168.101.1 -p 4433 -R 
+Program ready
+00:09:45   gate xdp-gather: wire OK: 4 x 4 frames, headers and checksums right
+00:09:45   gate xdp-gather: fanout 4.0005 probe 5022/5022 p50 5.194496172149804 pg2 280920/70230 -> OK
+Program terminated.
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator_bcast.bpf.o -r results/day-2026-11-25/modes/conf/gate-xdp-bcast/receivers.conf -x results/day-2026-11-25/modes/conf/gate-xdp-bcast/hosts.conf -f 192.168.101.1 -p 4433 -R 
+Program ready
+00:09:56   gate xdp-bcast: wire OK: 4 x 4 frames, headers and checksums right
+00:09:56   gate xdp-bcast: fanout 4.0005 probe 5021/5021 p50 5.5445107134967975 pg2 280864/70216 -> OK
+Program terminated.
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator.bpf.o -r results/day-2026-11-25/modes/conf/gate-xdp/receivers.conf -x results/day-2026-11-25/modes/conf/gate-xdp/hosts.conf -f 192.168.101.1 -p 4433 -R 
+Program ready
+00:10:07   gate xdp: wire OK: 4 x 4 frames, headers and checksums right
+00:10:07   gate xdp: fanout 4.0004 probe 5019/5019 p50 5.227130652219212 pg2 280784/70196 -> OK
+Program terminated.
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator_inline.bpf.o -r results/day-2026-11-25/modes/conf/gate-xdp-inline/receivers.conf -x results/day-2026-11-25/modes/conf/gate-xdp-inline/hosts.conf -f 192.168.101.1 -p 4433 -R 
+Program ready
+00:10:18   gate xdp-inline: wire OK: 4 x 4 frames, headers and checksums right
+00:10:18   gate xdp-inline: fanout 4.0004 probe 5018/5018 p50 5.068714632174616 pg2 280752/70188 -> OK
+Program terminated.
+00:10:18 gate passed
+00:10:19 == frame 466 N 1 variant xdp-gather
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator_gather.bpf.o -r results/day-2026-11-25/modes/conf/xdp-gather-1/receivers.conf -x results/day-2026-11-25/modes/conf/xdp-gather-1/hosts.conf -f 192.168.101.1 -p 4433 -R 
+Program ready
+00:10:26     search     500.0 kpps -> tx     501.4 rx     501.4 kfps fanout 1.000/1 deliv 100.000% OK rep-cpu  13.0%
+00:10:33     search    1000.0 kpps -> tx    1002.6 rx    1002.7 kfps fanout 1.000/1 deliv 100.001% OK rep-cpu  23.5%
+00:10:40     search    2000.0 kpps -> tx    2005.2 rx    2005.2 kfps fanout 1.000/1 deliv 100.000% OK rep-cpu  37.5%
+00:10:47     search    4000.0 kpps -> tx    4010.8 rx    4010.9 kfps fanout 1.000/1 deliv 100.001% OK rep-cpu  56.0%
+00:10:54     search    8000.0 kpps -> tx    8021.8 rx    8021.9 kfps fanout 1.000/1 deliv 100.001% OK rep-cpu  96.5%
+00:11:02     search   16000.0 kpps -> tx   16041.9 rx    8274.4 kfps fanout 0.516/1 deliv  51.580% LOSS rep-cpu 100.0%
+00:11:09     search   12000.0 kpps -> tx   12031.9 rx    8286.0 kfps fanout 0.689/1 deliv  68.867% LOSS rep-cpu 100.0%
+00:11:16     search   10000.0 kpps -> tx   10026.9 rx    8254.4 kfps fanout 0.823/1 deliv  82.322% LOSS rep-cpu 100.0%
+00:11:23     search    9000.0 kpps -> tx    9023.8 rx    8264.9 kfps fanout 0.916/1 deliv  91.590% LOSS rep-cpu 100.0%
+00:11:30     search    8500.0 kpps -> tx    8522.1 rx    8255.9 kfps fanout 0.969/1 deliv  96.876% LOSS rep-cpu 100.0%
+00:11:37     search    8250.0 kpps -> tx    8271.2 rx    8242.1 kfps fanout 0.996/1 deliv  99.648% LOSS rep-cpu 100.0%
+00:11:44     search    8125.0 kpps -> tx    8146.3 rx    8143.0 kfps fanout 1.000/1 deliv  99.960% OK rep-cpu  99.3%
+00:12:05    NDR 8125.0 kpps in = 8.125 Mfps out, confirm 3/3
+00:12:18    lat0: p50 5.0 us p99 10.0 us ok 1/1 cpu-rep 0.3%
+00:12:58    latC: p50 7.9 us p99 15.3 us ok 3/3 cpu-rep 9.2%
+00:13:37    latH: p50 25.9 us p99 51.2 us ok 3/3 cpu-rep 56.4%
+Program terminated.
+00:13:38 == frame 466 N 1 variant xdp-bcast
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator_bcast.bpf.o -r results/day-2026-11-25/modes/conf/xdp-bcast-1/receivers.conf -x results/day-2026-11-25/modes/conf/xdp-bcast-1/hosts.conf -f 192.168.101.1 -p 4433 -R 
+Program ready
+00:13:45     search     500.0 kpps -> tx     501.4 rx     501.4 kfps fanout 1.000/1 deliv 100.001% OK rep-cpu  12.0%
+00:13:52     search    1000.0 kpps -> tx    1002.7 rx    1002.7 kfps fanout 1.000/1 deliv 100.001% OK rep-cpu  21.5%
+00:13:59     search    2000.0 kpps -> tx    2005.5 rx    2005.5 kfps fanout 1.000/1 deliv 100.000% OK rep-cpu  30.8%
+00:14:06     search    4000.0 kpps -> tx    4010.5 rx    4010.5 kfps fanout 1.000/1 deliv 100.000% OK rep-cpu  46.8%
+00:14:13     search    8000.0 kpps -> tx    8020.4 rx    8020.4 kfps fanout 1.000/1 deliv 100.000% OK rep-cpu  80.0%
+00:14:21     search   16000.0 kpps -> tx   16041.2 rx   10448.9 kfps fanout 0.651/1 deliv  65.138% LOSS rep-cpu 100.0%
+00:14:28     search   12000.0 kpps -> tx   12030.5 rx   10483.1 kfps fanout 0.871/1 deliv  87.137% LOSS rep-cpu 100.0%
+00:14:35     search   10000.0 kpps -> tx   10024.6 rx   10008.6 kfps fanout 0.998/1 deliv  99.841% LOSS rep-cpu  98.0%
+00:14:42     search    9000.0 kpps -> tx    9023.3 rx    9023.4 kfps fanout 1.000/1 deliv 100.001% OK rep-cpu  89.0%
+00:14:49     search    9500.0 kpps -> tx    9524.5 rx    9524.6 kfps fanout 1.000/1 deliv 100.001% OK rep-cpu  93.0%
+00:14:56     search    9750.0 kpps -> tx    9775.7 rx    9770.1 kfps fanout 0.999/1 deliv  99.943% OK rep-cpu  95.5%
+00:15:17    NDR 9750.0 kpps in = 9.750 Mfps out, confirm 3/3
+00:15:30    lat0: p50 5.0 us p99 9.9 us ok 1/1 cpu-rep 0.4%
+00:16:10    latC: p50 5.4 us p99 13.1 us ok 3/3 cpu-rep 9.0%
+00:16:49    latH: p50 30.7 us p99 47.6 us ok 3/3 cpu-rep 54.7%
+Program terminated.
+00:16:49 == frame 466 N 1 variant xdp
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator.bpf.o -r results/day-2026-11-25/modes/conf/xdp-1/receivers.conf -x results/day-2026-11-25/modes/conf/xdp-1/hosts.conf -f 192.168.101.1 -p 4433 -R 
+Program ready
+00:16:57     search     500.0 kpps -> tx     501.3 rx     501.3 kfps fanout 1.000/1 deliv 100.000% OK rep-cpu  10.3%
+00:17:04     search    1000.0 kpps -> tx    1002.6 rx    1002.6 kfps fanout 1.000/1 deliv 100.000% OK rep-cpu  18.8%
+00:17:11     search    2000.0 kpps -> tx    2005.3 rx    2005.3 kfps fanout 1.000/1 deliv 100.001% OK rep-cpu  30.3%
+00:17:18     search    4000.0 kpps -> tx    4010.2 rx    4010.2 kfps fanout 1.000/1 deliv 100.001% OK rep-cpu  47.5%
+00:17:25     search    8000.0 kpps -> tx    8020.6 rx    8019.4 kfps fanout 1.000/1 deliv  99.985% OK rep-cpu  81.3%
+00:17:32     search   16000.0 kpps -> tx   16041.4 rx   10492.3 kfps fanout 0.654/1 deliv  65.408% LOSS rep-cpu 100.0%
+00:17:40     search   12000.0 kpps -> tx   12030.5 rx   10524.1 kfps fanout 0.875/1 deliv  87.479% LOSS rep-cpu 100.0%
+00:17:47     search   10000.0 kpps -> tx   10026.7 rx   10024.4 kfps fanout 1.000/1 deliv  99.978% OK rep-cpu  96.5%
+00:17:54     search   11000.0 kpps -> tx   11027.6 rx   10492.1 kfps fanout 0.951/1 deliv  95.144% LOSS rep-cpu 100.0%
+00:18:01     search   10500.0 kpps -> tx   10526.6 rx   10478.8 kfps fanout 0.995/1 deliv  99.545% LOSS rep-cpu 100.0%
+00:18:08     search   10250.0 kpps -> tx   10276.2 rx   10245.4 kfps fanout 0.997/1 deliv  99.700% LOSS rep-cpu  98.8%
+00:18:29    NDR 10000.0 kpps in = 10.000 Mfps out, confirm 3/3
+00:18:42    lat0: p50 5.0 us p99 9.9 us ok 1/1 cpu-rep 0.4%
+00:19:21    latC: p50 5.1 us p99 11.3 us ok 3/3 cpu-rep 9.2%
+00:20:01    latH: p50 24.3 us p99 43.5 us ok 3/3 cpu-rep 55.0%
+Program terminated.
+00:20:01 == frame 466 N 1 variant xdp-inline
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator_inline.bpf.o -r results/day-2026-11-25/modes/conf/xdp-inline-1/receivers.conf -x results/day-2026-11-25/modes/conf/xdp-inline-1/hosts.conf -f 192.168.101.1 -p 4433 -R 
+Program ready
+00:20:09     search     500.0 kpps -> tx     501.4 rx     501.4 kfps fanout 1.000/1 deliv 100.000% OK rep-cpu  12.0%
+00:20:16     search    1000.0 kpps -> tx    1002.7 rx    1002.7 kfps fanout 1.000/1 deliv 100.002% OK rep-cpu  20.8%
+00:20:23     search    2000.0 kpps -> tx    2005.1 rx    2005.1 kfps fanout 1.000/1 deliv 100.001% OK rep-cpu  34.5%
+00:20:30     search    4000.0 kpps -> tx    4010.6 rx    4010.7 kfps fanout 1.000/1 deliv 100.001% OK rep-cpu  55.8%
+00:20:37     search    8000.0 kpps -> tx    8020.5 rx    8020.6 kfps fanout 1.000/1 deliv 100.000% OK rep-cpu  95.3%
+00:20:44     search   16000.0 kpps -> tx   16042.1 rx    8582.9 kfps fanout 0.535/1 deliv  53.503% LOSS rep-cpu 100.0%
+00:20:51     search   12000.0 kpps -> tx   12031.4 rx    8545.9 kfps fanout 0.710/1 deliv  71.031% LOSS rep-cpu 100.0%
+00:20:58     search   10000.0 kpps -> tx   10025.2 rx    8567.6 kfps fanout 0.855/1 deliv  85.461% LOSS rep-cpu 100.0%
+00:21:06     search    9000.0 kpps -> tx    9022.0 rx    8529.0 kfps fanout 0.945/1 deliv  94.536% LOSS rep-cpu 100.0%
+00:21:13     search    8500.0 kpps -> tx    8522.4 rx    8492.7 kfps fanout 0.997/1 deliv  99.651% LOSS rep-cpu 100.0%
+00:21:20     search    8250.0 kpps -> tx    8270.5 rx    8270.6 kfps fanout 1.000/1 deliv 100.001% OK rep-cpu  97.3%
+00:21:27     search    8375.0 kpps -> tx    8396.5 rx    8390.9 kfps fanout 0.999/1 deliv  99.934% OK rep-cpu  99.3%
+00:21:48    NDR 8375.0 kpps in = 8.375 Mfps out, confirm 1/3
+00:22:01    lat0: p50 5.0 us p99 10.0 us ok 1/1 cpu-rep 0.6%
+00:22:40    latC: p50 9.9 us p99 23.1 us ok 3/3 cpu-rep 9.1%
+00:23:20    latH: p50 28.8 us p99 50.5 us ok 3/3 cpu-rep 57.0%
+Program terminated.
+00:23:20 == frame 466 N 2 variant xdp-gather
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator_gather.bpf.o -r results/day-2026-11-25/modes/conf/xdp-gather-2/receivers.conf -x results/day-2026-11-25/modes/conf/xdp-gather-2/hosts.conf -f 192.168.101.1 -p 4433 -R 
+Program ready
+00:23:28     search     500.0 kpps -> tx     501.3 rx    1002.7 kfps fanout 2.000/2 deliv 100.000% OK rep-cpu  17.0%
+00:23:35     search    1000.0 kpps -> tx    1002.7 rx    2005.4 kfps fanout 2.000/2 deliv 100.000% OK rep-cpu  29.3%
+00:23:42     search    2000.0 kpps -> tx    2005.1 rx    4010.3 kfps fanout 2.000/2 deliv 100.000% OK rep-cpu  47.5%
+00:23:49     search    4000.0 kpps -> tx    4010.2 rx    8020.4 kfps fanout 2.000/2 deliv 100.000% OK rep-cpu  82.8%
+00:23:56     search    8000.0 kpps -> tx    8020.4 rx   10114.2 kfps fanout 1.261/2 deliv  63.053% LOSS rep-cpu 100.0%
+00:24:03     search    6000.0 kpps -> tx    6015.3 rx   10074.9 kfps fanout 1.675/2 deliv  83.744% LOSS rep-cpu 100.0%
+00:24:10     search    5000.0 kpps -> tx    5012.8 rx   10025.7 kfps fanout 2.000/2 deliv 100.001% OK rep-cpu  99.0%
+00:24:17     search    5500.0 kpps -> tx    5514.1 rx   10088.7 kfps fanout 1.830/2 deliv  91.481% LOSS rep-cpu 100.0%
+00:24:25     search    5250.0 kpps -> tx    5264.0 rx   10115.7 kfps fanout 1.922/2 deliv  96.085% LOSS rep-cpu 100.0%
+00:24:32     search    5125.0 kpps -> tx    5138.2 rx   10081.9 kfps fanout 1.962/2 deliv  98.107% LOSS rep-cpu 100.0%
+00:24:53    NDR 5000.0 kpps in = 10.000 Mfps out, confirm 3/3
+00:25:06    lat0: p50 5.0 us p99 10.0 us ok 1/1 cpu-rep 0.5%
+00:25:45    latC: p50 12.2 us p99 19.8 us ok 3/3 cpu-rep 8.9%
+00:26:24    latH: p50 25.8 us p99 48.0 us ok 3/3 cpu-rep 57.2%
+Program terminated.
+00:26:25 == frame 466 N 2 variant xdp-bcast
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator_bcast.bpf.o -r results/day-2026-11-25/modes/conf/xdp-bcast-2/receivers.conf -x results/day-2026-11-25/modes/conf/xdp-bcast-2/hosts.conf -f 192.168.101.1 -p 4433 -R 
+Program ready
+00:26:33     search     500.0 kpps -> tx     501.4 rx    1002.7 kfps fanout 2.000/2 deliv 100.000% OK rep-cpu  31.5%
+00:26:40     search    1000.0 kpps -> tx    1002.7 rx    2005.4 kfps fanout 2.000/2 deliv 100.000% OK rep-cpu  55.5%
+00:26:47     search    2000.0 kpps -> tx    2005.2 rx    4010.5 kfps fanout 2.000/2 deliv 100.002% OK rep-cpu  90.3%
+00:26:54     search    4000.0 kpps -> tx    4010.3 rx    4480.2 kfps fanout 1.117/2 deliv  55.859% LOSS rep-cpu 100.0%
+00:27:01     search    3000.0 kpps -> tx    3007.6 rx    4480.4 kfps fanout 1.490/2 deliv  74.486% LOSS rep-cpu 100.0%
+00:27:08     search    2500.0 kpps -> tx    2506.5 rx    4458.2 kfps fanout 1.779/2 deliv  88.934% LOSS rep-cpu 100.0%
+00:27:15     search    2250.0 kpps -> tx    2255.7 rx    4461.7 kfps fanout 1.978/2 deliv  98.897% LOSS rep-cpu 100.0%
+00:27:22     search    2125.0 kpps -> tx    2130.5 rx    4260.7 kfps fanout 2.000/2 deliv  99.994% OK rep-cpu  93.0%
+00:27:29     search    2187.5 kpps -> tx    2193.2 rx    4386.5 kfps fanout 2.000/2 deliv 100.003% OK rep-cpu  96.8%
+00:27:51    NDR 2187.5 kpps in = 4.375 Mfps out, confirm 3/3
+00:28:04    lat0: p50 5.0 us p99 10.0 us ok 1/1 cpu-rep 0.4%
+00:28:43    latC: p50 12.7 us p99 26.2 us ok 3/3 cpu-rep 14.2%
+00:29:22    latH: p50 18.0 us p99 44.6 us ok 3/3 cpu-rep 60.5%
+Program terminated.
+00:29:23 == frame 466 N 2 variant xdp
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator.bpf.o -r results/day-2026-11-25/modes/conf/xdp-2/receivers.conf -x results/day-2026-11-25/modes/conf/xdp-2/hosts.conf -f 192.168.101.1 -p 4433 -R 
+Program ready
+00:29:30     search     500.0 kpps -> tx     501.4 rx    1002.7 kfps fanout 2.000/2 deliv 100.000% OK rep-cpu  20.3%
+00:29:37     search    1000.0 kpps -> tx    1002.6 rx    2005.2 kfps fanout 2.000/2 deliv 100.001% OK rep-cpu  38.5%
+00:29:45     search    2000.0 kpps -> tx    2005.3 rx    4010.7 kfps fanout 2.000/2 deliv 100.000% OK rep-cpu  67.5%
+00:29:52     search    4000.0 kpps -> tx    4010.3 rx    6575.5 kfps fanout 1.640/2 deliv  81.983% LOSS rep-cpu 100.0%
+00:29:59     search    3000.0 kpps -> tx    3007.6 rx    6014.9 kfps fanout 2.000/2 deliv  99.995% OK rep-cpu  94.3%
+00:30:06     search    3500.0 kpps -> tx    3509.3 rx    6541.8 kfps fanout 1.864/2 deliv  93.207% LOSS rep-cpu 100.0%
+00:30:13     search    3250.0 kpps -> tx    3258.2 rx    6509.4 kfps fanout 1.998/2 deliv  99.892% LOSS rep-cpu 100.0%
+00:30:20     search    3125.0 kpps -> tx    3132.9 rx    6263.8 kfps fanout 1.999/2 deliv  99.967% OK rep-cpu  86.0%
+00:30:27     search    3187.5 kpps -> tx    3196.1 rx    6391.2 kfps fanout 2.000/2 deliv  99.985% OK rep-cpu  98.3%
+00:30:48    NDR 3187.5 kpps in = 6.375 Mfps out, confirm 3/3
+00:31:01    lat0: p50 5.0 us p99 9.9 us ok 1/1 cpu-rep 0.4%
+00:31:41    latC: p50 8.4 us p99 16.4 us ok 3/3 cpu-rep 9.4%
+00:32:20    latH: p50 28.5 us p99 61.0 us ok 3/3 cpu-rep 54.0%
+Program terminated.
+00:32:21 == frame 466 N 2 variant xdp-inline
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator_inline.bpf.o -r results/day-2026-11-25/modes/conf/xdp-inline-2/receivers.conf -x results/day-2026-11-25/modes/conf/xdp-inline-2/hosts.conf -f 192.168.101.1 -p 4433 -R 
+Program ready
+00:32:28     search     500.0 kpps -> tx     501.4 rx    1002.7 kfps fanout 2.000/2 deliv 100.000% OK rep-cpu  15.8%
+00:32:35     search    1000.0 kpps -> tx    1002.6 rx    2005.2 kfps fanout 2.000/2 deliv 100.001% OK rep-cpu  29.0%
+00:32:42     search    2000.0 kpps -> tx    2005.1 rx    4010.2 kfps fanout 2.000/2 deliv 100.000% OK rep-cpu  47.5%
+00:32:49     search    4000.0 kpps -> tx    4014.4 rx    8028.8 kfps fanout 2.000/2 deliv 100.001% OK rep-cpu  76.3%
+00:32:56     search    8000.0 kpps -> tx    8020.5 rx   10605.3 kfps fanout 1.322/2 deliv  66.113% LOSS rep-cpu 100.0%
+00:33:04     search    6000.0 kpps -> tx    6015.5 rx   10600.7 kfps fanout 1.762/2 deliv  88.112% LOSS rep-cpu 100.0%
+00:33:11     search    5000.0 kpps -> tx    5013.0 rx   10002.5 kfps fanout 1.995/2 deliv  99.765% LOSS rep-cpu  95.5%
+00:33:18     search    4500.0 kpps -> tx    4511.0 rx    9022.2 kfps fanout 2.000/2 deliv 100.001% OK rep-cpu  85.5%
+00:33:25     search    4750.0 kpps -> tx    4762.1 rx    9523.3 kfps fanout 2.000/2 deliv  99.991% OK rep-cpu  88.5%
+00:33:32     search    4875.0 kpps -> tx    4887.3 rx    9754.7 kfps fanout 1.996/2 deliv  99.797% LOSS rep-cpu  89.5%
+00:33:53    NDR 4750.0 kpps in = 9.500 Mfps out, confirm 3/3
+00:34:06    lat0: p50 5.0 us p99 10.0 us ok 1/1 cpu-rep 0.4%
+00:34:45    latC: p50 17.7 us p99 26.5 us ok 3/3 cpu-rep 9.6%
+00:35:25    latH: p50 26.8 us p99 46.9 us ok 3/3 cpu-rep 52.4%
+Program terminated.
+00:35:25 == frame 466 N 4 variant xdp-gather
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator_gather.bpf.o -r results/day-2026-11-25/modes/conf/xdp-gather-4/receivers.conf -x results/day-2026-11-25/modes/conf/xdp-gather-4/hosts.conf -f 192.168.101.1 -p 4433 -R 
+Program ready
+00:35:33     search     500.0 kpps -> tx     501.4 rx    2005.5 kfps fanout 4.000/4 deliv 100.000% OK rep-cpu  18.8%
+00:35:40     search    1000.0 kpps -> tx    1003.8 rx    4015.4 kfps fanout 4.000/4 deliv 100.005% OK rep-cpu  39.5%
+00:35:47     search    2000.0 kpps -> tx    2005.3 rx    8021.2 kfps fanout 4.000/4 deliv 100.000% OK rep-cpu  69.3%
+00:35:54     search    4000.0 kpps -> tx    4010.1 rx   12543.9 kfps fanout 3.128/4 deliv  78.201% LOSS rep-cpu 100.0%
+00:36:01     search    3000.0 kpps -> tx    3007.8 rx   12031.0 kfps fanout 4.000/4 deliv  99.998% OK rep-cpu  90.8%
+00:36:08     search    3500.0 kpps -> tx    3509.1 rx   12509.4 kfps fanout 3.565/4 deliv  89.121% LOSS rep-cpu 100.0%
+00:36:15     search    3250.0 kpps -> tx    3258.5 rx   12523.3 kfps fanout 3.843/4 deliv  96.080% LOSS rep-cpu 100.0%
+00:36:23     search    3125.0 kpps -> tx    3133.1 rx   12522.0 kfps fanout 3.997/4 deliv  99.916% OK rep-cpu 100.0%
+00:36:30     search    3187.5 kpps -> tx    3195.9 rx   12546.6 kfps fanout 3.926/4 deliv  98.146% LOSS rep-cpu 100.0%
+00:36:51    NDR 3125.0 kpps in = 12.500 Mfps out, confirm 1/3
+00:37:04    lat0: p50 5.0 us p99 9.9 us ok 1/1 cpu-rep 0.3%
+00:37:43    latC: p50 11.2 us p99 17.4 us ok 3/3 cpu-rep 7.6%
+00:38:22    latH: p50 33.7 us p99 66.1 us ok 3/3 cpu-rep 55.0%
+Program terminated.
+00:38:23 == frame 466 N 4 variant xdp-bcast
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator_bcast.bpf.o -r results/day-2026-11-25/modes/conf/xdp-bcast-4/receivers.conf -x results/day-2026-11-25/modes/conf/xdp-bcast-4/hosts.conf -f 192.168.101.1 -p 4433 -R 
+Program ready
+00:38:31     search     500.0 kpps -> tx     501.4 rx    2005.5 kfps fanout 4.000/4 deliv 100.001% OK rep-cpu  55.5%
+00:38:38     search    1000.0 kpps -> tx    1002.7 rx    4010.8 kfps fanout 4.000/4 deliv 100.001% OK rep-cpu  89.0%
+00:38:45     search    2000.0 kpps -> tx    2005.2 rx    4303.9 kfps fanout 2.146/4 deliv  53.660% LOSS rep-cpu 100.0%
+00:38:52     search    1500.0 kpps -> tx    1503.8 rx    4296.3 kfps fanout 2.857/4 deliv  71.425% LOSS rep-cpu 100.0%
+00:38:59     search    1250.0 kpps -> tx    1253.3 rx    4290.1 kfps fanout 3.423/4 deliv  85.576% LOSS rep-cpu 100.0%
+00:39:06     search    1125.0 kpps -> tx    1127.9 rx    4286.4 kfps fanout 3.800/4 deliv  95.005% LOSS rep-cpu 100.0%
+00:39:13     search    1062.5 kpps -> tx    1065.2 rx    4261.1 kfps fanout 4.000/4 deliv 100.007% OK rep-cpu  99.0%
+00:39:20     search    1093.8 kpps -> tx    1096.6 rx    4295.9 kfps fanout 3.917/4 deliv  97.935% LOSS rep-cpu 100.0%
+00:39:41    NDR 1062.5 kpps in = 4.250 Mfps out, confirm 3/3
+00:39:55    lat0: p50 5.0 us p99 9.9 us ok 1/1 cpu-rep 0.3%
+00:40:34    latC: p50 12.3 us p99 22.6 us ok 3/3 cpu-rep 13.9%
+00:41:13    latH: p50 33.0 us p99 43.1 us ok 3/3 cpu-rep 53.7%
+Program terminated.
+00:41:14 == frame 466 N 4 variant xdp
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator.bpf.o -r results/day-2026-11-25/modes/conf/xdp-4/receivers.conf -x results/day-2026-11-25/modes/conf/xdp-4/hosts.conf -f 192.168.101.1 -p 4433 -R 
+Program ready
+00:41:21     search     500.0 kpps -> tx     501.4 rx    2005.7 kfps fanout 4.000/4 deliv 100.002% OK rep-cpu  32.8%
+00:41:28     search    1000.0 kpps -> tx    1002.7 rx    4010.7 kfps fanout 4.000/4 deliv 100.002% OK rep-cpu  61.5%
+00:41:36     search    2000.0 kpps -> tx    2005.2 rx    6993.0 kfps fanout 3.487/4 deliv  87.185% LOSS rep-cpu 100.0%
+00:41:43     search    1500.0 kpps -> tx    1503.8 rx    6015.6 kfps fanout 4.000/4 deliv 100.003% OK rep-cpu  88.8%
+00:41:50     search    1750.0 kpps -> tx    1754.6 rx    6973.8 kfps fanout 3.975/4 deliv  99.364% LOSS rep-cpu 100.0%
+00:41:57     search    1625.0 kpps -> tx    1629.4 rx    6517.7 kfps fanout 4.000/4 deliv 100.003% OK rep-cpu  84.0%
+00:42:04     search    1687.5 kpps -> tx    1692.0 rx    6768.0 kfps fanout 4.000/4 deliv 100.001% OK rep-cpu  97.8%
+00:42:11     search    1718.8 kpps -> tx    1723.2 rx    6893.1 kfps fanout 4.000/4 deliv 100.002% OK rep-cpu  99.3%
+00:42:32    NDR 1718.8 kpps in = 6.875 Mfps out, confirm 3/3
+00:42:45    lat0: p50 5.0 us p99 9.9 us ok 1/1 cpu-rep 0.3%
+00:43:25    latC: p50 12.5 us p99 19.9 us ok 3/3 cpu-rep 9.3%
+00:44:04    latH: p50 45.5 us p99 94.5 us ok 3/3 cpu-rep 51.4%
+Program terminated.
+00:44:04 == frame 466 N 4 variant xdp-inline
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator_inline.bpf.o -r results/day-2026-11-25/modes/conf/xdp-inline-4/receivers.conf -x results/day-2026-11-25/modes/conf/xdp-inline-4/hosts.conf -f 192.168.101.1 -p 4433 -R 
+Program ready
+00:44:12     search     500.0 kpps -> tx     501.4 rx    2005.6 kfps fanout 4.000/4 deliv 100.000% OK rep-cpu  21.0%
+00:44:19     search    1000.0 kpps -> tx    1002.6 rx    4010.4 kfps fanout 4.000/4 deliv 100.002% OK rep-cpu  35.0%
+00:44:26     search    2000.0 kpps -> tx    2005.2 rx    8021.2 kfps fanout 4.000/4 deliv 100.003% OK rep-cpu  65.8%
+00:44:33     search    4000.0 kpps -> tx    4010.4 rx   13069.9 kfps fanout 3.259/4 deliv  81.475% LOSS rep-cpu 100.0%
+00:44:40     search    3000.0 kpps -> tx    3007.9 rx   12030.9 kfps fanout 4.000/4 deliv  99.993% OK rep-cpu  92.8%
+00:44:47     search    3500.0 kpps -> tx    3509.0 rx   13092.1 kfps fanout 3.731/4 deliv  93.274% LOSS rep-cpu 100.0%
+00:44:54     search    3250.0 kpps -> tx    3258.3 rx   13030.4 kfps fanout 3.999/4 deliv  99.980% OK rep-cpu  99.8%
+00:45:02     search    3375.0 kpps -> tx    3383.6 rx   13067.3 kfps fanout 3.862/4 deliv  96.549% LOSS rep-cpu 100.0%
+00:45:09     search    3312.5 kpps -> tx    3321.0 rx   13075.7 kfps fanout 3.937/4 deliv  98.433% LOSS rep-cpu 100.0%
+00:45:30    NDR 3250.0 kpps in = 13.000 Mfps out, confirm 3/3
+00:45:43    lat0: p50 5.0 us p99 9.9 us ok 1/1 cpu-rep 0.3%
+00:46:22    latC: p50 14.4 us p99 19.9 us ok 3/3 cpu-rep 9.6%
+00:47:01    latH: p50 23.4 us p99 50.7 us ok 3/3 cpu-rep 55.5%
+Program terminated.
+00:47:02 == frame 466 N 8 variant xdp-gather
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator_gather.bpf.o -r results/day-2026-11-25/modes/conf/xdp-gather-8/receivers.conf -x results/day-2026-11-25/modes/conf/xdp-gather-8/hosts.conf -f 192.168.101.1 -p 4433 -R 
+Program ready
+00:47:10     search     500.0 kpps -> tx     501.4 rx    4011.2 kfps fanout 8.000/8 deliv 100.004% OK rep-cpu  32.5%
+00:47:17     search    1000.0 kpps -> tx    1003.5 rx    8027.9 kfps fanout 8.000/8 deliv 100.002% OK rep-cpu  61.3%
+00:47:24     search    2000.0 kpps -> tx    2005.1 rx   13709.4 kfps fanout 6.837/8 deliv  85.465% LOSS rep-cpu 100.0%
+00:47:31     search    1500.0 kpps -> tx    1503.8 rx   12030.9 kfps fanout 8.000/8 deliv 100.002% OK rep-cpu  67.8%
+00:47:38     search    1750.0 kpps -> tx    1754.6 rx   13730.0 kfps fanout 7.825/8 deliv  97.813% LOSS rep-cpu 100.0%
+00:47:45     search    1625.0 kpps -> tx    1629.2 rx   13034.1 kfps fanout 8.000/8 deliv 100.004% OK rep-cpu  80.3%
+00:47:52     search    1687.5 kpps -> tx    1692.0 rx   13530.7 kfps fanout 7.997/8 deliv  99.964% OK rep-cpu  97.8%
+00:47:59     search    1718.8 kpps -> tx    1723.3 rx   13710.4 kfps fanout 7.956/8 deliv  99.450% LOSS rep-cpu 100.0%
+00:48:21    NDR 1687.5 kpps in = 13.500 Mfps out, confirm 1/3
+00:48:34    lat0: p50 5.0 us p99 9.9 us ok 1/1 cpu-rep 0.4%
+00:49:13    latC: p50 13.1 us p99 19.9 us ok 3/3 cpu-rep 8.5%
+00:49:52    latH: p50 62.4 us p99 107.1 us ok 3/3 cpu-rep 51.1%
+Program terminated.
+00:49:53 == frame 466 N 8 variant xdp-bcast
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator_bcast.bpf.o -r results/day-2026-11-25/modes/conf/xdp-bcast-8/receivers.conf -x results/day-2026-11-25/modes/conf/xdp-bcast-8/hosts.conf -f 192.168.101.1 -p 4433 -R 
+Program ready
+00:50:00     search     500.0 kpps -> tx     501.4 rx    4007.9 kfps fanout 7.994/8 deliv  99.922% OK rep-cpu 100.0%
+00:50:07     search    1000.0 kpps -> tx    1002.6 rx    4003.6 kfps fanout 3.993/8 deliv  49.914% LOSS rep-cpu 100.0%
+00:50:15     search     750.0 kpps -> tx     752.0 rx    3998.4 kfps fanout 5.317/8 deliv  66.460% LOSS rep-cpu 100.0%
+00:50:22     search     625.0 kpps -> tx     626.7 rx    3994.0 kfps fanout 6.373/8 deliv  79.667% LOSS rep-cpu 100.0%
+00:50:29     search     562.5 kpps -> tx     564.0 rx    3990.0 kfps fanout 7.074/8 deliv  88.425% LOSS rep-cpu 100.0%
+00:50:36     search     531.2 kpps -> tx     532.6 rx    3996.5 kfps fanout 7.503/8 deliv  93.790% LOSS rep-cpu 100.0%
+00:50:43     search     515.6 kpps -> tx     517.0 rx    3996.8 kfps fanout 7.731/8 deliv  96.636% LOSS rep-cpu 100.0%
+00:50:50     search     507.8 kpps -> tx     509.6 rx    3991.0 kfps fanout 7.831/8 deliv  97.886% LOSS rep-cpu 100.0%
+00:51:11    NDR 500.0 kpps in = 4.000 Mfps out, confirm 0/3
+00:51:24    lat0: p50 5.0 us p99 9.9 us ok 1/1 cpu-rep 0.3%
+00:52:04    latC: p50 8.4 us p99 18.8 us ok 3/3 cpu-rep 12.1%
+00:52:43    latH: p50 45.6 us p99 89.1 us ok 3/3 cpu-rep 53.7%
+Program terminated.
+00:52:43 == frame 466 N 8 variant xdp
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator.bpf.o -r results/day-2026-11-25/modes/conf/xdp-8/receivers.conf -x results/day-2026-11-25/modes/conf/xdp-8/hosts.conf -f 192.168.101.1 -p 4433 -R 
+Program ready
+00:52:51     search     500.0 kpps -> tx     501.4 rx    4011.0 kfps fanout 8.000/8 deliv 100.000% OK rep-cpu  61.0%
+00:52:58     search    1000.0 kpps -> tx    1002.6 rx    6781.5 kfps fanout 6.764/8 deliv  84.548% LOSS rep-cpu 100.0%
+00:53:05     search     750.0 kpps -> tx     752.0 rx    6016.4 kfps fanout 8.000/8 deliv 100.004% OK rep-cpu  91.0%
+00:53:12     search     875.0 kpps -> tx     877.3 rx    6703.8 kfps fanout 7.642/8 deliv  95.521% LOSS rep-cpu 100.0%
+00:53:19     search     812.5 kpps -> tx     814.6 rx    6517.3 kfps fanout 8.000/8 deliv 100.005% OK rep-cpu  98.0%
+00:53:26     search     843.8 kpps -> tx     846.0 rx    6717.5 kfps fanout 7.940/8 deliv  99.252% LOSS rep-cpu 100.0%
+00:53:33     search     828.1 kpps -> tx     830.3 rx    6642.7 kfps fanout 8.000/8 deliv 100.004% OK rep-cpu  88.5%
+00:53:55    NDR 828.1 kpps in = 6.625 Mfps out, confirm 3/3
+00:54:08    lat0: p50 5.0 us p99 9.9 us ok 1/1 cpu-rep 0.4%
+00:54:47    latC: p50 13.2 us p99 19.9 us ok 3/3 cpu-rep 9.2%
+00:55:26    latH: p50 48.6 us p99 60.4 us ok 3/3 cpu-rep 51.6%
+Program terminated.
+00:55:27 == frame 466 N 8 variant xdp-inline
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator_inline.bpf.o -r results/day-2026-11-25/modes/conf/xdp-inline-8/receivers.conf -x results/day-2026-11-25/modes/conf/xdp-inline-8/hosts.conf -f 192.168.101.1 -p 4433 -R 
+Program ready
+00:55:35     search     500.0 kpps -> tx     501.3 rx    4011.0 kfps fanout 8.000/8 deliv 100.005% OK rep-cpu  31.8%
+00:55:42     search    1000.0 kpps -> tx    1002.7 rx    8021.3 kfps fanout 8.000/8 deliv 100.001% OK rep-cpu  59.0%
+00:55:49     search    2000.0 kpps -> tx    2005.1 rx   14616.5 kfps fanout 7.290/8 deliv  91.122% LOSS rep-cpu 100.0%
+00:55:56     search    1500.0 kpps -> tx    1504.0 rx   12032.0 kfps fanout 8.000/8 deliv 100.003% OK rep-cpu  84.5%
+00:56:03     search    1750.0 kpps -> tx    1754.5 rx   14034.4 kfps fanout 7.999/8 deliv  99.987% OK rep-cpu  96.8%
+00:56:10     search    1875.0 kpps -> tx    1879.9 rx   14573.8 kfps fanout 7.752/8 deliv  96.905% LOSS rep-cpu 100.0%
+00:56:17     search    1812.5 kpps -> tx    1817.2 rx   14519.0 kfps fanout 7.990/8 deliv  99.875% LOSS rep-cpu 100.0%
+00:56:24     search    1781.2 kpps -> tx    1785.9 rx   14282.9 kfps fanout 7.998/8 deliv  99.969% OK rep-cpu  90.0%
+00:56:45    NDR 1781.2 kpps in = 14.250 Mfps out, confirm 3/3
+00:56:58    lat0: p50 5.0 us p99 10.0 us ok 1/1 cpu-rep 0.4%
+00:57:38    latC: p50 9.8 us p99 19.9 us ok 3/3 cpu-rep 8.6%
+00:58:17    latH: p50 60.3 us p99 99.6 us ok 3/3 cpu-rep 51.4%
+Program terminated.
+00:58:18 == frame 466 N 16 variant xdp-gather
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator_gather.bpf.o -r results/day-2026-11-25/modes/conf/xdp-gather-16/receivers.conf -x results/day-2026-11-25/modes/conf/xdp-gather-16/hosts.conf -f 192.168.101.1 -p 4433 -R 
+Program ready
+00:58:25     search     500.0 kpps -> tx     501.4 rx    8022.9 kfps fanout 16.001/16 deliv 100.005% OK rep-cpu  55.3%
+00:58:32     search    1000.0 kpps -> tx    1002.7 rx   14922.4 kfps fanout 14.882/16 deliv  93.013% LOSS rep-cpu 100.0%
+00:58:39     search     750.0 kpps -> tx     751.9 rx   12031.6 kfps fanout 16.001/16 deliv 100.007% OK rep-cpu  75.5%
+00:58:46     search     875.0 kpps -> tx     877.3 rx   14037.6 kfps fanout 16.001/16 deliv 100.004% OK rep-cpu  93.3%
+00:58:54     search     937.5 kpps -> tx     940.0 rx   14960.5 kfps fanout 15.916/16 deliv  99.473% LOSS rep-cpu 100.0%
+00:59:01     search     906.2 kpps -> tx     908.7 rx   14534.6 kfps fanout 15.996/16 deliv  99.972% OK rep-cpu  97.3%
+00:59:08     search     921.9 kpps -> tx     924.3 rx   14748.3 kfps fanout 15.955/16 deliv  99.721% LOSS rep-cpu  96.0%
+00:59:29    NDR 906.2 kpps in = 14.500 Mfps out, confirm 3/3
+00:59:42    lat0: p50 5.0 us p99 9.9 us ok 1/1 cpu-rep 0.4%
+01:00:21    latC: p50 8.2 us p99 20.4 us ok 3/3 cpu-rep 5.5%
+01:01:01    latH: p50 95.3 us p99 129.7 us ok 3/3 cpu-rep 50.7%
+Program terminated.
+01:01:01 == frame 466 N 16 variant xdp-bcast
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator_bcast.bpf.o -r results/day-2026-11-25/modes/conf/xdp-bcast-16/receivers.conf -x results/day-2026-11-25/modes/conf/xdp-bcast-16/hosts.conf -f 192.168.101.1 -p 4433 -R 
+Program ready
+01:01:09     search     500.0 kpps -> tx     501.3 rx    3773.7 kfps fanout 7.528/16 deliv  47.048% LOSS rep-cpu 100.0%
+01:01:16     search     125.0 kpps -> tx     125.3 rx    2005.7 kfps fanout 16.001/16 deliv 100.008% OK rep-cpu  55.3%
+01:01:23     search     312.5 kpps -> tx     313.3 rx    3241.5 kfps fanout 10.345/16 deliv  64.655% LOSS rep-cpu 100.0%
+01:01:30     search     218.8 kpps -> tx     219.3 rx    3192.9 kfps fanout 14.557/16 deliv  90.983% LOSS rep-cpu 100.0%
+01:01:37     search     171.9 kpps -> tx     172.3 rx    2757.6 kfps fanout 16.001/16 deliv 100.007% OK rep-cpu  76.0%
+01:01:44     search     195.3 kpps -> tx     195.8 rx    3064.6 kfps fanout 15.649/16 deliv  97.807% LOSS rep-cpu 100.0%
+01:01:51     search     183.6 kpps -> tx     184.1 rx    2945.6 kfps fanout 16.000/16 deliv 100.001% OK rep-cpu  83.0%
+01:01:58     search     189.5 kpps -> tx     190.0 rx    3039.5 kfps fanout 16.002/16 deliv 100.011% OK rep-cpu  91.3%
+01:02:05     search     192.4 kpps -> tx     192.9 rx    3072.8 kfps fanout 15.928/16 deliv  99.549% LOSS rep-cpu  97.8%
+01:02:27    NDR 189.5 kpps in = 3.031 Mfps out, confirm 3/3
+01:02:40    lat0: p50 5.0 us p99 9.9 us ok 1/1 cpu-rep 0.4%
+01:03:19    latC: p50 7.2 us p99 19.7 us ok 3/3 cpu-rep 8.6%
+01:03:58    latH: p50 28.9 us p99 41.6 us ok 3/3 cpu-rep 40.2%
+Program terminated.
+01:03:59 == frame 466 N 16 variant xdp
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator.bpf.o -r results/day-2026-11-25/modes/conf/xdp-16/receivers.conf -x results/day-2026-11-25/modes/conf/xdp-16/hosts.conf -f 192.168.101.1 -p 4433 -R 
+Program ready
+01:04:07     search     500.0 kpps -> tx     501.4 rx    8017.1 kfps fanout 15.990/16 deliv  99.940% OK rep-cpu 100.0%
+01:04:14     search    1000.0 kpps -> tx    1002.6 rx    7971.1 kfps fanout 7.951/16 deliv  49.691% LOSS rep-cpu 100.0%
+01:04:21     search     750.0 kpps -> tx     752.0 rx    7954.4 kfps fanout 10.577/16 deliv  66.107% LOSS rep-cpu 100.0%
+01:04:28     search     625.0 kpps -> tx     626.7 rx    7981.1 kfps fanout 12.736/16 deliv  79.600% LOSS rep-cpu 100.0%
+01:04:35     search     562.5 kpps -> tx     564.0 rx    7966.7 kfps fanout 14.125/16 deliv  88.281% LOSS rep-cpu 100.0%
+01:04:42     search     531.2 kpps -> tx     532.7 rx    7963.1 kfps fanout 14.950/16 deliv  93.436% LOSS rep-cpu 100.0%
+01:04:49     search     515.6 kpps -> tx     517.0 rx    7954.0 kfps fanout 15.385/16 deliv  96.157% LOSS rep-cpu 100.0%
+01:04:56     search     507.8 kpps -> tx     509.2 rx    7944.9 kfps fanout 15.603/16 deliv  97.520% LOSS rep-cpu 100.0%
+01:05:17    NDR 500.0 kpps in = 8.000 Mfps out, confirm 0/3
+01:05:30    lat0: p50 5.0 us p99 10.0 us ok 1/1 cpu-rep 0.3%
+01:06:10    latC: p50 9.1 us p99 19.8 us ok 3/3 cpu-rep 5.8%
+01:06:49    latH: p50 138.4 us p99 257.0 us ok 3/3 cpu-rep 63.8%
+Program terminated.
+01:06:50 == frame 466 N 16 variant xdp-inline
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator_inline.bpf.o -r results/day-2026-11-25/modes/conf/xdp-inline-16/receivers.conf -x results/day-2026-11-25/modes/conf/xdp-inline-16/hosts.conf -f 192.168.101.1 -p 4433 -R 
+Program ready
+01:06:57     search     500.0 kpps -> tx     501.4 rx    8022.3 kfps fanout 16.001/16 deliv 100.004% OK rep-cpu  51.0%
+01:07:04     search    1000.0 kpps -> tx    1002.6 rx   16044.3 kfps fanout 16.003/16 deliv 100.016% OK rep-cpu  98.8%
+01:07:11     search    1562.5 kpps -> tx    1566.7 rx   16063.7 kfps fanout 10.253/16 deliv  64.083% LOSS rep-cpu 100.0%
+01:07:18     search    1281.2 kpps -> tx    1284.6 rx   16072.7 kfps fanout 12.511/16 deliv  78.197% LOSS rep-cpu 100.0%
+01:07:26     search    1140.6 kpps -> tx    1143.7 rx   16092.7 kfps fanout 14.071/16 deliv  87.943% LOSS rep-cpu 100.0%
+01:07:33     search    1070.3 kpps -> tx    1073.0 rx   16070.1 kfps fanout 14.976/16 deliv  93.601% LOSS rep-cpu 100.0%
+01:07:40     search    1035.2 kpps -> tx    1037.8 rx   16093.5 kfps fanout 15.508/16 deliv  96.924% LOSS rep-cpu 100.0%
+01:07:47     search    1017.6 kpps -> tx    1020.2 rx   16041.4 kfps fanout 15.724/16 deliv  98.274% LOSS rep-cpu 100.0%
+01:08:08    NDR 1000.0 kpps in = 16.000 Mfps out, confirm 3/3
+01:08:21    lat0: p50 5.0 us p99 9.9 us ok 1/1 cpu-rep 0.4%
+01:09:00    latC: p50 6.8 us p99 19.7 us ok 3/3 cpu-rep 5.5%
+01:09:40    latH: p50 120.6 us p99 191.6 us ok 3/3 cpu-rep 52.8%
+Program terminated.
+01:09:40 == frame 466 N 32 variant xdp-gather
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator_gather.bpf.o -r results/day-2026-11-25/modes/conf/xdp-gather-32/receivers.conf -x results/day-2026-11-25/modes/conf/xdp-gather-32/hosts.conf -f 192.168.101.1 -p 4433 -R 
+Program ready
+01:09:48     search     500.0 kpps -> tx     501.4 rx   15999.4 kfps fanout 31.911/32 deliv  99.722% LOSS rep-cpu 100.0%
+01:09:55     search     125.0 kpps -> tx     125.3 rx    4010.8 kfps fanout 32.000/32 deliv 100.000% OK rep-cpu  29.5%
+01:10:02     search     312.5 kpps -> tx     313.3 rx   10027.5 kfps fanout 32.001/32 deliv 100.005% OK rep-cpu  65.3%
+01:10:09     search     406.2 kpps -> tx     407.3 rx   13035.0 kfps fanout 32.002/32 deliv 100.007% OK rep-cpu  82.3%
+01:10:16     search     453.1 kpps -> tx     454.3 rx   14539.1 kfps fanout 32.002/32 deliv 100.006% OK rep-cpu  91.5%
+01:10:23     search     476.6 kpps -> tx     477.8 rx   15291.4 kfps fanout 32.002/32 deliv 100.006% OK rep-cpu  95.0%
+01:10:30     search     488.3 kpps -> tx     489.6 rx   15668.5 kfps fanout 32.001/32 deliv 100.004% OK rep-cpu  97.3%
+01:10:52    NDR 488.3 kpps in = 15.625 Mfps out, confirm 3/3
+01:11:05    lat0: p50 5.0 us p99 9.9 us ok 1/1 cpu-rep 0.4%
+01:11:44    latC: p50 7.6 us p99 19.7 us ok 3/3 cpu-rep 3.7%
+01:12:23    latH: p50 202.0 us p99 265.4 us ok 3/3 cpu-rep 51.6%
+Program terminated.
+01:12:24 == frame 466 N 32 variant xdp-bcast
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator_bcast.bpf.o -r results/day-2026-11-25/modes/conf/xdp-bcast-32/receivers.conf -x results/day-2026-11-25/modes/conf/xdp-bcast-32/hosts.conf -f 192.168.101.1 -p 4433 -R 
+Program ready
+01:12:31     search     500.0 kpps -> tx     501.4 rx    3676.2 kfps fanout 7.332/32 deliv  22.913% LOSS rep-cpu 100.0%
+01:12:38     search     125.0 kpps -> tx     125.3 rx    3667.2 kfps fanout 29.259/32 deliv  91.435% LOSS rep-cpu 100.0%
+01:12:46     search      31.2 kpps -> tx      31.3 rx    1002.6 kfps fanout 32.000/32 deliv 100.001% OK rep-cpu  29.0%
+01:12:53     search      78.1 kpps -> tx      78.3 rx    2507.1 kfps fanout 32.001/32 deliv 100.002% OK rep-cpu  60.8%
+01:13:00     search     101.6 kpps -> tx     101.8 rx    3230.8 kfps fanout 31.726/32 deliv  99.144% LOSS rep-cpu 100.0%
+01:13:07     search      89.8 kpps -> tx      90.1 rx    2882.7 kfps fanout 32.000/32 deliv 100.000% OK rep-cpu  75.0%
+01:13:14     search      95.7 kpps -> tx      96.0 rx    3071.1 kfps fanout 32.001/32 deliv 100.003% OK rep-cpu  77.0%
+01:13:21     search      98.6 kpps -> tx      98.9 rx    3004.7 kfps fanout 30.382/32 deliv  94.942% LOSS rep-cpu 100.0%
+01:13:28     search      97.2 kpps -> tx      97.4 rx    2979.8 kfps fanout 30.583/32 deliv  95.572% LOSS rep-cpu 100.0%
+01:13:49    NDR 95.7 kpps in = 3.062 Mfps out, confirm 0/3
+01:14:02    lat0: p50 5.0 us p99 9.9 us ok 1/1 cpu-rep 0.4%
+01:14:42    latC: p50 9.3 us p99 29.8 us ok 3/3 cpu-rep 6.7%
+01:15:21    latH: p50 21.0 us p99 35.8 us ok 3/3 cpu-rep 41.3%
+Program terminated.
+01:15:21 == frame 466 N 32 variant xdp
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator.bpf.o -r results/day-2026-11-25/modes/conf/xdp-32/receivers.conf -x results/day-2026-11-25/modes/conf/xdp-32/hosts.conf -f 192.168.101.1 -p 4433 -R 
+Program ready
+01:15:29     search     500.0 kpps -> tx     501.4 rx    4147.2 kfps fanout 8.271/32 deliv  25.847% LOSS rep-cpu 100.0%
+01:15:36     search     125.0 kpps -> tx     125.3 rx    4011.3 kfps fanout 32.001/32 deliv 100.004% OK rep-cpu  93.5%
+01:15:43     search     312.5 kpps -> tx     313.3 rx    4009.5 kfps fanout 12.796/32 deliv  39.987% LOSS rep-cpu 100.0%
+01:15:50     search     218.8 kpps -> tx     219.4 rx    3991.6 kfps fanout 18.197/32 deliv  56.866% LOSS rep-cpu 100.0%
+01:15:57     search     171.9 kpps -> tx     172.3 rx    3959.9 kfps fanout 22.976/32 deliv  71.802% LOSS rep-cpu 100.0%
+01:16:05     search     148.4 kpps -> tx     148.8 rx    3932.4 kfps fanout 26.422/32 deliv  82.568% LOSS rep-cpu 100.0%
+01:16:12     search     136.7 kpps -> tx     137.1 rx    3919.5 kfps fanout 28.591/32 deliv  89.348% LOSS rep-cpu 100.0%
+01:16:19     search     130.9 kpps -> tx     131.2 rx    3918.0 kfps fanout 29.858/32 deliv  93.308% LOSS rep-cpu 100.0%
+01:16:26     search     127.9 kpps -> tx     128.3 rx    3905.5 kfps fanout 30.448/32 deliv  95.150% LOSS rep-cpu 100.0%
+01:16:47    NDR 125.0 kpps in = 4.000 Mfps out, confirm 0/3
+01:17:00    lat0: p50 5.0 us p99 9.9 us ok 1/1 cpu-rep 0.4%
+01:17:39    latC: p50 10.1 us p99 22.8 us ok 3/3 cpu-rep 4.3%
+01:18:19    latH: p50 18.8 us p99 29.4 us ok 3/3 cpu-rep 28.7%
+Program terminated.
+01:18:19 == frame 466 N 32 variant xdp-inline
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator_inline.bpf.o -r results/day-2026-11-25/modes/conf/xdp-inline-32/receivers.conf -x results/day-2026-11-25/modes/conf/xdp-inline-32/hosts.conf -f 192.168.101.1 -p 4433 -R 
+Program ready
+01:18:27     search     500.0 kpps -> tx     501.4 rx   16039.5 kfps fanout 31.992/32 deliv  99.975% OK rep-cpu  93.0%
+01:18:34     search     781.2 kpps -> tx     783.3 rx   17046.6 kfps fanout 21.763/32 deliv  68.009% LOSS rep-cpu 100.0%
+01:18:41     search     640.6 kpps -> tx     642.3 rx   17080.5 kfps fanout 26.594/32 deliv  83.107% LOSS rep-cpu 100.0%
+01:18:48     search     570.3 kpps -> tx     571.8 rx   17113.4 kfps fanout 29.931/32 deliv  93.534% LOSS rep-cpu 100.0%
+01:18:55     search     535.2 kpps -> tx     536.6 rx   17067.7 kfps fanout 31.809/32 deliv  99.403% LOSS rep-cpu 100.0%
+01:19:02     search     517.6 kpps -> tx     518.9 rx   16607.1 kfps fanout 32.003/32 deliv 100.010% OK rep-cpu  96.5%
+01:19:09     search     526.4 kpps -> tx     527.7 rx   16890.7 kfps fanout 32.005/32 deliv 100.016% OK rep-cpu  95.8%
+01:19:31    NDR 526.4 kpps in = 16.844 Mfps out, confirm 3/3
+01:19:44    lat0: p50 5.0 us p99 9.9 us ok 1/1 cpu-rep 0.4%
+01:20:23    latC: p50 7.9 us p99 22.9 us ok 3/3 cpu-rep 3.5%
+01:21:02    latH: p50 149.7 us p99 227.2 us ok 3/3 cpu-rep 52.9%
+Program terminated.
+01:21:03 == frame 466 N 64 variant xdp-gather
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator_gather.bpf.o -r results/day-2026-11-25/modes/conf/xdp-gather-64/receivers.conf -x results/day-2026-11-25/modes/conf/xdp-gather-64/hosts.conf -f 192.168.101.1 -p 4433 -R 
+Program ready
+01:21:10     search     390.6 kpps -> tx     391.7 rx   16629.0 kfps fanout 42.454/64 deliv  66.334% LOSS rep-cpu 100.0%
+01:21:17     search      97.7 kpps -> tx      97.9 rx    6267.2 kfps fanout 64.002/64 deliv 100.003% OK rep-cpu  39.8%
+01:21:25     search     244.1 kpps -> tx     244.8 rx   15669.3 kfps fanout 64.008/64 deliv 100.013% OK rep-cpu  94.3%
+01:21:32     search     317.4 kpps -> tx     318.2 rx   16547.3 kfps fanout 52.003/64 deliv  81.255% LOSS rep-cpu 100.0%
+01:21:39     search     280.8 kpps -> tx     281.5 rx   16580.4 kfps fanout 58.899/64 deliv  92.030% LOSS rep-cpu 100.0%
+01:21:46     search     262.5 kpps -> tx     263.2 rx   16603.6 kfps fanout 63.091/64 deliv  98.580% LOSS rep-cpu 100.0%
+01:21:53     search     253.3 kpps -> tx     254.0 rx   16254.6 kfps fanout 64.006/64 deliv 100.010% OK rep-cpu  97.0%
+01:22:00     search     257.9 kpps -> tx     258.6 rx   16552.1 kfps fanout 64.013/64 deliv 100.020% OK rep-cpu  99.8%
+01:22:21    NDR 257.9 kpps in = 16.504 Mfps out, confirm 3/3
+01:22:34    lat0: p50 5.0 us p99 10.0 us ok 1/1 cpu-rep 0.3%
+01:23:14    latC: p50 6.9 us p99 22.9 us ok 3/3 cpu-rep 2.7%
+01:23:53    latH: p50 107.1 us p99 226.8 us ok 3/3 cpu-rep 52.7%
+Program terminated.
+01:23:53 == frame 466 N 64 variant xdp-bcast
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator_bcast.bpf.o -r results/day-2026-11-25/modes/conf/xdp-bcast-64/receivers.conf -x results/day-2026-11-25/modes/conf/xdp-bcast-64/hosts.conf -f 192.168.101.1 -p 4433 -R 
+Program ready
+01:24:01     search     390.6 kpps -> tx     391.7 rx    3446.8 kfps fanout 8.799/64 deliv  13.748% LOSS rep-cpu 100.0%
+01:24:08     search      97.7 kpps -> tx      97.9 rx    3280.9 kfps fanout 33.498/64 deliv  52.341% LOSS rep-cpu 100.0%
+01:24:15     search      24.4 kpps -> tx      24.5 rx    1566.8 kfps fanout 64.000/64 deliv 100.000% OK rep-cpu  41.8%
+01:24:22     search      61.0 kpps -> tx      61.2 rx    3135.3 kfps fanout 51.224/64 deliv  80.037% LOSS rep-cpu 100.0%
+01:24:29     search      42.7 kpps -> tx      42.8 rx    2742.2 kfps fanout 64.000/64 deliv 100.000% OK rep-cpu  66.5%
+01:24:36     search      51.9 kpps -> tx      52.0 rx    3029.0 kfps fanout 58.217/64 deliv  90.964% LOSS rep-cpu 100.0%
+01:24:44     search      47.3 kpps -> tx      47.4 rx    3023.9 kfps fanout 63.747/64 deliv  99.605% LOSS rep-cpu 100.0%
+01:24:51     search      45.0 kpps -> tx      45.1 rx    2889.4 kfps fanout 64.001/64 deliv 100.001% OK rep-cpu  82.8%
+01:24:58     search      46.2 kpps -> tx      46.3 rx    2962.5 kfps fanout 64.003/64 deliv 100.005% OK rep-cpu  79.3%
+01:25:19    NDR 46.2 kpps in = 2.954 Mfps out, confirm 1/3
+01:25:32    lat0: p50 5.0 us p99 9.9 us ok 1/1 cpu-rep 0.4%
+01:26:11    latC: p50 7.2 us p99 24.4 us ok 3/3 cpu-rep 6.7%
+01:26:51    latH: p50 26.1 us p99 49.8 us ok 3/3 cpu-rep 39.6%
+Program terminated.
+01:26:51 == frame 466 N 64 variant xdp
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator.bpf.o -r results/day-2026-11-25/modes/conf/xdp-64/receivers.conf -x results/day-2026-11-25/modes/conf/xdp-64/hosts.conf -f 192.168.101.1 -p 4433 -R 
+Program ready
+01:26:59     search     390.6 kpps -> tx     391.7 rx    3526.7 kfps fanout 9.002/64 deliv  14.066% LOSS rep-cpu 100.0%
+01:27:06     search      97.7 kpps -> tx      97.9 rx    3474.4 kfps fanout 35.477/64 deliv  55.433% LOSS rep-cpu 100.0%
+01:27:13     search      24.4 kpps -> tx      24.5 rx    1566.8 kfps fanout 64.000/64 deliv 100.000% OK rep-cpu  22.3%
+01:27:20     search      61.0 kpps -> tx      61.2 rx    3442.8 kfps fanout 56.253/64 deliv  87.895% LOSS rep-cpu 100.0%
+01:27:27     search      42.7 kpps -> tx      42.8 rx    2741.9 kfps fanout 64.000/64 deliv 100.000% OK rep-cpu  39.0%
+01:27:34     search      51.9 kpps -> tx      52.1 rx    3332.7 kfps fanout 64.001/64 deliv 100.002% OK rep-cpu  49.0%
+01:27:41     search      56.5 kpps -> tx      56.6 rx    3414.1 kfps fanout 60.299/64 deliv  94.217% LOSS rep-cpu 100.0%
+01:27:48     search      54.2 kpps -> tx      54.3 rx    3418.6 kfps fanout 62.932/64 deliv  98.331% LOSS rep-cpu 100.0%
+01:27:55     search      53.0 kpps -> tx      53.2 rx    3414.7 kfps fanout 64.216/64 deliv 100.337% OK rep-cpu 100.0%
+01:28:17    NDR 53.0 kpps in = 3.394 Mfps out, confirm 2/3
+01:28:30    lat0: p50 5.0 us p99 10.0 us ok 1/1 cpu-rep 0.4%
+01:29:09    latC: p50 5.9 us p99 19.5 us ok 3/3 cpu-rep 3.5%
+01:29:48    latH: p50 32.5 us p99 48.7 us ok 3/3 cpu-rep 25.2%
+Program terminated.
+01:29:49 == frame 466 N 64 variant xdp-inline
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator_inline.bpf.o -r results/day-2026-11-25/modes/conf/xdp-inline-64/receivers.conf -x results/day-2026-11-25/modes/conf/xdp-inline-64/hosts.conf -f 192.168.101.1 -p 4433 -R 
+Program ready
+01:29:57     search     390.6 kpps -> tx     391.7 rx   17690.6 kfps fanout 45.164/64 deliv  70.568% LOSS rep-cpu 100.0%
+01:30:04     search      97.7 kpps -> tx      97.9 rx    6267.2 kfps fanout 64.004/64 deliv 100.006% OK rep-cpu  39.3%
+01:30:11     search     244.1 kpps -> tx     244.8 rx   15668.6 kfps fanout 64.012/64 deliv 100.019% OK rep-cpu  88.5%
+01:30:18     search     317.4 kpps -> tx     318.2 rx   17666.7 kfps fanout 55.516/64 deliv  86.744% LOSS rep-cpu 100.0%
+01:30:25     search     280.8 kpps -> tx     281.5 rx   17658.6 kfps fanout 62.735/64 deliv  98.023% LOSS rep-cpu 100.0%
+01:30:32     search     262.5 kpps -> tx     263.1 rx   16844.0 kfps fanout 64.009/64 deliv 100.015% OK rep-cpu  95.3%
+01:30:39     search     271.6 kpps -> tx     275.1 rx   17606.9 kfps fanout 64.006/64 deliv 100.009% OK rep-cpu  97.8%
+01:30:46     search     276.2 kpps -> tx     276.9 rx   17678.7 kfps fanout 63.844/64 deliv  99.756% LOSS rep-cpu 100.0%
+01:31:07    NDR 271.6 kpps in = 17.383 Mfps out, confirm 3/3
+01:31:21    lat0: p50 5.0 us p99 9.9 us ok 1/1 cpu-rep 0.3%
+01:32:00    latC: p50 6.2 us p99 19.6 us ok 3/3 cpu-rep 2.5%
+01:32:39    latH: p50 130.9 us p99 198.8 us ok 3/3 cpu-rep 52.9%
+Program terminated.
+01:32:40 == frame 1300 N 1 variant xdp-gather
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator_gather.bpf.o -r results/day-2026-11-25/modes/conf/xdp-gather-1/receivers.conf -x results/day-2026-11-25/modes/conf/xdp-gather-1/hosts.conf -f 192.168.101.1 -p 4433 -R 
+Program ready
+01:32:47     search     500.0 kpps -> tx     501.4 rx     501.4 kfps fanout 1.000/1 deliv 100.000% OK rep-cpu  13.0%
+01:32:54     search    1000.0 kpps -> tx    1002.6 rx    1002.6 kfps fanout 1.000/1 deliv 100.002% OK rep-cpu  18.5%
+01:33:01     search    2000.0 kpps -> tx    2005.5 rx    2005.5 kfps fanout 1.000/1 deliv 100.000% OK rep-cpu  35.5%
+01:33:08     search    4000.0 kpps -> tx    4009.9 rx    4009.8 kfps fanout 1.000/1 deliv  99.998% OK rep-cpu  55.8%
+01:33:16     search    8000.0 kpps -> tx    8020.6 rx    8004.4 kfps fanout 0.998/1 deliv  99.799% LOSS rep-cpu  99.0%
+01:33:23     search    6000.0 kpps -> tx    6015.7 rx    6015.8 kfps fanout 1.000/1 deliv 100.001% OK rep-cpu  76.3%
+01:33:30     search    7000.0 kpps -> tx    7017.9 rx    7017.9 kfps fanout 1.000/1 deliv 100.000% OK rep-cpu  87.0%
+01:33:37     search    7500.0 kpps -> tx    7519.1 rx    7517.8 kfps fanout 1.000/1 deliv  99.982% OK rep-cpu  92.3%
+01:33:44     search    7750.0 kpps -> tx    7769.7 rx    7769.4 kfps fanout 1.000/1 deliv  99.996% OK rep-cpu  95.0%
+01:33:51     search    7875.0 kpps -> tx    7895.4 rx    7895.2 kfps fanout 1.000/1 deliv  99.997% OK rep-cpu  96.5%
+01:34:12    NDR 7875.0 kpps in = 7.875 Mfps out, confirm 3/3
+01:34:25    lat0: p50 5.0 us p99 10.0 us ok 1/1 cpu-rep 0.4%
+01:35:05    latC: p50 5.1 us p99 14.1 us ok 3/3 cpu-rep 8.9%
+01:35:44    latH: p50 32.3 us p99 56.7 us ok 3/3 cpu-rep 55.0%
+Program terminated.
+01:35:44 == frame 1300 N 1 variant xdp-bcast
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator_bcast.bpf.o -r results/day-2026-11-25/modes/conf/xdp-bcast-1/receivers.conf -x results/day-2026-11-25/modes/conf/xdp-bcast-1/hosts.conf -f 192.168.101.1 -p 4433 -R 
+Program ready
+01:35:52     search     500.0 kpps -> tx     501.3 rx     501.3 kfps fanout 1.000/1 deliv 100.000% OK rep-cpu  11.3%
+01:35:59     search    1000.0 kpps -> tx    1002.7 rx    1002.7 kfps fanout 1.000/1 deliv 100.000% OK rep-cpu  19.3%
+01:36:06     search    2000.0 kpps -> tx    2005.2 rx    2005.2 kfps fanout 1.000/1 deliv 100.000% OK rep-cpu  27.3%
+01:36:13     search    4000.0 kpps -> tx    4010.3 rx    4010.4 kfps fanout 1.000/1 deliv 100.000% OK rep-cpu  47.5%
+01:36:20     search    8000.0 kpps -> tx    8020.4 rx    8020.5 kfps fanout 1.000/1 deliv 100.001% OK rep-cpu  80.0%
+01:36:27     search    9252.3 kpps -> tx    9276.4 rx    9275.9 kfps fanout 1.000/1 deliv  99.995% OK rep-cpu  91.3%
+01:36:49    NDR 9252.3 kpps in = 9.252 Mfps out (capped), confirm 3/3
+01:37:02    lat0: p50 5.0 us p99 10.0 us ok 1/1 cpu-rep 0.4%
+01:37:41    latC: p50 5.8 us p99 13.2 us ok 3/3 cpu-rep 9.3%
+01:38:20    latH: p50 28.0 us p99 54.0 us ok 3/3 cpu-rep 52.3%
+Program terminated.
+01:38:21 == frame 1300 N 1 variant xdp
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator.bpf.o -r results/day-2026-11-25/modes/conf/xdp-1/receivers.conf -x results/day-2026-11-25/modes/conf/xdp-1/hosts.conf -f 192.168.101.1 -p 4433 -R 
+Program ready
+01:38:29     search     500.0 kpps -> tx     501.4 rx     501.4 kfps fanout 1.000/1 deliv 100.000% OK rep-cpu   9.8%
+01:38:36     search    1000.0 kpps -> tx    1002.5 rx    1002.5 kfps fanout 1.000/1 deliv 100.000% OK rep-cpu  18.8%
+01:38:43     search    2000.0 kpps -> tx    2005.3 rx    2005.3 kfps fanout 1.000/1 deliv 100.000% OK rep-cpu  28.0%
+01:38:50     search    4000.0 kpps -> tx    4010.3 rx    4010.3 kfps fanout 1.000/1 deliv 100.000% OK rep-cpu  48.0%
+01:38:57     search    8000.0 kpps -> tx    8020.4 rx    8020.5 kfps fanout 1.000/1 deliv 100.001% OK rep-cpu  81.8%
+01:39:04     search    9252.3 kpps -> tx    9275.5 rx    9275.5 kfps fanout 1.000/1 deliv 100.001% OK rep-cpu  93.5%
+01:39:25    NDR 9252.3 kpps in = 9.252 Mfps out (capped), confirm 3/3
+01:39:38    lat0: p50 5.0 us p99 10.0 us ok 1/1 cpu-rep 0.3%
+01:40:18    latC: p50 8.4 us p99 15.2 us ok 3/3 cpu-rep 9.1%
+01:40:57    latH: p50 30.4 us p99 51.3 us ok 3/3 cpu-rep 53.3%
+Program terminated.
+01:40:57 == frame 1300 N 1 variant xdp-inline
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator_inline.bpf.o -r results/day-2026-11-25/modes/conf/xdp-inline-1/receivers.conf -x results/day-2026-11-25/modes/conf/xdp-inline-1/hosts.conf -f 192.168.101.1 -p 4433 -R 
+Program ready
+01:41:05     search     500.0 kpps -> tx     501.4 rx     501.4 kfps fanout 1.000/1 deliv 100.000% OK rep-cpu  12.8%
+01:41:12     search    1000.0 kpps -> tx    1002.7 rx    1002.7 kfps fanout 1.000/1 deliv 100.002% OK rep-cpu  20.3%
+01:41:19     search    2000.0 kpps -> tx    2005.5 rx    2005.6 kfps fanout 1.000/1 deliv 100.001% OK rep-cpu  32.8%
+01:41:26     search    4000.0 kpps -> tx    4011.0 rx    4011.0 kfps fanout 1.000/1 deliv 100.001% OK rep-cpu  53.8%
+01:41:33     search    8000.0 kpps -> tx    8021.8 rx    8021.8 kfps fanout 1.000/1 deliv 100.001% OK rep-cpu  94.8%
+01:41:40     search    9252.3 kpps -> tx    9276.5 rx    8545.0 kfps fanout 0.921/1 deliv  92.114% LOSS rep-cpu 100.0%
+01:41:48     search    8626.1 kpps -> tx    8649.0 rx    8547.2 kfps fanout 0.988/1 deliv  98.823% LOSS rep-cpu 100.0%
+01:41:55     search    8313.1 kpps -> tx    8334.4 rx    8320.9 kfps fanout 0.998/1 deliv  99.838% LOSS rep-cpu  99.0%
+01:42:02     search    8156.5 kpps -> tx    8178.0 rx    8175.8 kfps fanout 1.000/1 deliv  99.974% OK rep-cpu  96.0%
+01:42:23    NDR 8156.5 kpps in = 8.157 Mfps out, confirm 3/3
+01:42:36    lat0: p50 5.0 us p99 10.0 us ok 1/1 cpu-rep 0.5%
+01:43:15    latC: p50 16.0 us p99 25.8 us ok 3/3 cpu-rep 9.2%
+01:43:55    latH: p50 26.5 us p99 54.5 us ok 3/3 cpu-rep 55.5%
+Program terminated.
+01:43:55 == frame 1300 N 2 variant xdp-gather
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator_gather.bpf.o -r results/day-2026-11-25/modes/conf/xdp-gather-2/receivers.conf -x results/day-2026-11-25/modes/conf/xdp-gather-2/hosts.conf -f 192.168.101.1 -p 4433 -R 
+Program ready
+01:44:03     search     500.0 kpps -> tx     501.4 rx    1002.8 kfps fanout 2.000/2 deliv 100.001% OK rep-cpu  17.0%
+01:44:10     search    1000.0 kpps -> tx    1002.7 rx    2005.5 kfps fanout 2.000/2 deliv 100.000% OK rep-cpu  29.5%
+01:44:17     search    2000.0 kpps -> tx    2005.2 rx    4010.5 kfps fanout 2.000/2 deliv 100.001% OK rep-cpu  45.5%
+01:44:24     search    4000.0 kpps -> tx    4010.5 rx    8021.2 kfps fanout 2.000/2 deliv 100.002% OK rep-cpu  78.5%
+01:44:31     search    4626.1 kpps -> tx    4638.2 rx    9276.6 kfps fanout 2.000/2 deliv 100.002% OK rep-cpu  91.8%
+01:44:52    NDR 4626.1 kpps in = 9.252 Mfps out (capped), confirm 3/3
+01:45:05    lat0: p50 5.0 us p99 9.9 us ok 1/1 cpu-rep 0.4%
+01:45:45    latC: p50 19.1 us p99 26.5 us ok 3/3 cpu-rep 8.8%
+01:46:24    latH: p50 31.6 us p99 58.8 us ok 3/3 cpu-rep 53.1%
+Program terminated.
+01:46:25 == frame 1300 N 2 variant xdp-bcast
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator_bcast.bpf.o -r results/day-2026-11-25/modes/conf/xdp-bcast-2/receivers.conf -x results/day-2026-11-25/modes/conf/xdp-bcast-2/hosts.conf -f 192.168.101.1 -p 4433 -R 
+Program ready
+01:46:32     search     500.0 kpps -> tx     501.4 rx    1002.8 kfps fanout 2.000/2 deliv 100.002% OK rep-cpu  35.5%
+01:46:39     search    1000.0 kpps -> tx    1003.0 rx    2006.0 kfps fanout 2.000/2 deliv 100.001% OK rep-cpu  57.0%
+01:46:46     search    2000.0 kpps -> tx    2005.2 rx    3953.5 kfps fanout 1.972/2 deliv  98.581% LOSS rep-cpu 100.0%
+01:46:53     search    1500.0 kpps -> tx    1504.1 rx    3008.2 kfps fanout 2.000/2 deliv 100.003% OK rep-cpu  79.3%
+01:47:01     search    1750.0 kpps -> tx    1754.7 rx    3509.4 kfps fanout 2.000/2 deliv 100.002% OK rep-cpu  89.0%
+01:47:08     search    1875.0 kpps -> tx    1879.7 rx    3755.6 kfps fanout 1.998/2 deliv  99.898% LOSS rep-cpu  94.0%
+01:47:15     search    1812.5 kpps -> tx    1817.4 rx    3634.6 kfps fanout 2.000/2 deliv  99.995% OK rep-cpu  91.0%
+01:47:22     search    1843.8 kpps -> tx    1848.7 rx    3697.4 kfps fanout 2.000/2 deliv 100.001% OK rep-cpu  92.3%
+01:47:43    NDR 1843.8 kpps in = 3.688 Mfps out, confirm 3/3
+01:47:56    lat0: p50 5.1 us p99 10.3 us ok 1/1 cpu-rep 0.8%
+01:48:35    latC: p50 6.8 us p99 23.0 us ok 3/3 cpu-rep 16.4%
+01:49:15    latH: p50 22.4 us p99 55.2 us ok 3/3 cpu-rep 52.3%
+Program terminated.
+01:49:15 == frame 1300 N 2 variant xdp
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator.bpf.o -r results/day-2026-11-25/modes/conf/xdp-2/receivers.conf -x results/day-2026-11-25/modes/conf/xdp-2/hosts.conf -f 192.168.101.1 -p 4433 -R 
+Program ready
+01:49:23     search     500.0 kpps -> tx     501.4 rx    1002.8 kfps fanout 2.000/2 deliv 100.000% OK rep-cpu  22.3%
+01:49:30     search    1000.0 kpps -> tx    1002.8 rx    2005.5 kfps fanout 2.000/2 deliv 100.001% OK rep-cpu  37.8%
+01:49:37     search    2000.0 kpps -> tx    2005.3 rx    4010.7 kfps fanout 2.000/2 deliv 100.001% OK rep-cpu  69.5%
+01:49:44     search    4000.0 kpps -> tx    4010.4 rx    6212.6 kfps fanout 1.549/2 deliv  77.456% LOSS rep-cpu 100.0%
+01:49:51     search    3000.0 kpps -> tx    3007.7 rx    6015.5 kfps fanout 2.000/2 deliv 100.000% OK rep-cpu  98.0%
+01:49:58     search    3500.0 kpps -> tx    3509.0 rx    6259.7 kfps fanout 1.784/2 deliv  89.194% LOSS rep-cpu 100.0%
+01:50:05     search    3250.0 kpps -> tx    3258.4 rx    6186.3 kfps fanout 1.899/2 deliv  94.928% LOSS rep-cpu 100.0%
+01:50:12     search    3125.0 kpps -> tx    3133.1 rx    6239.2 kfps fanout 1.991/2 deliv  99.569% LOSS rep-cpu 100.0%
+01:50:20     search    3062.5 kpps -> tx    3070.4 rx    6138.0 kfps fanout 1.999/2 deliv  99.954% OK rep-cpu  99.8%
+01:50:41    NDR 3062.5 kpps in = 6.125 Mfps out, confirm 1/3
+01:50:54    lat0: p50 5.0 us p99 10.0 us ok 1/1 cpu-rep 0.3%
+01:51:33    latC: p50 11.6 us p99 19.4 us ok 3/3 cpu-rep 9.4%
+01:52:12    latH: p50 40.0 us p99 67.0 us ok 3/3 cpu-rep 55.1%
+Program terminated.
+01:52:13 == frame 1300 N 2 variant xdp-inline
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator_inline.bpf.o -r results/day-2026-11-25/modes/conf/xdp-inline-2/receivers.conf -x results/day-2026-11-25/modes/conf/xdp-inline-2/hosts.conf -f 192.168.101.1 -p 4433 -R 
+Program ready
+01:52:21     search     500.0 kpps -> tx     501.4 rx    1002.8 kfps fanout 2.000/2 deliv 100.000% OK rep-cpu  15.5%
+01:52:28     search    1000.0 kpps -> tx    1002.7 rx    2005.4 kfps fanout 2.000/2 deliv 100.000% OK rep-cpu  28.0%
+01:52:35     search    2000.0 kpps -> tx    2005.3 rx    4010.6 kfps fanout 2.000/2 deliv 100.001% OK rep-cpu  46.0%
+01:52:42     search    4000.0 kpps -> tx    4010.4 rx    8020.8 kfps fanout 2.000/2 deliv 100.001% OK rep-cpu  79.3%
+01:52:49     search    4626.1 kpps -> tx    4638.1 rx    9276.4 kfps fanout 2.000/2 deliv 100.001% OK rep-cpu  87.5%
+01:53:10    NDR 4626.1 kpps in = 9.252 Mfps out (capped), confirm 3/3
+01:53:23    lat0: p50 5.0 us p99 10.0 us ok 1/1 cpu-rep 0.5%
+01:54:03    latC: p50 10.5 us p99 19.4 us ok 3/3 cpu-rep 8.3%
+01:54:42    latH: p50 29.5 us p99 66.3 us ok 3/3 cpu-rep 51.1%
+Program terminated.
+01:54:42 == frame 1300 N 4 variant xdp-gather
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator_gather.bpf.o -r results/day-2026-11-25/modes/conf/xdp-gather-4/receivers.conf -x results/day-2026-11-25/modes/conf/xdp-gather-4/hosts.conf -f 192.168.101.1 -p 4433 -R 
+Program ready
+01:54:50     search     500.0 kpps -> tx     501.4 rx    2005.6 kfps fanout 4.000/4 deliv 100.001% OK rep-cpu  21.0%
+01:54:57     search    1000.0 kpps -> tx    1002.6 rx    4010.7 kfps fanout 4.000/4 deliv 100.003% OK rep-cpu  40.0%
+01:55:04     search    2000.0 kpps -> tx    2005.3 rx    8021.4 kfps fanout 4.000/4 deliv 100.002% OK rep-cpu  70.3%
+01:55:11     search    2313.1 kpps -> tx    2319.0 rx    9276.4 kfps fanout 4.000/4 deliv 100.003% OK rep-cpu  80.3%
+01:55:33    NDR 2313.1 kpps in = 9.252 Mfps out (capped), confirm 3/3
+01:55:46    lat0: p50 5.0 us p99 9.9 us ok 1/1 cpu-rep 0.4%
+01:56:25    latC: p50 11.4 us p99 17.1 us ok 3/3 cpu-rep 8.0%
+01:57:04    latH: p50 27.5 us p99 42.3 us ok 3/3 cpu-rep 43.4%
+Program terminated.
+01:57:05 == frame 1300 N 4 variant xdp-bcast
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator_bcast.bpf.o -r results/day-2026-11-25/modes/conf/xdp-bcast-4/receivers.conf -x results/day-2026-11-25/modes/conf/xdp-bcast-4/hosts.conf -f 192.168.101.1 -p 4433 -R 
+Program ready
+01:57:12     search     500.0 kpps -> tx     501.4 rx    2005.7 kfps fanout 4.000/4 deliv 100.001% OK rep-cpu  56.8%
+01:57:19     search    1000.0 kpps -> tx    1002.7 rx    3735.5 kfps fanout 3.725/4 deliv  93.134% LOSS rep-cpu 100.0%
+01:57:27     search     750.0 kpps -> tx     752.0 rx    3008.0 kfps fanout 4.000/4 deliv 100.000% OK rep-cpu  76.8%
+01:57:34     search     875.0 kpps -> tx     877.5 rx    3509.2 kfps fanout 3.999/4 deliv  99.977% OK rep-cpu  91.3%
+01:57:41     search     937.5 kpps -> tx     940.0 rx    3718.0 kfps fanout 3.955/4 deliv  98.878% LOSS rep-cpu 100.0%
+01:57:48     search     906.2 kpps -> tx     908.7 rx    3634.9 kfps fanout 4.000/4 deliv 100.003% OK rep-cpu  94.8%
+01:57:55     search     921.9 kpps -> tx     924.4 rx    3694.3 kfps fanout 3.997/4 deliv  99.914% OK rep-cpu 100.0%
+01:58:16    NDR 921.9 kpps in = 3.688 Mfps out, confirm 2/3
+01:58:29    lat0: p50 5.0 us p99 9.9 us ok 1/1 cpu-rep 0.4%
+01:59:08    latC: p50 8.7 us p99 19.5 us ok 3/3 cpu-rep 15.3%
+01:59:48    latH: p50 31.3 us p99 63.0 us ok 3/3 cpu-rep 51.0%
+Program terminated.
+01:59:48 == frame 1300 N 4 variant xdp
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator.bpf.o -r results/day-2026-11-25/modes/conf/xdp-4/receivers.conf -x results/day-2026-11-25/modes/conf/xdp-4/hosts.conf -f 192.168.101.1 -p 4433 -R 
+Program ready
+01:59:56     search     500.0 kpps -> tx     501.5 rx    2006.0 kfps fanout 4.000/4 deliv 100.000% OK rep-cpu  34.5%
+02:00:03     search    1000.0 kpps -> tx    1002.8 rx    4011.2 kfps fanout 4.000/4 deliv 100.001% OK rep-cpu  68.0%
+02:00:10     search    2000.0 kpps -> tx    2005.1 rx    6059.8 kfps fanout 3.022/4 deliv  75.554% LOSS rep-cpu 100.0%
+02:00:17     search    1500.0 kpps -> tx    1503.8 rx    6015.6 kfps fanout 4.000/4 deliv 100.005% OK rep-cpu  96.3%
+02:00:24     search    1750.0 kpps -> tx    1754.5 rx    6052.7 kfps fanout 3.450/4 deliv  86.247% LOSS rep-cpu 100.0%
+02:00:31     search    1625.0 kpps -> tx    1629.3 rx    6064.3 kfps fanout 3.722/4 deliv  93.051% LOSS rep-cpu 100.0%
+02:00:38     search    1562.5 kpps -> tx    1566.4 rx    6058.8 kfps fanout 3.868/4 deliv  96.698% LOSS rep-cpu 100.0%
+02:00:45     search    1531.2 kpps -> tx    1535.4 rx    6062.8 kfps fanout 3.949/4 deliv  98.720% LOSS rep-cpu 100.0%
+02:01:07    NDR 1500.0 kpps in = 6.000 Mfps out, confirm 3/3
+02:01:20    lat0: p50 5.0 us p99 9.9 us ok 1/1 cpu-rep 0.4%
+02:01:59    latC: p50 8.5 us p99 19.0 us ok 3/3 cpu-rep 9.9%
+02:02:38    latH: p50 44.0 us p99 56.0 us ok 3/3 cpu-rep 51.9%
+Program terminated.
+02:02:39 == frame 1300 N 4 variant xdp-inline
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator_inline.bpf.o -r results/day-2026-11-25/modes/conf/xdp-inline-4/receivers.conf -x results/day-2026-11-25/modes/conf/xdp-inline-4/hosts.conf -f 192.168.101.1 -p 4433 -R 
+Program ready
+02:02:47     search     500.0 kpps -> tx     501.4 rx    2005.7 kfps fanout 4.000/4 deliv 100.000% OK rep-cpu  21.8%
+02:02:54     search    1000.0 kpps -> tx    1002.6 rx    4010.6 kfps fanout 4.000/4 deliv 100.003% OK rep-cpu  37.8%
+02:03:01     search    2000.0 kpps -> tx    2005.3 rx    8021.0 kfps fanout 4.000/4 deliv  99.999% OK rep-cpu  64.5%
+02:03:08     search    2313.1 kpps -> tx    2318.9 rx    9275.9 kfps fanout 4.000/4 deliv 100.003% OK rep-cpu  75.5%
+02:03:29    NDR 2313.1 kpps in = 9.252 Mfps out (capped), confirm 3/3
+02:03:42    lat0: p50 5.0 us p99 9.9 us ok 1/1 cpu-rep 0.4%
+02:04:21    latC: p50 11.8 us p99 19.6 us ok 3/3 cpu-rep 9.4%
+02:05:01    latH: p50 67.1 us p99 101.7 us ok 3/3 cpu-rep 42.1%
+Program terminated.
+02:05:01 == frame 1300 N 8 variant xdp-gather
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator_gather.bpf.o -r results/day-2026-11-25/modes/conf/xdp-gather-8/receivers.conf -x results/day-2026-11-25/modes/conf/xdp-gather-8/hosts.conf -f 192.168.101.1 -p 4433 -R 
+Program ready
+02:05:09     search     500.0 kpps -> tx     501.4 rx    4011.1 kfps fanout 8.000/8 deliv 100.001% OK rep-cpu  33.8%
+02:05:16     search    1000.0 kpps -> tx    1002.7 rx    8022.0 kfps fanout 8.000/8 deliv 100.002% OK rep-cpu  60.8%
+02:05:23     search    1156.5 kpps -> tx    1159.5 rx    9277.0 kfps fanout 8.001/8 deliv 100.010% OK rep-cpu  71.5%
+02:05:44    NDR 1156.5 kpps in = 9.252 Mfps out (capped), confirm 3/3
+02:05:57    lat0: p50 5.0 us p99 9.9 us ok 1/1 cpu-rep 0.4%
+02:06:37    latC: p50 9.5 us p99 19.7 us ok 3/3 cpu-rep 8.3%
+02:07:16    latH: p50 32.2 us p99 55.2 us ok 3/3 cpu-rep 38.0%
+Program terminated.
+02:07:17 == frame 1300 N 8 variant xdp-bcast
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator_bcast.bpf.o -r results/day-2026-11-25/modes/conf/xdp-bcast-8/receivers.conf -x results/day-2026-11-25/modes/conf/xdp-bcast-8/hosts.conf -f 192.168.101.1 -p 4433 -R 
+Program ready
+02:07:24     search     500.0 kpps -> tx     501.5 rx    3406.1 kfps fanout 6.791/8 deliv  84.892% LOSS rep-cpu 100.0%
+02:07:31     search     125.0 kpps -> tx     125.4 rx    1002.9 kfps fanout 8.000/8 deliv 100.002% OK rep-cpu  34.5%
+02:07:38     search     312.5 kpps -> tx     313.4 rx    2507.5 kfps fanout 8.000/8 deliv 100.004% OK rep-cpu  75.5%
+02:07:45     search     406.2 kpps -> tx     407.5 rx    3098.1 kfps fanout 7.603/8 deliv  95.037% LOSS rep-cpu 100.0%
+02:07:53     search     359.4 kpps -> tx     360.4 rx    2883.6 kfps fanout 8.000/8 deliv 100.004% OK rep-cpu  86.3%
+02:08:00     search     382.8 kpps -> tx     384.0 rx    3072.2 kfps fanout 8.001/8 deliv 100.016% OK rep-cpu  96.3%
+02:08:07     search     394.5 kpps -> tx     395.7 rx    3089.2 kfps fanout 7.807/8 deliv  97.583% LOSS rep-cpu 100.0%
+02:08:14     search     388.7 kpps -> tx     389.8 rx    3093.7 kfps fanout 7.936/8 deliv  99.199% LOSS rep-cpu 100.0%
+02:08:35    NDR 382.8 kpps in = 3.062 Mfps out, confirm 3/3
+02:08:48    lat0: p50 5.0 us p99 9.9 us ok 1/1 cpu-rep 0.4%
+02:09:27    latC: p50 7.3 us p99 18.8 us ok 3/3 cpu-rep 14.7%
+02:10:07    latH: p50 22.4 us p99 46.1 us ok 3/3 cpu-rep 44.1%
+Program terminated.
+02:10:07 == frame 1300 N 8 variant xdp
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator.bpf.o -r results/day-2026-11-25/modes/conf/xdp-8/receivers.conf -x results/day-2026-11-25/modes/conf/xdp-8/hosts.conf -f 192.168.101.1 -p 4433 -R 
+Program ready
+02:10:15     search     500.0 kpps -> tx     501.4 rx    4011.6 kfps fanout 8.000/8 deliv 100.002% OK rep-cpu  68.0%
+02:10:22     search    1000.0 kpps -> tx    1002.6 rx    5985.0 kfps fanout 5.969/8 deliv  74.616% LOSS rep-cpu 100.0%
+02:10:29     search     750.0 kpps -> tx     752.2 rx    5989.9 kfps fanout 7.963/8 deliv  99.537% LOSS rep-cpu 100.0%
+02:10:36     search     625.0 kpps -> tx     626.9 rx    5015.2 kfps fanout 8.000/8 deliv 100.003% OK rep-cpu  84.8%
+02:10:43     search     687.5 kpps -> tx     689.6 rx    5516.7 kfps fanout 8.000/8 deliv 100.004% OK rep-cpu  60.0%
+02:10:50     search     718.8 kpps -> tx     720.9 rx    5767.7 kfps fanout 8.001/8 deliv 100.008% OK rep-cpu  49.0%
+02:10:57     search     734.4 kpps -> tx     736.6 rx    5889.5 kfps fanout 7.996/8 deliv  99.947% OK rep-cpu  94.8%
+02:11:19    NDR 734.4 kpps in = 5.875 Mfps out, confirm 3/3
+02:11:32    lat0: p50 5.0 us p99 10.0 us ok 1/1 cpu-rep 0.3%
+02:12:11    latC: p50 8.8 us p99 18.8 us ok 3/3 cpu-rep 8.6%
+02:12:50    latH: p50 113.5 us p99 198.1 us ok 3/3 cpu-rep 50.6%
+Program terminated.
+02:12:51 == frame 1300 N 8 variant xdp-inline
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator_inline.bpf.o -r results/day-2026-11-25/modes/conf/xdp-inline-8/receivers.conf -x results/day-2026-11-25/modes/conf/xdp-inline-8/hosts.conf -f 192.168.101.1 -p 4433 -R 
+Program ready
+02:12:58     search     500.0 kpps -> tx     501.4 rx    4011.3 kfps fanout 8.000/8 deliv 100.003% OK rep-cpu  30.0%
+02:13:06     search    1000.0 kpps -> tx    1002.8 rx    8023.1 kfps fanout 8.000/8 deliv 100.005% OK rep-cpu  56.5%
+02:13:13     search    1156.5 kpps -> tx    1160.0 rx    9280.1 kfps fanout 8.000/8 deliv 100.005% OK rep-cpu  64.8%
+02:13:34    NDR 1156.5 kpps in = 9.252 Mfps out (capped), confirm 3/3
+02:13:47    lat0: p50 5.0 us p99 10.0 us ok 1/1 cpu-rep 0.3%
+02:14:26    latC: p50 9.0 us p99 16.5 us ok 3/3 cpu-rep 7.8%
+02:15:05    latH: p50 69.3 us p99 94.8 us ok 3/3 cpu-rep 35.7%
+Program terminated.
+02:15:06 == frame 1300 N 16 variant xdp-gather
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator_gather.bpf.o -r results/day-2026-11-25/modes/conf/xdp-gather-16/receivers.conf -x results/day-2026-11-25/modes/conf/xdp-gather-16/hosts.conf -f 192.168.101.1 -p 4433 -R 
+Program ready
+02:15:14     search     500.0 kpps -> tx     501.5 rx    8024.0 kfps fanout 16.001/16 deliv 100.008% OK rep-cpu  54.8%
+02:15:21     search     578.3 kpps -> tx     579.8 rx    9278.3 kfps fanout 16.001/16 deliv 100.008% OK rep-cpu  64.5%
+02:15:42    NDR 578.3 kpps in = 9.252 Mfps out (capped), confirm 3/3
+02:15:55    lat0: p50 5.0 us p99 9.9 us ok 1/1 cpu-rep 0.3%
+02:16:34    latC: p50 6.3 us p99 16.1 us ok 3/3 cpu-rep 4.9%
+02:17:14    latH: p50 55.9 us p99 100.4 us ok 3/3 cpu-rep 35.2%
+Program terminated.
+02:17:14 == frame 1300 N 16 variant xdp-bcast
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator_bcast.bpf.o -r results/day-2026-11-25/modes/conf/xdp-bcast-16/receivers.conf -x results/day-2026-11-25/modes/conf/xdp-bcast-16/hosts.conf -f 192.168.101.1 -p 4433 -R 
+Program ready
+02:17:22     search     500.0 kpps -> tx     501.6 rx    3516.4 kfps fanout 7.011/16 deliv  43.818% LOSS rep-cpu 100.0%
+02:17:29     search     125.0 kpps -> tx     125.4 rx    2005.8 kfps fanout 16.001/16 deliv 100.003% OK rep-cpu  54.8%
+02:17:36     search     312.5 kpps -> tx     313.5 rx    3092.8 kfps fanout 9.867/16 deliv  61.667% LOSS rep-cpu 100.0%
+02:17:43     search     218.8 kpps -> tx     219.4 rx    3004.6 kfps fanout 13.695/16 deliv  85.591% LOSS rep-cpu 100.0%
+02:17:50     search     171.9 kpps -> tx     172.4 rx    2758.5 kfps fanout 16.000/16 deliv 100.003% OK rep-cpu  84.0%
+02:17:57     search     195.3 kpps -> tx     195.8 rx    2987.5 kfps fanout 15.255/16 deliv  95.343% LOSS rep-cpu 100.0%
+02:18:04     search     183.6 kpps -> tx     184.1 rx    2946.5 kfps fanout 16.002/16 deliv 100.015% OK rep-cpu  99.8%
+02:18:11     search     189.5 kpps -> tx     190.0 rx    2964.3 kfps fanout 15.603/16 deliv  97.522% LOSS rep-cpu 100.0%
+02:18:19     search     186.5 kpps -> tx     187.0 rx    2960.6 kfps fanout 15.831/16 deliv  98.942% LOSS rep-cpu 100.0%
+02:18:40    NDR 183.6 kpps in = 2.938 Mfps out, confirm 2/3
+02:18:53    lat0: p50 5.0 us p99 10.0 us ok 1/1 cpu-rep 0.4%
+02:19:32    latC: p50 10.2 us p99 19.8 us ok 3/3 cpu-rep 12.6%
+02:20:11    latH: p50 30.9 us p99 39.5 us ok 3/3 cpu-rep 40.8%
+Program terminated.
+02:20:12 == frame 1300 N 16 variant xdp
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator.bpf.o -r results/day-2026-11-25/modes/conf/xdp-16/receivers.conf -x results/day-2026-11-25/modes/conf/xdp-16/hosts.conf -f 192.168.101.1 -p 4433 -R 
+Program ready
+02:20:20     search     500.0 kpps -> tx     501.6 rx    5951.1 kfps fanout 11.865/16 deliv  74.159% LOSS rep-cpu 100.0%
+02:20:27     search     125.0 kpps -> tx     125.4 rx    2005.9 kfps fanout 16.000/16 deliv 100.001% OK rep-cpu  34.8%
+02:20:34     search     312.5 kpps -> tx     313.5 rx    5015.6 kfps fanout 16.001/16 deliv 100.006% OK rep-cpu  94.5%
+02:20:41     search     406.2 kpps -> tx     407.5 rx    5869.3 kfps fanout 14.405/16 deliv  90.030% LOSS rep-cpu 100.0%
+02:20:48     search     359.4 kpps -> tx     360.5 rx    5768.2 kfps fanout 16.003/16 deliv 100.016% OK rep-cpu  90.5%
+02:20:55     search     382.8 kpps -> tx     383.9 rx    5835.2 kfps fanout 15.201/16 deliv  95.008% LOSS rep-cpu 100.0%
+02:21:02     search     371.1 kpps -> tx     372.2 rx    5840.2 kfps fanout 15.692/16 deliv  98.075% LOSS rep-cpu 100.0%
+02:21:09     search     365.2 kpps -> tx     366.3 rx    5858.7 kfps fanout 15.996/16 deliv  99.977% OK rep-cpu 100.0%
+02:21:30    NDR 365.2 kpps in = 5.844 Mfps out, confirm 0/3
+02:21:44    lat0: p50 5.0 us p99 9.9 us ok 1/1 cpu-rep 0.4%
+02:22:23    latC: p50 9.5 us p99 19.8 us ok 3/3 cpu-rep 6.4%
+02:23:02    latH: p50 125.0 us p99 171.4 us ok 3/3 cpu-rep 53.1%
+Program terminated.
+02:23:03 == frame 1300 N 16 variant xdp-inline
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator_inline.bpf.o -r results/day-2026-11-25/modes/conf/xdp-inline-16/receivers.conf -x results/day-2026-11-25/modes/conf/xdp-inline-16/hosts.conf -f 192.168.101.1 -p 4433 -R 
+Program ready
+02:23:10     search     500.0 kpps -> tx     501.5 rx    8023.9 kfps fanout 16.000/16 deliv 100.003% OK rep-cpu  53.5%
+02:23:17     search     578.3 kpps -> tx     580.0 rx    9280.3 kfps fanout 16.001/16 deliv 100.009% OK rep-cpu  59.8%
+02:23:39    NDR 578.3 kpps in = 9.252 Mfps out (capped), confirm 3/3
+02:23:52    lat0: p50 5.0 us p99 9.9 us ok 1/1 cpu-rep 0.4%
+02:24:31    latC: p50 12.7 us p99 25.4 us ok 3/3 cpu-rep 4.7%
+02:25:10    latH: p50 74.8 us p99 102.1 us ok 3/3 cpu-rep 32.5%
+Program terminated.
+02:25:11 == frame 1300 N 32 variant xdp-gather
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator_gather.bpf.o -r results/day-2026-11-25/modes/conf/xdp-gather-32/receivers.conf -x results/day-2026-11-25/modes/conf/xdp-gather-32/hosts.conf -f 192.168.101.1 -p 4433 -R 
+Program ready
+02:25:19     search     289.1 kpps -> tx     290.0 rx    9280.9 kfps fanout 32.002/32 deliv 100.005% OK rep-cpu  60.3%
+02:25:40    NDR 289.1 kpps in = 9.252 Mfps out (capped), confirm 3/3
+02:25:53    lat0: p50 5.0 us p99 9.9 us ok 1/1 cpu-rep 0.4%
+02:26:32    latC: p50 11.6 us p99 28.8 us ok 3/3 cpu-rep 3.2%
+02:27:11    latH: p50 117.3 us p99 192.0 us ok 3/3 cpu-rep 32.8%
+Program terminated.
+02:27:12 == frame 1300 N 32 variant xdp-bcast
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator_bcast.bpf.o -r results/day-2026-11-25/modes/conf/xdp-bcast-32/receivers.conf -x results/day-2026-11-25/modes/conf/xdp-bcast-32/hosts.conf -f 192.168.101.1 -p 4433 -R 
+Program ready
+02:27:20     search     289.1 kpps -> tx     289.9 rx    3546.1 kfps fanout 12.231/32 deliv  38.221% LOSS rep-cpu 100.0%
+02:27:27     search      72.3 kpps -> tx      72.5 rx    2320.1 kfps fanout 32.002/32 deliv 100.005% OK rep-cpu  62.0%
+02:27:34     search     180.7 kpps -> tx     181.2 rx    3186.5 kfps fanout 17.586/32 deliv  54.955% LOSS rep-cpu 100.0%
+02:27:41     search     126.5 kpps -> tx     126.8 rx    3133.8 kfps fanout 24.706/32 deliv  77.206% LOSS rep-cpu 100.0%
+02:27:48     search      99.4 kpps -> tx      99.7 rx    3146.3 kfps fanout 31.561/32 deliv  98.628% LOSS rep-cpu 100.0%
+02:27:55     search      85.8 kpps -> tx      86.1 rx    2754.4 kfps fanout 32.001/32 deliv 100.002% OK rep-cpu  86.5%
+02:28:02     search      92.6 kpps -> tx      92.9 rx    2919.4 kfps fanout 31.435/32 deliv  98.233% LOSS rep-cpu 100.0%
+02:28:09     search      89.2 kpps -> tx      89.5 rx    2863.3 kfps fanout 32.001/32 deliv 100.004% OK rep-cpu  96.5%
+02:28:16     search      90.9 kpps -> tx      91.2 rx    2871.8 kfps fanout 31.491/32 deliv  98.409% LOSS rep-cpu 100.0%
+02:28:38    NDR 89.2 kpps in = 2.855 Mfps out, confirm 1/3
+02:28:51    lat0: p50 5.0 us p99 10.0 us ok 1/1 cpu-rep 0.6%
+02:29:30    latC: p50 8.4 us p99 19.7 us ok 3/3 cpu-rep 9.7%
+02:30:09    latH: p50 22.9 us p99 42.2 us ok 3/3 cpu-rep 41.5%
+Program terminated.
+02:30:10 == frame 1300 N 32 variant xdp
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator.bpf.o -r results/day-2026-11-25/modes/conf/xdp-32/receivers.conf -x results/day-2026-11-25/modes/conf/xdp-32/hosts.conf -f 192.168.101.1 -p 4433 -R 
+Program ready
+02:30:17     search     289.1 kpps -> tx     289.9 rx    4352.3 kfps fanout 15.011/32 deliv  46.908% LOSS rep-cpu 100.0%
+02:30:24     search      72.3 kpps -> tx      72.5 rx    2319.6 kfps fanout 32.000/32 deliv 100.000% OK rep-cpu  39.3%
+02:30:32     search     180.7 kpps -> tx     181.2 rx    4272.9 kfps fanout 23.581/32 deliv  73.692% LOSS rep-cpu 100.0%
+02:30:39     search     126.5 kpps -> tx     126.9 rx    4059.7 kfps fanout 32.004/32 deliv 100.012% OK rep-cpu  97.5%
+02:30:46     search     153.6 kpps -> tx     154.0 rx    4216.0 kfps fanout 27.372/32 deliv  85.538% LOSS rep-cpu 100.0%
+02:30:53     search     140.0 kpps -> tx     140.5 rx    4222.8 kfps fanout 30.061/32 deliv  93.940% LOSS rep-cpu 100.0%
+02:31:00     search     133.3 kpps -> tx     133.7 rx    4208.6 kfps fanout 31.484/32 deliv  98.389% LOSS rep-cpu 100.0%
+02:31:07     search     129.9 kpps -> tx     130.3 rx    4169.7 kfps fanout 32.006/32 deliv 100.018% OK rep-cpu  99.3%
+02:31:28    NDR 129.9 kpps in = 4.156 Mfps out, confirm 3/3
+02:31:41    lat0: p50 5.0 us p99 10.0 us ok 1/1 cpu-rep 0.5%
+02:32:21    latC: p50 7.7 us p99 19.8 us ok 3/3 cpu-rep 4.9%
+02:33:00    latH: p50 70.7 us p99 110.3 us ok 3/3 cpu-rep 35.8%
+Program terminated.
+02:33:00 == frame 1300 N 32 variant xdp-inline
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator_inline.bpf.o -r results/day-2026-11-25/modes/conf/xdp-inline-32/receivers.conf -x results/day-2026-11-25/modes/conf/xdp-inline-32/hosts.conf -f 192.168.101.1 -p 4433 -R 
+Program ready
+02:33:08     search     289.1 kpps -> tx     289.9 rx    9278.9 kfps fanout 32.005/32 deliv 100.016% OK rep-cpu  57.0%
+02:33:29    NDR 289.1 kpps in = 9.252 Mfps out (capped), confirm 3/3
+02:33:42    lat0: p50 5.0 us p99 9.9 us ok 1/1 cpu-rep 0.4%
+02:34:22    latC: p50 9.6 us p99 19.9 us ok 3/3 cpu-rep 3.3%
+02:35:01    latH: p50 65.1 us p99 111.3 us ok 3/3 cpu-rep 32.0%
+Program terminated.
+02:35:02 == frame 1300 N 64 variant xdp-gather
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator_gather.bpf.o -r results/day-2026-11-25/modes/conf/xdp-gather-64/receivers.conf -x results/day-2026-11-25/modes/conf/xdp-gather-64/hosts.conf -f 192.168.101.1 -p 4433 -R 
+Program ready
+02:35:09     search     144.6 kpps -> tx     145.0 rx    9280.9 kfps fanout 64.004/64 deliv 100.007% OK rep-cpu  58.5%
+02:35:30    NDR 144.6 kpps in = 9.252 Mfps out (capped), confirm 3/3
+02:35:44    lat0: p50 5.0 us p99 10.0 us ok 1/1 cpu-rep 0.4%
+02:36:23    latC: p50 7.6 us p99 25.8 us ok 3/3 cpu-rep 2.4%
+02:37:02    latH: p50 96.8 us p99 154.4 us ok 3/3 cpu-rep 32.7%
+Program terminated.
+02:37:03 == frame 1300 N 64 variant xdp-bcast
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator_bcast.bpf.o -r results/day-2026-11-25/modes/conf/xdp-bcast-64/receivers.conf -x results/day-2026-11-25/modes/conf/xdp-bcast-64/hosts.conf -f 192.168.101.1 -p 4433 -R 
+Program ready
+02:37:10     search     144.6 kpps -> tx     145.0 rx    3214.3 kfps fanout 22.165/64 deliv  34.633% LOSS rep-cpu 100.0%
+02:37:17     search      36.1 kpps -> tx      36.2 rx    2319.8 kfps fanout 64.000/64 deliv 100.000% OK rep-cpu  63.8%
+02:37:24     search      90.4 kpps -> tx      90.6 rx    3079.6 kfps fanout 33.975/64 deliv  53.085% LOSS rep-cpu 100.0%
+02:37:32     search      63.2 kpps -> tx      63.4 rx    3027.9 kfps fanout 47.726/64 deliv  74.572% LOSS rep-cpu 100.0%
+02:37:39     search      49.7 kpps -> tx      49.8 rx    3007.6 kfps fanout 60.333/64 deliv  94.270% LOSS rep-cpu 100.0%
+02:37:46     search      42.9 kpps -> tx      43.1 rx    2755.6 kfps fanout 64.000/64 deliv 100.000% OK rep-cpu  77.0%
+02:37:53     search      46.3 kpps -> tx      46.5 rx    2968.5 kfps fanout 63.903/64 deliv  99.848% LOSS rep-cpu 100.0%
+02:38:00     search      44.6 kpps -> tx      44.8 rx    2867.9 kfps fanout 64.079/64 deliv 100.123% OK rep-cpu  86.8%
+02:38:07     search      45.5 kpps -> tx      45.6 rx    2920.6 kfps fanout 64.047/64 deliv 100.074% OK rep-cpu 100.0%
+02:38:28    NDR 45.5 kpps in = 2.909 Mfps out, confirm 0/3
+02:38:41    lat0: p50 5.0 us p99 10.0 us ok 1/1 cpu-rep 0.3%
+02:39:21    latC: p50 6.0 us p99 20.4 us ok 3/3 cpu-rep 6.3%
+02:40:00    latH: p50 33.6 us p99 86.6 us ok 3/3 cpu-rep 40.5%
+Program terminated.
+02:40:00 == frame 1300 N 64 variant xdp
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator.bpf.o -r results/day-2026-11-25/modes/conf/xdp-64/receivers.conf -x results/day-2026-11-25/modes/conf/xdp-64/hosts.conf -f 192.168.101.1 -p 4433 -R 
+Program ready
+02:40:08     search     144.6 kpps -> tx     145.0 rx    3632.7 kfps fanout 25.057/64 deliv  39.151% LOSS rep-cpu 100.0%
+02:40:15     search      36.1 kpps -> tx      36.2 rx    2319.6 kfps fanout 64.000/64 deliv 100.000% OK rep-cpu  39.0%
+02:40:22     search      90.4 kpps -> tx      90.6 rx    3537.4 kfps fanout 39.039/64 deliv  60.999% LOSS rep-cpu 100.0%
+02:40:29     search      63.2 kpps -> tx      63.4 rx    3520.5 kfps fanout 55.504/64 deliv  86.725% LOSS rep-cpu 100.0%
+02:40:36     search      49.7 kpps -> tx      49.9 rx    3190.7 kfps fanout 64.002/64 deliv 100.003% OK rep-cpu  56.0%
+02:40:43     search      56.5 kpps -> tx      56.6 rx    3485.6 kfps fanout 61.544/64 deliv  96.162% LOSS rep-cpu 100.0%
+02:40:51     search      53.1 kpps -> tx      53.2 rx    3407.9 kfps fanout 64.018/64 deliv 100.027% OK rep-cpu  95.3%
+02:40:58     search      54.8 kpps -> tx      54.9 rx    3489.6 kfps fanout 63.507/64 deliv  99.230% LOSS rep-cpu 100.0%
+02:41:05     search      53.9 kpps -> tx      54.1 rx    3465.4 kfps fanout 64.073/64 deliv 100.114% OK rep-cpu  96.3%
+02:41:26    NDR 53.9 kpps in = 3.452 Mfps out, confirm 3/3
+02:41:39    lat0: p50 5.0 us p99 9.9 us ok 1/1 cpu-rep 0.4%
+02:42:18    latC: p50 6.8 us p99 23.0 us ok 3/3 cpu-rep 3.9%
+02:42:58    latH: p50 78.3 us p99 109.4 us ok 3/3 cpu-rep 29.8%
+Program terminated.
+02:42:58 == frame 1300 N 64 variant xdp-inline
+Running command: sudo /home/vladimiro/XDP_CLONE/flexicast/bpf/fcrep xdp enp52s0f1np1 -o /home/vladimiro/XDP_CLONE/flexicast/bpf/fc_replicator_inline.bpf.o -r results/day-2026-11-25/modes/conf/xdp-inline-64/receivers.conf -x results/day-2026-11-25/modes/conf/xdp-inline-64/hosts.conf -f 192.168.101.1 -p 4433 -R 
+Program ready
+02:43:06     search     144.6 kpps -> tx     145.0 rx    9278.8 kfps fanout 64.013/64 deliv 100.020% OK rep-cpu  55.0%
+02:43:27    NDR 144.6 kpps in = 9.252 Mfps out (capped), confirm 3/3
+02:43:40    lat0: p50 5.0 us p99 9.9 us ok 1/1 cpu-rep 0.4%
+02:44:19    latC: p50 7.4 us p99 33.6 us ok 3/3 cpu-rep 2.3%
+02:44:59    latH: p50 39.2 us p99 67.9 us ok 3/3 cpu-rep 31.1%
+Program terminated.
+governor schedutil: set on 32 cores
+02:45:00 NIC restored
+02:45:00 done

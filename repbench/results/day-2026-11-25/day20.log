@@ -1,0 +1,10 @@
+00:08:55 1. TRex
+00:08:55    starting TRex on grecale (tmux trex-restored)
+00:09:12    TRex up
+00:09:32 2. Flexicast replicator: repbench modes
+02:45:01    exit 0
+02:45:01 4. latcpu modes: xdp-bcast xdp-gather xdp-inline 
+04:55:09    exit 0
+04:55:09 5. the rest of pass 3
+05:54:10    exit 0
+05:54:10 day20 done

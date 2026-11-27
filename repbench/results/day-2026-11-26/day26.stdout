@@ -1,0 +1,18 @@
+11:44:30 0. waiting for day24.sh to end its sweep
+   NIC restored
+12:05:33    moderation restored: Adaptive RX: on  TX: on rx-usecs:	8 rx-frames:	128 rx-usecs-irq:	n/a rx-frames-irq:	n/a rx-usecs-low:	n/a rx-usecs-high:	n/a 
+12:05:33 1. latency, probe uncloned, moderation off
+12:05:35    Adaptive RX: off  TX: off rx-usecs:	0 rx-frames:	1 
+12:28:04    exit 0
+   NIC restored
+12:28:06    moderation restored: Adaptive RX: on  TX: on rx-usecs:	8 rx-frames:	128 rx-usecs-irq:	n/a rx-frames-irq:	n/a rx-usecs-low:	n/a rx-usecs-high:	n/a 
+12:28:06 2. replicator, first and last copy end to end (TRex off)
+12:28:06    stopping TRex on grecale
+13:14:28    exit 0
+13:14:28 3. Scallop: the last receiver's latency against N (TRex still off)
+13:49:21    exit 0
+13:49:21    starting TRex on grecale (tmux trex-restored)
+13:49:39    TRex up
+13:49:59 4. Scallop: meetings per core from P=5
+14:39:57    exit 0
+14:39:57 day26 done
